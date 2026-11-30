@@ -301,7 +301,64 @@ class LogbookConverter:
             for step in existing.get('steps') or []
         )
 
-    def form_to_files(  # noqa: PLR0912
+    def check_logbook_file(self, logbook_file: str | None, spec: dict) -> None:
+        """UnsafeLogbookFile unless a given file is a logbook this dashboard makes."""
+        if logbook_file is not None and not is_logbook_file(
+            logbook_file, spec.get('systems')
+        ):
+            raise UnsafeLogbookFile(
+                f'{logbook_file} is not a logbook made by this dashboard, so it '
+                'cannot be overwritten. Save the logbook as a new file instead.'
+            )
+
+    def overwritten_logbook(
+        self, logbook_file: str, existing: dict, spec: dict
+    ) -> dict | None:
+        """
+        The logbook a save overwrites, as it is in the upload, if it was sent;
+        UnsafeLogbookFile if it has steps the form cannot hold.
+        """
+        existing_logbook = existing.get('logbook')
+        if not isinstance(existing_logbook, dict):
+            return None
+        unknown = self.unknown_steps(existing_logbook, spec)
+        if unknown:
+            raise UnsafeLogbookFile(
+                f'{logbook_file} has {unknown} process step(s) this dashboard '
+                'cannot show, which saving would remove. Save the logbook as a '
+                'new file instead, or edit it in NOMAD.'
+            )
+        return existing_logbook
+
+    @staticmethod
+    def add_recipe(logbook: dict, logbook_cls, data: dict, warnings: list) -> None:
+        """The recipe the steps came from, or a warning if the logbook has no room."""
+        if not data.get('recipe'):
+            return
+        if 'load_recipe' in logbook_cls.m_def.all_sub_sections:
+            logbook['load_recipe'] = {'recipe': data['recipe']}
+        else:
+            warnings.append(
+                {
+                    'path': 'recipe',
+                    'message': 'This logbook does not record the recipe its steps '
+                    'were taken from; note it in the comments if it matters.',
+                }
+            )
+
+    @staticmethod
+    def merge_existing_samples(files: list, existing_samples) -> None:
+        """Keep what the form does not hold of the Sample files a save overwrites."""
+        if not isinstance(existing_samples, dict):
+            return
+        for file in files:
+            old = existing_samples.get(file['file_name'])
+            if file['overwrite'] and isinstance(old, dict):
+                file['archive']['data'] = merge_onto(
+                    old, file['archive']['data'], SAMPLE_KEYS
+                )
+
+    def form_to_files(
         self,
         data: dict,
         spec: dict,
@@ -323,13 +380,7 @@ class LogbookConverter:
         what was added in NOMAD's entry editor. A logbook with steps the form
         cannot hold is not overwritten (`UnsafeLogbookFile`).
         """
-        if logbook_file is not None and not is_logbook_file(
-            logbook_file, spec.get('systems')
-        ):
-            raise UnsafeLogbookFile(
-                f'{logbook_file} is not a logbook made by this dashboard, so it '
-                'cannot be overwritten. Save the logbook as a new file instead.'
-            )
+        self.check_logbook_file(logbook_file, spec)
         sections = sections_of(spec)
         run = data.get('run') or {}
         system = run['system']
@@ -353,15 +404,11 @@ class LogbookConverter:
         if logbook_file is None:
             logbook_file = file_name_for(run_file_stem(data))
         existing = existing if isinstance(existing, dict) else {}
-        existing_logbook = existing.get('logbook') if overwrite else None
-        if isinstance(existing_logbook, dict):
-            unknown = self.unknown_steps(existing_logbook, spec)
-            if unknown:
-                raise UnsafeLogbookFile(
-                    f'{logbook_file} has {unknown} process step(s) this dashboard '
-                    'cannot show, which saving would remove. Save the logbook as a '
-                    'new file instead, or edit it in NOMAD.'
-                )
+        existing_logbook = (
+            self.overwritten_logbook(logbook_file, existing, spec)
+            if overwrite
+            else None
+        )
         logbook['samples'], files, references, warnings = samples_to_archive(
             data,
             sections['samples']['fields'],
@@ -376,29 +423,13 @@ class LogbookConverter:
                 logbook['targets'] = targets
         logbook['steps'] = self.steps_to_archive(data, spec, system, references)
         self.extra_to_archive(data, spec, logbook, references)
-        if data.get('recipe') and 'load_recipe' in logbook_cls.m_def.all_sub_sections:
-            logbook['load_recipe'] = {'recipe': data['recipe']}
-        elif data.get('recipe'):
-            warnings.append(
-                {
-                    'path': 'recipe',
-                    'message': 'This logbook does not record the recipe its steps '
-                    'were taken from; note it in the comments if it matters.',
-                }
-            )
+        self.add_recipe(logbook, logbook_cls, data, warnings)
 
-        if isinstance(existing_logbook, dict):
+        if existing_logbook is not None:
             logbook = merge_onto(
                 existing_logbook, logbook, self.owned_logbook_keys(spec)
             )
-        existing_samples = existing.get('samples')
-        if isinstance(existing_samples, dict):
-            for file in files:
-                old = existing_samples.get(file['file_name'])
-                if file['overwrite'] and isinstance(old, dict):
-                    file['archive']['data'] = merge_onto(
-                        old, file['archive']['data'], SAMPLE_KEYS
-                    )
+        self.merge_existing_samples(files, existing.get('samples'))
         files.append(
             {
                 'file_name': logbook_file,

@@ -15,7 +15,7 @@
 import {makePdf} from './pdf.js';
 import {createRules} from './rules.js';
 import {API, GUI} from './config.js';
-import {el} from './dom.js';
+import {el, setChildren} from './dom.js';
 import {
   api, dashboard, entryHash, folderFileNames, processingProblems, putArchive, putRawFile, rawExists,
   rawFileBytes, readArchiveData, readNomadDraft,
@@ -1847,11 +1847,12 @@ function renderLog() {
   const problems = app.log.filter(isProblem);
   const links = app.log.filter((line) => line.link);
   const steps = app.log.filter((line) => !line.link && !isProblem(line));
-  log.replaceChildren(
+  setChildren(log,
     logSummary(app.log),
     problems.length ? el('ul', {class: 'notices'}, problems.map(notice)) : null,
+    // A new tab: NOMAD's sandboxed frame blocks navigating the page itself (_top).
     links.length ? el('div', {class: 'btn-row'}, links.map((line) =>
-      el('a', {class: 'btn btn-outlined', href: line.link, target: '_top'}, line.text))) : null,
+      el('a', {class: 'btn btn-outlined', href: line.link, target: '_blank', rel: 'noopener'}, line.text))) : null,
     steps.length ? el('details', {class: 'save-steps', open: app.saving},
       el('summary', {}, `Steps (${steps.length})`),
       el('ul', {class: 'log'}, steps.map((line) => el('li', {class: line.kind || ''}, line.text)))) : null,

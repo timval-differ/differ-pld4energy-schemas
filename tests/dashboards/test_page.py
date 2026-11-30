@@ -82,6 +82,16 @@ def test_scripts_do_not_use_dialogs_the_frame_blocks(name):
     assert blocked_dialog_calls(script) == []
 
 
+@pytest.mark.parametrize('name', SCRIPTS)
+def test_links_do_not_navigate_the_page_the_frame_is_in(name):
+    """
+    NOMAD's dashboard frame is sandboxed without allow-top-navigation, so a
+    link with target _top does nothing; links to NOMAD open a new tab.
+    """
+    script = (STATIC / name).read_text(encoding='utf-8')
+    assert re.findall(r"""target\s*[:=]\s*['"]_(?:top|parent)['"]""", script) == []
+
+
 def test_blocked_dialog_check_finds_real_calls_not_comments():
     assert blocked_dialog_calls('window.print();') == ['window.print(']
     assert blocked_dialog_calls('if (confirm("x")) go();') == ['confirm(']

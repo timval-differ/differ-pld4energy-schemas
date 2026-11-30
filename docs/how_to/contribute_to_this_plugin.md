@@ -134,6 +134,7 @@ form definition, rules and converter.
 | `pld_logbook/`, `sputter_logbook/` | One dashboard each: |
 | `.../__init__.py` | Dashboard entry point |
 | `.../spec.py` | Form definition, including `client`: the page's texts and settings (title, draft folder, film steps, ...) |
+| `pld_logbook/steps_spec.py`, `pld_logbook/in_situ_spec.py` | The PLD form's process steps (variants, laser, stages, scans) and in-situ measurements (techniques, data-file charts, settings) |
 | `.../rules.py` | The dashboard's `LogbookRules` (film steps, systems whose steps have a sample mask, extra computed values) |
 | `.../convert.py` | The dashboard's `LogbookConverter`, with the sections only it has (PLD: laser, in-situ; SPS: general comments) |
 | `.../app.py` | Creates the app with `common.app.create_app` |

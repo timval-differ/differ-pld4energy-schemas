@@ -45,6 +45,7 @@ from differ_pld4e_schemas.dashboards.common.rules import (
     SKIPPED_TIME,
     step_time_warnings,
 )
+from differ_pld4e_schemas.dashboards.pld_logbook import in_situ_spec, steps_spec
 from differ_pld4e_schemas.dashboards.pld_logbook import spec as spec_module
 from differ_pld4e_schemas.dashboards.pld_logbook.convert import (
     archive_to_form,
@@ -80,10 +81,10 @@ def test_spec_choices_match_schema():
     def schema_options(section, name):
         return enum_values(section, name)
 
-    assert set(spec_module.LASER_MODES) == schema_options(LaserParameters, 'laser_mode')
-    assert set(spec_module.MASK_SIZES) == schema_options(LaserParameters, 'mask_size')
-    assert '5x18' in spec_module.MASK_SIZES
-    assert set(spec_module.MAGNIFICATIONS) == schema_options(
+    assert set(steps_spec.LASER_MODES) == schema_options(LaserParameters, 'laser_mode')
+    assert set(steps_spec.MASK_SIZES) == schema_options(LaserParameters, 'mask_size')
+    assert '5x18' in steps_spec.MASK_SIZES
+    assert set(steps_spec.MAGNIFICATIONS) == schema_options(
         LaserParameters, 'magnification'
     )
     for system, section in spec_module.LOGBOOK_SECTIONS.items():
@@ -130,7 +131,7 @@ def test_spec_section_archive_paths_exist_in_schema(section_key, section_cls):
 
 
 def test_exported_data_files_have_charts():
-    fields = {f['key']: f for f in spec_module.in_situ_fields()}
+    fields = {f['key']: f for f in in_situ_spec.in_situ_fields()}
     rheed = fields['rheed_roi_intensity_export_files']['chart']
     assert rheed['delimiter'] is None
     assert rheed['plots'][0]['columns'] is None
@@ -235,7 +236,7 @@ def test_la_deposition_has_no_none_heater_scan():
 def test_target_stage_has_z_widths_and_speeds():
     errors = messages(validate(form(steps__1__start_z_position=None), SPEC))
     assert errors['steps.1.start_z_position'] == 'Required.'
-    keys = {f['key'] for f in spec_module.target_stage_fields()}
+    keys = {f['key'] for f in steps_spec.target_stage_fields()}
     assert 'scan_area' not in keys
     assert {
         'target_select',
@@ -353,12 +354,12 @@ def test_laser_and_targets_required_with_deposition():
 def test_optional_laser_step():
     spec = copy.deepcopy(SPEC)
     steps = next(s for s in spec['sections'] if s['key'] == 'steps')
-    steps['variants']['laser_anneal'] = spec_module.variant(
+    steps['variants']['laser_anneal'] = steps_spec.variant(
         'Laser annealing',
         {'SA-PLD': 'SAPLDAnnealingStep', 'LA-PLD': 'LAPLDAnnealingStep'},
-        [*spec_module.laser_fields(), spec_module.pressure('Pressure')],
+        [*steps_spec.laser_fields(), steps_spec.pressure('Pressure')],
         laser='optional',
-        laser_keys={f['key'] for f in spec_module.laser_fields()},
+        laser_keys={f['key'] for f in steps_spec.laser_fields()},
     )
     sections = {s['key']: s for s in spec['sections']}
     data = annealing_form()
@@ -1052,7 +1053,7 @@ def test_sa_logbook_section():
 
 
 def test_every_gas_is_in_the_gas_block():
-    keys = {f['key'] for f in spec_module.gas_fields()}
+    keys = {f['key'] for f in steps_spec.gas_fields()}
     assert {f'gas_{gas}' for gas in GASES} <= keys
 
 

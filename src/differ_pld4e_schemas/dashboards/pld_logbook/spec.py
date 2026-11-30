@@ -26,7 +26,20 @@ from __future__ import annotations
 # names (the m_def written into archive files) are built from.
 import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
 from differ_pld4e_schemas.database import database_upload_id
-from differ_pld4e_schemas.in_situ import InSituTechniquesEntry
+from differ_pld4e_schemas.in_situ import (
+    MIC_DECIMATION_METHODS,
+    MIC_DERIVATION_METHODS,
+    MIC_FILTER_METHODS,
+    MIC_FILTERS,
+    MIC_WAFER_MATERIALS,
+    RHEED_COMPRESSIONS,
+    RHEED_GUN_MAX_FILAMENT_CURRENT_A,
+    RHEED_GUN_MAX_VOLTAGE_KV,
+    RHEED_IMAGE_MODES,
+    RHEED_IMAGE_TYPES,
+    RHEED_TRACKING,
+    InSituTechniquesEntry,
+)
 from differ_pld4e_schemas.laser import (
     LASER_CALIBRATION_INSTRUCTIONS,
     LASER_MODES,
@@ -70,6 +83,7 @@ from ..common.steps import (
     temperature,
     time_fields,
 )
+from ..common.values import TIMESTAMP_EXAMPLE
 from .rules import FILM_STEPS, MASK_SYSTEMS
 
 DRAFT_DIR = 'pld_drafts'
@@ -704,6 +718,185 @@ FILE_CHARTS = {
 }
 
 
+def _settings(technique, section, settings):
+    """
+    Settings fields of a technique, stored in its `section` sub-section: each
+    (name, label, kind, options or unit[, dict of other field keys]).
+    """
+    fields = []
+    for name, label, kind, choices_or_unit, *rest in settings:
+        other_keys = rest[0] if rest else {}
+        kwargs = {'archive': f'{technique}.{section}.{name}', **other_keys}
+        if kind == 'select':
+            kwargs['options'] = list(choices_or_unit)
+        elif kind == 'number':
+            kwargs['unit'] = choices_or_unit
+        fields.append(field(f'{technique}_{name}', label, kind, **kwargs))
+    return fields
+
+
+# The settings of a technique, entered by hand: (group, fields) per heading
+# they are shown under, after the technique's data files and comments.
+TECHNIQUE_SETTINGS = {
+    'rheed': [
+        (
+            'RHEED camera: general',
+            _settings(
+                'rheed',
+                'camera_settings',
+                [('image_type', 'Image type', 'select', RHEED_IMAGE_TYPES)],
+            ),
+        ),
+        (
+            'RHEED camera: acquisition settings',
+            _settings(
+                'rheed',
+                'camera_settings',
+                [
+                    ('exposure_time', 'Exposure time', 'number', 'ms'),
+                    ('frames_averaged', 'Average (frames)', 'integer', None),
+                    (
+                        'background_subtraction',
+                        'Background subtraction',
+                        'number',
+                        None,
+                    ),
+                    ('tracking', 'Tracking', 'select', RHEED_TRACKING),
+                    ('delay', 'Delay', 'number', 's'),
+                ],
+            ),
+        ),
+        (
+            'RHEED camera: image properties',
+            _settings(
+                'rheed',
+                'camera_settings',
+                [
+                    ('width', 'Width (pixels)', 'integer', None),
+                    ('height', 'Height (pixels)', 'integer', None),
+                    ('mode', 'Mode', 'select', RHEED_IMAGE_MODES),
+                    ('bit_depth', 'Bit depth', 'integer', None),
+                    ('compression', 'Compression', 'select', RHEED_COMPRESSIONS),
+                ],
+            ),
+        ),
+        (
+            'RHEED camera: time',
+            _settings(
+                'rheed',
+                'camera_settings',
+                [
+                    (
+                        'data_recorded',
+                        'Data recorded',
+                        'timestamp',
+                        None,
+                        {
+                            'placeholder': TIMESTAMP_EXAMPLE,
+                            'help': 'As KSA 400 shows it, on the lab clock.',
+                        },
+                    ),
+                    ('elapsed_time', 'Elapsed time', 'number', 's'),
+                ],
+            ),
+        ),
+        (
+            'RHEED gun',
+            _settings(
+                'rheed',
+                'gun_settings',
+                [
+                    (
+                        'voltage',
+                        'Voltage',
+                        'number',
+                        'kV',
+                        {'min': 0, 'max': RHEED_GUN_MAX_VOLTAGE_KV},
+                    ),
+                    (
+                        'filament_current',
+                        'Filament current',
+                        'number',
+                        'A',
+                        {'min': 0, 'max': RHEED_GUN_MAX_FILAMENT_CURRENT_A},
+                    ),
+                ],
+            ),
+        ),
+    ],
+    'mic': [
+        (
+            'MIC: wafer parameters',
+            _settings(
+                'mic',
+                'settings',
+                [
+                    (
+                        'wafer_thickness',
+                        'Thickness',
+                        'number',
+                        'um',
+                        {'unit_label': 'µm'},
+                    ),
+                    ('wafer_diameter', 'Diameter', 'number', 'mm'),
+                    ('wafer_material', 'Wafer material', 'select', MIC_WAFER_MATERIALS),
+                    ('biaxial_modulus', 'Biaxial modulus', 'number', 'GPa'),
+                    (
+                        'initial_bow',
+                        'Initial bow',
+                        'number',
+                        'um',
+                        {'unit_label': 'µm'},
+                    ),
+                ],
+            ),
+        ),
+        (
+            'MIC: derivation parameters',
+            _settings(
+                'mic',
+                'settings',
+                [
+                    ('process_noise_variance', 'Proc. n. variance', 'integer', None),
+                    ('derivation_method', 'Method', 'select', MIC_DERIVATION_METHODS),
+                    (
+                        'polynomial_order',
+                        'Polynomial order',
+                        'integer',
+                        None,
+                        {'min': 1},
+                    ),
+                    ('window_length', 'Window length', 'integer', None),
+                ],
+            ),
+        ),
+        (
+            'MIC: measurement filtering',
+            _settings(
+                'mic',
+                'settings',
+                [
+                    ('filter_points', 'Number of points', 'integer', None),
+                    ('filter_method', 'Method', 'select', MIC_FILTER_METHODS),
+                    ('filter', 'Filter', 'select', MIC_FILTERS),
+                ],
+            ),
+        ),
+        (
+            'MIC: decimation',
+            _settings(
+                'mic',
+                'settings',
+                [
+                    ('decimation_points', 'Number of points', 'integer', None),
+                    ('decimation_method', 'Method', 'select', MIC_DECIMATION_METHODS),
+                ],
+            ),
+        ),
+    ],
+}
+
+
 def in_situ_fields():
     """
     The fields of one in-situ measurement: the sample and the process steps it
@@ -774,6 +967,10 @@ def in_situ_fields():
                 group=label,
             )
         )
+        for group, settings in TECHNIQUE_SETTINGS.get(technique, ()):
+            fields += [
+                dict(setting, visible_if=on, group=group) for setting in settings
+            ]
     return fields
 
 

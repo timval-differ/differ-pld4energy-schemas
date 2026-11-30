@@ -153,6 +153,14 @@ leave a section with **Next**, or straight away for fields you have edited.
    images. Files can also be added later: a technique without files is saved as
    *awaiting data*. A file never replaces another one: a name used twice gets
    a number, e.g. `step1 (2).txt`.
+   RHEED and MIC also ask for their **settings**, as the KSA 400 and EZ-Curve
+   software show them: the RHEED camera and gun, and the MIC wafer, derivation,
+   filtering and decimation. These are required while the technique is on.
+   Enter *Data recorded* as KSA 400 shows it, e.g.
+   `Mon Sep 21 11:59:09.213 2026`, on the lab clock. The gun voltage must be
+   within 0–30 kV and the filament current within 0–1.7 A. NOMAD's editor
+   accepts other values but warns about them. A dropdown whose option is
+   missing offers *other* for now.
 8. **System logfiles.** Optional: add the `.txt` logfiles exported from the
    TSST software.
 9. **Review and save.** Lists everything that is still missing; click an item

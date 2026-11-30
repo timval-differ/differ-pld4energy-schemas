@@ -1,5 +1,6 @@
 import copy
 import re
+from datetime import UTC, date, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -13,8 +14,10 @@ from helpers.pld_forms import (
     FORM,
     HTTP_BAD_REQUEST,
     HTTP_OK,
+    MIC_SETTINGS,
     OTHER_TARGET,
     PULSES,
+    RHEED_SETTINGS,
     SAMPLE_FILE,
     SI_WAFER,
     SPEC,
@@ -33,8 +36,15 @@ from structlog.testing import CapturingLogger
 
 from differ_pld4e_schemas import pld_deposition
 from differ_pld4e_schemas.dashboards import pld_logbook_dashboard_entry_point
-from differ_pld4e_schemas.dashboards.common.archive import SKIPPED_KINDS, quantity_of
-from differ_pld4e_schemas.dashboards.common.rules import step_time_warnings
+from differ_pld4e_schemas.dashboards.common.archive import (
+    SKIPPED_KINDS,
+    quantity_of,
+    to_form_value,
+)
+from differ_pld4e_schemas.dashboards.common.rules import (
+    SKIPPED_TIME,
+    step_time_warnings,
+)
 from differ_pld4e_schemas.dashboards.pld_logbook import spec as spec_module
 from differ_pld4e_schemas.dashboards.pld_logbook.convert import (
     archive_to_form,
@@ -623,8 +633,9 @@ def test_la_deposition_sample_must_be_in_the_run():
 def test_in_situ_technique_without_files_is_valid():
     data = form(in_situ__0__rheed_pattern_export_files=[])
     assert validate(data, SPEC) == []
-    logbook = _logbook(data)
-    assert logbook['in_situ_measurements'][0]['rheed'] == [{}]
+    rheed = _logbook(data)['in_situ_measurements'][0]['rheed']
+    assert len(rheed) == 1
+    assert not any(key.endswith('_files') for key in rheed[0])
 
 
 def test_in_situ_measurement_needs_sample_and_steps():
@@ -652,6 +663,91 @@ def test_in_situ_measurement_archive():
         'pld_files/run1/in_situ_1/pattern1.png',
         'pld_files/run1/in_situ_1/pattern2.png',
     ]
+
+
+def test_in_situ_settings_archive():
+    measurement = _logbook()['in_situ_measurements'][0]
+    camera = measurement['rheed'][0]['camera_settings']
+    assert camera['image_type'] == 'Single image'
+    assert camera['exposure_time'] == pytest.approx(0.05)  # s
+    assert camera['frames_averaged'] == 4  # noqa: PLR2004
+    # On the lab clock (Europe/Amsterdam, summer time).
+    assert camera['data_recorded'] == '2026-09-21T11:59:09.213000+02:00'
+    gun = measurement['rheed'][0]['gun_settings']
+    assert gun['voltage'] == pytest.approx(25e3)  # V
+    assert gun['filament_current'] == pytest.approx(1.5)
+    mic = measurement['mic'][0]['settings']
+    assert mic['wafer_thickness'] == pytest.approx(500e-6)  # m
+    assert mic['wafer_diameter'] == pytest.approx(50.8e-3)
+    assert mic['biaxial_modulus'] == pytest.approx(180.5e9)  # Pa
+    assert mic['initial_bow'] == pytest.approx(-1.2e-6)
+    assert mic['derivation_method'] == 'Savitzky-Golay'
+    assert mic['decimation_points'] == 100  # noqa: PLR2004
+
+
+def test_in_situ_settings_round_trip():
+    measurement = archive_to_form(_logbook(), SPEC)['in_situ'][0]
+    for key, value in {**RHEED_SETTINGS, **MIC_SETTINGS}.items():
+        assert measurement[key] == pytest.approx(value), key
+
+
+def test_in_situ_settings_are_required_while_the_technique_is_ticked():
+    errors = messages(
+        validate(
+            form(in_situ__0__rheed_voltage=None, in_situ__0__mic_filter=None), SPEC
+        )
+    )
+    assert errors['in_situ.0.rheed_voltage'] == 'Required.'
+    assert errors['in_situ.0.mic_filter'] == 'Required.'
+    data = form()
+    data['in_situ'][0] = {
+        key: value
+        for key, value in data['in_situ'][0].items()
+        if not key.startswith('mic')
+    }
+    assert validate(data, SPEC) == []
+    assert 'mic' not in _logbook(data)['in_situ_measurements'][0]
+
+
+@pytest.mark.parametrize(
+    ('key', 'value', 'message'),
+    [
+        ('rheed_voltage', 30.5, 'Must be at most 30.'),
+        ('rheed_voltage', -1, 'Must be at least 0.'),
+        ('rheed_filament_current', 1.8, 'Must be at most 1.7.'),
+        ('mic_polynomial_order', 0, 'Must be at least 1.'),
+        ('rheed_width', 10.5, 'Enter a whole number.'),
+        ('rheed_tracking', 'Maybe', 'Choose one of the options.'),
+    ],
+)
+def test_in_situ_settings_limits(key, value, message):
+    errors = messages(validate(form(**{f'in_situ__0__{key}': value}), SPEC))
+    assert errors[f'in_situ.0.{key}'] == message
+
+
+@pytest.mark.parametrize(
+    'value',
+    [
+        'Tue Sep 21 11:59:09.213 2026',  # Sep 21 2026 is a Monday
+        'Mon Sep 31 11:59:09.213 2026',
+        'Mon Sep 21 24:00:00 2026',
+        '2026-09-21 11:59:09',
+        'Mon Sep 21 11:59 2026',
+    ],
+)
+def test_in_situ_data_recorded_as_ksa_shows_it(value):
+    errors = messages(validate(form(in_situ__0__rheed_data_recorded=value), SPEC))
+    assert errors['in_situ.0.rheed_data_recorded'] == (
+        'Enter the date and time as KSA 400 shows it, e.g. '
+        'Mon Sep 21 11:59:09.213 2026.'
+    )
+
+
+def test_in_situ_data_recorded_without_milliseconds():
+    data = form(in_situ__0__rheed_data_recorded=' Mon Sep 21 11:59:09 2026')
+    assert validate(data, SPEC) == []
+    camera = _logbook(data)['in_situ_measurements'][0]['rheed'][0]['camera_settings']
+    assert camera['data_recorded'] == '2026-09-21T11:59:09+02:00'
 
 
 def test_in_situ_steps_follow_reordered_steps():
@@ -1032,3 +1128,31 @@ def test_app_reads_logbook(client):
     assert response.json()['system'] == 'LA-PLD'
     response = client.post('/api/form-from-archive', json={'data': {'m_def': 'x.Y'}})
     assert response.status_code == HTTP_BAD_REQUEST
+
+
+def test_in_situ_data_recorded_in_the_skipped_hour_is_refused():
+    # The lab clock went from 02:00 to 03:00 on 2026-03-29.
+    data = form(in_situ__0__rheed_data_recorded='Sun Mar 29 02:30:00.000 2026')
+    errors = messages(validate(data, SPEC))
+    assert errors['in_situ.0.rheed_data_recorded'] == SKIPPED_TIME
+    data = form(in_situ__0__rheed_data_recorded='Sun Mar 29 03:30:00.000 2026')
+    assert validate(data, SPEC) == []
+
+
+@pytest.mark.parametrize(
+    ('stored', 'shown'),
+    [
+        ('2026-09-21T11:59:09.213000+02:00', 'Mon Sep 21 11:59:09.213 2026'),
+        ('2026-09-21T09:59:09.213Z', 'Mon Sep 21 11:59:09.213 2026'),
+        # NOMAD stores UTC without an offset.
+        ('2026-09-21T09:59:09.213000', 'Mon Sep 21 11:59:09.213 2026'),
+        ('2026-12-01T10:00:00+00:00', 'Tue Dec 01 11:00:00.000 2026'),
+        (datetime(2026, 9, 21, 9, 59, 9, tzinfo=UTC), 'Mon Sep 21 11:59:09.000 2026'),
+        (date(2026, 9, 21), 'Mon Sep 21 00:00:00.000 2026'),
+        # Not a date: kept, for validation to report.
+        ('yesterday', 'yesterday'),
+    ],
+)
+def test_in_situ_data_recorded_read_back(stored, shown):
+    field = {'kind': 'timestamp'}
+    assert to_form_value(stored, field, None) == shown

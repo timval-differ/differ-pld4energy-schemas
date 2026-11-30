@@ -47,6 +47,26 @@ CHANGES = {
     'no date': {'run.date': DELETE},
     'no time': {'run.time': ''},
     'unknown system': {'run.system': 'XX'},
+    # Dates and times as KSA 400 shows them (RHEED data recorded)
+    **{
+        f'KSA time {name}': {'in_situ.0.rheed_data_recorded': value}
+        for name, value in {
+            'without milliseconds': 'Mon Sep 21 11:59:09 2026',
+            'with one digit of milliseconds': 'Mon Sep 21 11:59:09.2 2026',
+            'with four digits of milliseconds': 'Mon Sep 21 11:59:09.2134 2026',
+            'with another separator': 'Mon Sep 21 11:59:09x213 2026',
+            'with a space for the dot': 'Mon Sep 21 11:59:09 213 2026',
+            'with a padded day': 'Thu Oct  1 08:00:00.000 2026',
+            'with a double space': 'Mon  Sep 21 11:59:09.213 2026',
+            'with spaces around': ' Mon Sep 21 11:59:09.213 2026 ',
+            'with the wrong weekday': 'Tue Sep 21 11:59:09.213 2026',
+            'not in the calendar': 'Wed Sep 31 11:59:09.213 2026',
+            'past midnight': 'Mon Sep 21 24:00:00.000 2026',
+            'of year 50': 'Sat Jan 01 00:00:00.000 0050',
+            'in lower case': 'mon sep 21 11:59:09.213 2026',
+            'as ISO': '2026-09-21T11:59:09.213',
+        }.items()
+    },
     # Numbers
     'number too large': {'chamber.base_pressure': '1e400'},
     'number with a decimal comma': {'chamber.base_pressure': '1,5e-8'},

@@ -78,11 +78,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -320,11 +353,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -501,11 +567,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -672,11 +771,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -853,11 +985,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -1034,11 +1199,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -1215,11 +1413,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -1396,11 +1627,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -1577,11 +1841,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -1758,11 +2055,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -1939,11 +2269,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -2119,11 +2482,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -2308,11 +2704,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -2464,6 +2893,2907 @@
      "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
     },
     "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time without milliseconds",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.2 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time with one digit of milliseconds",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.2134 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time with four digits of milliseconds",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09x213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time with another separator",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09 213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time with a space for the dot",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Thu Oct  1 08:00:00.000 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time with a padded day",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon  Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time with a double space",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": " Mon Sep 21 11:59:09.213 2026 ",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time with spaces around",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Tue Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time with the wrong weekday",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Wed Sep 31 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time not in the calendar",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 24:00:00.000 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time past midnight",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Sat Jan 01 00:00:00.000 0050",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time of year 50",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "mon sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time in lower case",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
+      "message": "Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.",
+      "path": "in_situ.0.rheed_data_recorded"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-08,
+      "particle_reduction_plate": "in use",
+      "substrate_carrier": "4\" wafer carrier"
+     },
+     "in_situ": [
+      {
+       "la_eds": true,
+       "la_eds_energy_offset": 100,
+       "la_eds_energy_per_channel": 10,
+       "la_eds_sp0_files": [
+        "pld_files/run1/in_situ_1/spectrum.sp0"
+       ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
+       "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "2026-09-21T11:59:09.213",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
+       "rheed_pattern_export_files": [
+        "pld_files/run1/in_situ_1/pattern1.png",
+        "pld_files/run1/in_situ_1/pattern2.png"
+       ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "laser": {
+      "energy_after_chamber": 420,
+      "energy_before_chamber": 500,
+      "transmission_window_1_manual": false,
+      "transmission_window_2": 92
+     },
+     "logfiles": {
+      "system_logfiles": [
+       "pld_files/run1/logfiles/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "STO on Si",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "LA-PLD",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "drift_compensation": true,
+       "end_time": "10:05",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_output": 35,
+       "heating_mode": "Laser heating (PID)",
+       "laser_output_limitation": 50,
+       "pressure": 0.1,
+       "ramp_on": true,
+       "ramp_rate": 10,
+       "start_time": "09:20",
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "temperature_setpoint": 700,
+       "type": "heating",
+       "uid": "step1",
+       "valve_position": 30,
+       "valve_position_fixed": true
+      },
+      {
+       "actual_current": 4.9,
+       "actual_voltage": 19.8,
+       "atmosphere": "Background gas",
+       "attenuator_position": 60,
+       "drift_compensation": true,
+       "end_time": "10:40",
+       "film_thickness": 20,
+       "film_thickness_unit": "nm",
+       "fix_output": false,
+       "gas_O2": true,
+       "gas_O2_flow_readout": 4.9,
+       "gas_O2_flow_setpoint": 5,
+       "heater_scan_axis": "X",
+       "heater_scan_type": "Polar scan",
+       "heater_size": "25mm / 1\"",
+       "heating_mode": "Laser heating (PID)",
+       "laser_energy": 30,
+       "laser_fluence": 1.5,
+       "laser_frequency": 1,
+       "laser_mode": "HV NGR",
+       "laser_output_limitation": 50,
+       "laser_voltage": 22,
+       "magnification": "5X",
+       "mask_size": "5x18",
+       "max_laser_frequency": 50,
+       "number_of_laser_pulses": 3000,
+       "number_of_scans": 10,
+       "pressure": 0.1,
+       "pulse_spacing": 0.5,
+       "radius_start": 0,
+       "radius_stop": 40,
+       "sample": "new:sub1",
+       "scan_speed_x": 2,
+       "scan_speed_y": 1.5,
+       "scan_width_x": 10,
+       "scan_width_y": 8,
+       "spin": 0,
+       "spot_height": 1,
+       "spot_size": 2,
+       "spot_width": 1,
+       "start_time": "10:10",
+       "start_x_position": 0,
+       "start_y_position": 0,
+       "start_z_position": 5,
+       "substrate_temperature": 700,
+       "supply_current": 5,
+       "supply_voltage": 20,
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_area": "Square filled",
+       "target_scan_axis": "X",
+       "target_select": 0,
+       "target_size": "25mm / 1\"",
+       "tilt": 0,
+       "type": "deposition",
+       "uid": "step2",
+       "valve_position": 30,
+       "valve_position_fixed": true,
+       "x": 1,
+       "x_offset": 1,
+       "y": 2,
+       "y_offset": 1,
+       "z": 50
+      }
+     ],
+     "targets": [
+      {
+       "material": "SrTiO3",
+       "target": "../uploads/target_db/archive/target1#/data",
+       "target_number": "2",
+       "uid": "t1"
+      }
+     ]
+    },
+    "name": "KSA time as ISO",
+    "warnings": []
+   },
+   {
+    "computed": {
+     "laser.transmission_window_1_calculated": 91.30434782608695,
+     "samples.0.name": "Si_SrTiO3-20nm",
+     "samples.0.sample_id": "LA-PLD_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
     "errors": [
      {
       "message": "Enter a number.",
@@ -2484,11 +5814,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -2655,11 +6018,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -2831,11 +6227,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -3007,11 +6436,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -3178,11 +6640,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -3354,11 +6849,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -3530,11 +7058,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -3706,11 +7267,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -3882,11 +7476,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -4053,11 +7680,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -4229,11 +7889,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -4405,11 +8098,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -4576,11 +8302,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -4752,11 +8511,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -4928,11 +8720,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -5104,11 +8929,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -5280,11 +9138,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -5456,11 +9347,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -5633,11 +9557,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -5810,11 +9767,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -5986,11 +9976,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -6164,11 +10187,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -6346,11 +10402,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -6515,11 +10604,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -6707,11 +10829,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -6881,11 +11036,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -7065,11 +11253,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -7236,11 +11457,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -7409,11 +11663,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -7588,11 +11875,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -7767,11 +12087,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -7943,11 +12296,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -8029,11 +12415,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -8209,10 +12628,43 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pending:a1b2/pattern1.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -8388,11 +12840,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -8564,11 +13049,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -8739,11 +13257,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -8911,11 +13462,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -9083,11 +13667,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -9259,11 +13876,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -9430,11 +14080,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -9606,11 +14289,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -9778,11 +14494,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -9949,11 +14698,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -10120,11 +14902,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -10296,11 +15111,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -10472,11 +15320,44 @@
        "la_eds_sp0_files": [
         "pld_files/run1/in_situ_1/spectrum.sp0"
        ],
+       "mic": true,
+       "mic_biaxial_modulus": 180.5,
+       "mic_decimation_method": "None",
+       "mic_decimation_points": 100,
+       "mic_derivation_method": "Savitzky-Golay",
+       "mic_export_files": [
+        "pld_files/run1/in_situ_1/curvature.csv"
+       ],
+       "mic_filter": "No filter",
+       "mic_filter_method": "Simple",
+       "mic_filter_points": 5,
+       "mic_initial_bow": -1.2,
+       "mic_polynomial_order": 2,
+       "mic_process_noise_variance": 10,
+       "mic_wafer_diameter": 50.8,
+       "mic_wafer_material": "other",
+       "mic_wafer_thickness": 500,
+       "mic_window_length": 21,
        "rheed": true,
+       "rheed_background_subtraction": 0.5,
+       "rheed_bit_depth": 12,
+       "rheed_compression": "None",
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.213 2026",
+       "rheed_delay": 1.5,
+       "rheed_elapsed_time": 120.5,
+       "rheed_exposure_time": 50,
+       "rheed_filament_current": 1.5,
+       "rheed_frames_averaged": 4,
+       "rheed_height": 768,
+       "rheed_image_type": "Single image",
+       "rheed_mode": "Grayscale",
        "rheed_pattern_export_files": [
         "pld_files/run1/in_situ_1/pattern1.png",
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
+       "rheed_tracking": "Off",
+       "rheed_voltage": 25,
+       "rheed_width": 1024,
        "sample": "new:sub1",
        "se": true,
        "se_export_files": [
@@ -14470,6 +19351,215 @@
        }
       },
       {
+       "archive": "rheed.camera_settings.image_type",
+       "group": "RHEED camera: general",
+       "key": "rheed_image_type",
+       "kind": "select",
+       "label": "Image type",
+       "options": [
+        "Single image",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.exposure_time",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_exposure_time",
+       "kind": "number",
+       "label": "Exposure time",
+       "required": true,
+       "unit": "ms",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.frames_averaged",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_frames_averaged",
+       "kind": "integer",
+       "label": "Average (frames)",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.background_subtraction",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_background_subtraction",
+       "kind": "number",
+       "label": "Background subtraction",
+       "required": true,
+       "unit": null,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.tracking",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_tracking",
+       "kind": "select",
+       "label": "Tracking",
+       "options": [
+        "On",
+        "Off",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.delay",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_delay",
+       "kind": "number",
+       "label": "Delay",
+       "required": true,
+       "unit": "s",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.width",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_width",
+       "kind": "integer",
+       "label": "Width (pixels)",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.height",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_height",
+       "kind": "integer",
+       "label": "Height (pixels)",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.mode",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_mode",
+       "kind": "select",
+       "label": "Mode",
+       "options": [
+        "Grayscale",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.bit_depth",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_bit_depth",
+       "kind": "integer",
+       "label": "Bit depth",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.compression",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_compression",
+       "kind": "select",
+       "label": "Compression",
+       "options": [
+        "None",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.data_recorded",
+       "group": "RHEED camera: time",
+       "help": "As KSA 400 shows it, on the lab clock.",
+       "key": "rheed_data_recorded",
+       "kind": "timestamp",
+       "label": "Data recorded",
+       "placeholder": "Mon Sep 21 11:59:09.213 2026",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.elapsed_time",
+       "group": "RHEED camera: time",
+       "key": "rheed_elapsed_time",
+       "kind": "number",
+       "label": "Elapsed time",
+       "required": true,
+       "unit": "s",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.gun_settings.voltage",
+       "group": "RHEED gun",
+       "key": "rheed_voltage",
+       "kind": "number",
+       "label": "Voltage",
+       "max": 30,
+       "min": 0,
+       "required": true,
+       "unit": "kV",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.gun_settings.filament_current",
+       "group": "RHEED gun",
+       "key": "rheed_filament_current",
+       "kind": "number",
+       "label": "Filament current",
+       "max": 1.7,
+       "min": 0,
+       "required": true,
+       "unit": "A",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
        "archive": null,
        "group": "MIC (EZ-Curve)",
        "key": "mic",
@@ -14545,6 +19635,200 @@
        "kind": "textarea",
        "label": "Comments",
        "required": false,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.wafer_thickness",
+       "group": "MIC: wafer parameters",
+       "key": "mic_wafer_thickness",
+       "kind": "number",
+       "label": "Thickness",
+       "required": true,
+       "unit": "um",
+       "unit_label": "µm",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.wafer_diameter",
+       "group": "MIC: wafer parameters",
+       "key": "mic_wafer_diameter",
+       "kind": "number",
+       "label": "Diameter",
+       "required": true,
+       "unit": "mm",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.wafer_material",
+       "group": "MIC: wafer parameters",
+       "key": "mic_wafer_material",
+       "kind": "select",
+       "label": "Wafer material",
+       "options": [
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.biaxial_modulus",
+       "group": "MIC: wafer parameters",
+       "key": "mic_biaxial_modulus",
+       "kind": "number",
+       "label": "Biaxial modulus",
+       "required": true,
+       "unit": "GPa",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.initial_bow",
+       "group": "MIC: wafer parameters",
+       "key": "mic_initial_bow",
+       "kind": "number",
+       "label": "Initial bow",
+       "required": true,
+       "unit": "um",
+       "unit_label": "µm",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.process_noise_variance",
+       "group": "MIC: derivation parameters",
+       "key": "mic_process_noise_variance",
+       "kind": "integer",
+       "label": "Proc. n. variance",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.derivation_method",
+       "group": "MIC: derivation parameters",
+       "key": "mic_derivation_method",
+       "kind": "select",
+       "label": "Method",
+       "options": [
+        "Savitzky-Golay",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.polynomial_order",
+       "group": "MIC: derivation parameters",
+       "key": "mic_polynomial_order",
+       "kind": "integer",
+       "label": "Polynomial order",
+       "min": 1,
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.window_length",
+       "group": "MIC: derivation parameters",
+       "key": "mic_window_length",
+       "kind": "integer",
+       "label": "Window length",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.filter_points",
+       "group": "MIC: measurement filtering",
+       "key": "mic_filter_points",
+       "kind": "integer",
+       "label": "Number of points",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.filter_method",
+       "group": "MIC: measurement filtering",
+       "key": "mic_filter_method",
+       "kind": "select",
+       "label": "Method",
+       "options": [
+        "Simple",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.filter",
+       "group": "MIC: measurement filtering",
+       "key": "mic_filter",
+       "kind": "select",
+       "label": "Filter",
+       "options": [
+        "No filter",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.decimation_points",
+       "group": "MIC: decimation",
+       "key": "mic_decimation_points",
+       "kind": "integer",
+       "label": "Number of points",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.decimation_method",
+       "group": "MIC: decimation",
+       "key": "mic_decimation_method",
+       "kind": "select",
+       "label": "Method",
+       "options": [
+        "None",
+        "other"
+       ],
+       "required": true,
        "visible_if": {
         "equals": true,
         "key": "mic"

@@ -28,12 +28,14 @@ from .samples import (
     sample_choices,
 )
 from .values import (
+    TIMESTAMP_EXAMPLE,
     evaluate,
     is_empty,
     is_grouped_number,
     options,
     parse_date,
     parse_time,
+    parse_timestamp,
     step_times,
     to_number,
     visible_fields,
@@ -105,6 +107,7 @@ TYPE_ERRORS = {
     'bool': (lambda value: isinstance(value, bool), 'Tick or untick this box.'),
     'text': (lambda value: isinstance(value, str), 'Enter text.'),
     'textarea': (lambda value: isinstance(value, str), 'Enter text.'),
+    'timestamp': (lambda value: isinstance(value, str), 'Enter text.'),
     'step_choice': (
         lambda value: (
             isinstance(value, list) and all(isinstance(v, str) for v in value)
@@ -146,6 +149,30 @@ def _number_error(field: dict, value) -> str | None:
     return None
 
 
+TIMESTAMP_FORMAT = (
+    f'Enter the date and time as KSA 400 shows it, e.g. {TIMESTAMP_EXAMPLE}.'
+)
+
+
+def _timestamp_error(field: dict, value) -> str | None:  # noqa: ARG001
+    moment = parse_timestamp(value)
+    if moment is None:
+        return TIMESTAMP_FORMAT
+    # Checked only here, as for the run start: the browser does not know the
+    # lab's clock changes. Stored, such a time would come back an hour later.
+    if is_skipped(moment.date(), moment.time()):
+        return SKIPPED_TIME
+    return None
+
+
+# Kinds whose value has errors of its own, by a function of (field, value).
+VALUE_ERRORS = {
+    'number': _number_error,
+    'integer': _number_error,
+    'timestamp': _timestamp_error,
+}
+
+
 def step_choices(root: dict) -> list:
     """Values a measurement uses to name a process step of the run."""
     return [step.get('uid') for step in root.get('steps') or [] if step.get('uid')]
@@ -161,8 +188,8 @@ def _field_error(
             return message
     if kind == 'files' and any(v.startswith('pending:') for v in value):
         return NOT_UPLOADED
-    if kind in ('number', 'integer'):
-        return _number_error(field, value)
+    if kind in VALUE_ERRORS:
+        return VALUE_ERRORS[kind](field, value)
     if kind == 'reference' and field.get('database'):
         return database_reference_error(value, database)
     checks = {

@@ -18,6 +18,7 @@ from differ_pld4e_schemas.laser import LaserCalibration
 from ..common.archive import (
     SKIPPED_KINDS,
     fill,
+    get_path,
     normalize_reference,
     quantity_of,
     read,
@@ -105,7 +106,7 @@ def _techniques_to_form(entry: dict, fields: list) -> dict:
         technique_cls = _technique_class(technique)
         values = entry[technique][0]
         for field in _technique_fields(fields, technique):
-            value = values.get(field['archive'])
+            value = get_path(values, field['archive'])  # settings are nested
             if value is not None:
                 item[field['form_key']] = to_form_value(
                     value, field, quantity_of(technique_cls, field['archive'])

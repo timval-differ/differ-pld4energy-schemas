@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import date, time, timedelta
+from datetime import date, datetime, time, timedelta
 
 from differ_pld4e_schemas.time_zone import lab_instant
 
@@ -140,6 +140,53 @@ def parse_time(value):
         return time.fromisoformat(value)
     except ValueError:
         return None
+
+
+# A date and time as the KSA 400 software shows it, e.g. 'Mon Sep 21
+# 11:59:09.213 2026'. The same pattern is in static/rules.js (isTimestamp).
+WEEKDAYS = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')
+MONTHS = (
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+)  # fmt: skip
+TIMESTAMP = re.compile(
+    rf'({"|".join(WEEKDAYS)}) ({"|".join(MONTHS)}) +([0-9]{{1,2}}) '
+    r'([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\.([0-9]{1,3}))? ([0-9]{4})'
+)
+TIMESTAMP_EXAMPLE = 'Mon Sep 21 11:59:09.213 2026'
+
+
+def parse_timestamp(value):
+    """
+    A datetime (naive, on the lab's clock) from a KSA 400 date and time such as
+    'Mon Sep 21 11:59:09.213 2026', or None. The day of the week must be that
+    of the date, to catch a mistyped date.
+    """
+    match = TIMESTAMP.fullmatch(value.strip()) if isinstance(value, str) else None
+    if not match:
+        return None
+    weekday, month, day, hour, minute, second, milli, year = match.groups()
+    try:
+        moment = datetime(
+            int(year),
+            MONTHS.index(month) + 1,
+            int(day),
+            int(hour),
+            int(minute),
+            int(second),
+            int((milli or '0').ljust(3, '0')) * 1000,
+        )
+    except ValueError:
+        return None
+    return moment if WEEKDAYS[moment.weekday()] == weekday else None
+
+
+def format_timestamp(moment: datetime) -> str:
+    """`moment` as the KSA 400 software shows it (see parse_timestamp)."""
+    return (
+        f'{WEEKDAYS[moment.weekday()]} {MONTHS[moment.month - 1]} {moment.day:02d} '
+        f'{moment:%H:%M:%S}.{moment.microsecond // 1000:03d} {moment.year}'
+    )
 
 
 # A step time this much before the previous time is on the next day.

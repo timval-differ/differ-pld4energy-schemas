@@ -105,6 +105,41 @@ DEPOSITION = {
     **LASER,
 }
 
+# Settings of the in-situ techniques, all required while a technique is ticked.
+RHEED_SETTINGS = {
+    'rheed_image_type': 'Single image',
+    'rheed_exposure_time': 50,
+    'rheed_frames_averaged': 4,
+    'rheed_background_subtraction': 0.5,
+    'rheed_tracking': 'Off',
+    'rheed_delay': 1.5,
+    'rheed_width': 1024,
+    'rheed_height': 768,
+    'rheed_mode': 'Grayscale',
+    'rheed_bit_depth': 12,
+    'rheed_compression': 'None',
+    'rheed_data_recorded': 'Mon Sep 21 11:59:09.213 2026',
+    'rheed_elapsed_time': 120.5,
+    'rheed_voltage': 25,
+    'rheed_filament_current': 1.5,
+}
+MIC_SETTINGS = {
+    'mic_wafer_thickness': 500,
+    'mic_wafer_diameter': 50.8,
+    'mic_wafer_material': 'other',
+    'mic_biaxial_modulus': 180.5,
+    'mic_initial_bow': -1.2,
+    'mic_process_noise_variance': 10,
+    'mic_derivation_method': 'Savitzky-Golay',
+    'mic_polynomial_order': 2,
+    'mic_window_length': 21,
+    'mic_filter_points': 5,
+    'mic_filter_method': 'Simple',
+    'mic_filter': 'No filter',
+    'mic_decimation_points': 100,
+    'mic_decimation_method': 'None',
+}
+
 FORM = {
     'run': {
         'operator_name': 'Ada Lovelace',
@@ -164,6 +199,10 @@ FORM = {
                 'pld_files/run1/in_situ_1/pattern1.png',
                 'pld_files/run1/in_situ_1/pattern2.png',
             ],
+            **RHEED_SETTINGS,
+            'mic': True,
+            'mic_export_files': ['pld_files/run1/in_situ_1/curvature.csv'],
+            **MIC_SETTINGS,
             'se': True,
             'se_native_files': ['pld_files/run1/in_situ_1/ellipsometry.SE'],
             'se_export_files': ['pld_files/run1/in_situ_1/ellipsometry.dat'],

@@ -10,10 +10,19 @@ from __future__ import annotations
 import copy
 import math
 import re
+from datetime import date, datetime, time
 
 from nomad.units import ureg
 
-from .values import is_empty, to_number, visible_fields
+from differ_pld4e_schemas.time_zone import lab_instant, lab_wall_time
+
+from .values import (
+    format_timestamp,
+    is_empty,
+    parse_timestamp,
+    to_number,
+    visible_fields,
+)
 
 # Kinds whose value the converter of each dashboard handles itself.
 SKIPPED_KINDS = (
@@ -135,12 +144,34 @@ def to_archive_value(value, field: dict, quantity):
         return int(round(number)) if kind == 'integer' else number
     if kind == 'target_choice':
         return value
+    if kind == 'timestamp':
+        # Validated before: entered on the lab's clock, stored as an instant.
+        moment = parse_timestamp(value)
+        return lab_instant(moment.date(), moment.time()).isoformat()
     if kind == 'files':
         # A string would otherwise become a list of its characters.
         if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
             raise ValueError('Files must be a list of file names.')
         return list(value)
     return str(value)
+
+
+def _timestamp_form_value(value):
+    """
+    A stored date and time as KSA 400 shows it, on the lab's clock. A date
+    without a time (e.g. from a hand-written YAML file) is midnight on the lab's
+    clock; a text that is not a date is kept, for validation to report.
+    """
+    if isinstance(value, date) and not isinstance(value, datetime):
+        return format_timestamp(datetime.combine(value, time()))
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value)
+        except ValueError:
+            return value
+    if not isinstance(value, datetime):
+        return value
+    return format_timestamp(lab_wall_time(value).replace(tzinfo=None))
 
 
 def to_form_value(value, field: dict, quantity):
@@ -152,6 +183,8 @@ def to_form_value(value, field: dict, quantity):
         value = int(round(value)) if kind == 'integer' else float(f'{value:.12g}')
     if kind == 'target_choice':
         return normalize_reference(value)
+    if kind == 'timestamp' and value is not None:
+        return _timestamp_form_value(value)
     return value
 
 

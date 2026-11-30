@@ -96,6 +96,27 @@ export function createRules(ctx) {
       && moment.getUTCMonth() === month - 1 && moment.getUTCDate() === day;
   }
 
+  /*
+   * A date and time as KSA 400 shows it, e.g. 'Mon Sep 21 11:59:09.213 2026':
+   * a real date whose day of the week is right (mirror values.parse_timestamp).
+   */
+  const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const TIMESTAMP = new RegExp(`^(${WEEKDAYS.join('|')}) (${MONTHS.join('|')}) +([0-9]{1,2}) `
+    + String.raw`([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\.([0-9]{1,3}))? ([0-9]{4})$`);
+  function isTimestamp(value) {
+    const match = TIMESTAMP.exec(typeof value === 'string' ? value.trim() : '');
+    if (!match) return false;
+    const [weekday, month, day, hour, minute, second, , year] = match.slice(1);
+    const moment = new Date(0);
+    // Not Date.UTC: it takes years 0-99 as 1900-1999.
+    moment.setUTCFullYear(Number(year), MONTHS.indexOf(month), Number(day));
+    return Number(year) >= 1 && moment.getUTCFullYear() === Number(year)
+      && moment.getUTCMonth() === MONTHS.indexOf(month) && moment.getUTCDate() === Number(day)
+      && Number(hour) < 24 && Number(minute) < 60 && Number(second) < 60
+      && WEEKDAYS[(moment.getUTCDay() + 6) % 7] === weekday;
+  }
+
   /* hh:mm on a 24-hour clock (mirror values.parse_time). */
   function isTime(value) {
     return clockMinutes(value) !== null;
@@ -260,6 +281,7 @@ export function createRules(ctx) {
     bool: [(value) => typeof value === 'boolean', 'Tick or untick this box.'],
     text: [(value) => typeof value === 'string', 'Enter text.'],
     textarea: [(value) => typeof value === 'string', 'Enter text.'],
+    timestamp: [(value) => typeof value === 'string', 'Enter text.'],
     step_choice: [isTextList, 'Choose steps listed under Process steps.'],
     sample_mask: [isTextList, 'Choose samples listed under Samples.'],
     files: [isTextList, 'Add the files again.'],
@@ -376,6 +398,8 @@ export function createRules(ctx) {
       if (!isDate(value)) return 'Enter a date.';
     } else if (kind === 'time') {
       if (!isTime(value)) return 'Enter a time (hh:mm).';
+    } else if (kind === 'timestamp') {
+      if (!isTimestamp(value)) return 'Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.';
     } else if (kind === 'reference' && field.database) {
       const database = ctx.spec.database_upload_id;
       if (!database) return 'The target and substrate database is not set up in NOMAD yet. Ask a maintainer.';
@@ -572,6 +596,7 @@ export function createRules(ctx) {
     isGroupedNumber,
     isDate,
     isTime,
+    isTimestamp,
     COMPUTED,
     compute,
     madeHere,

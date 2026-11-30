@@ -5,7 +5,8 @@ Field keys:
     key          key in the form data of the containing section or list item
     label        label shown in the form
     kind         text | textarea | number | integer | select | bool | date |
-                 time | reference | target_choice | sample_choice |
+                 time | timestamp (a date and time as KSA 400 shows it) |
+                 reference | target_choice | sample_choice |
                  sample_mask (the samples a step covers, by sample choice) |
                  step_choice (several process steps, by uid) | rows |
                  files (a list of uploaded file paths) | computed
@@ -60,6 +61,7 @@ KNOWN_KINDS = frozenset(
         'bool',
         'date',
         'time',
+        'timestamp',
         'reference',
         'target_choice',
         'sample_choice',

@@ -33,6 +33,10 @@ SP0_EXAMPLE = (
 SE_EXAMPLE = (
     Path(__file__).resolve().parents[1] / 'data/exports/SE/synthetic_completeease4.dat'
 )
+MIC_EXAMPLE = (
+    Path(__file__).resolve().parents[1]
+    / 'data/exports/MIC/EZ-CURVE_dated_09_October_2026_timestamped_11h_51m_13s.csv'
+)
 # The test forms enter E0 and the energy per channel by hand, which differ
 # from the calibration in the example spectrum.
 SP0_CALIBRATION_DIFFERS = {
@@ -65,12 +69,13 @@ def _write(directory, module, data):
 def test_dashboard_files_process_without_errors(tmp_path, name):
     module, data = FORMS[name]
     result = _write(tmp_path, module, data)
-    # The LA-EDS spectrum and SE export the PLD forms list, as uploaded by the
+    # The LA-EDS spectrum, SE and MIC exports the PLD forms list, as uploaded by the
     # dashboard.
     for measurement in data.get('in_situ', []):
         for key, example in (
             ('la_eds_sp0_files', SP0_EXAMPLE),
             ('se_export_files', SE_EXAMPLE),
+            ('mic_export_files', MIC_EXAMPLE),
         ):
             for path in measurement.get(key, []):
                 (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)

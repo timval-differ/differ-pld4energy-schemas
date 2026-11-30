@@ -26,7 +26,7 @@ from nomad.datamodel.metainfo.basesections import (
 )
 from nomad.datamodel.metainfo.plot import PlotlyFigure, PlotSection
 from nomad.datamodel.results import ELN, Results
-from nomad.metainfo import MEnum, Quantity, Reference, Section, SubSection
+from nomad.metainfo import Datetime, MEnum, Quantity, Reference, Section, SubSection
 from nomad.units import ureg
 from pint.errors import PintError
 
@@ -44,8 +44,11 @@ __all__ = [
     'LAEDS',
     'LAEDSSpectrum',
     'MIC',
+    'MICSettings',
     'OES',
     'RHEED',
+    'RHEEDCameraSettings',
+    'RHEEDGunSettings',
     'SE',
     'SEData',
     'SESettings',
@@ -330,6 +333,102 @@ def _technique_exports(technique, archive, logger, files, reader) -> list:
     return exports
 
 
+def _setting(type_, description=None, unit=None, display_unit=None):
+    """A setting entered by hand (in the logbook dashboard or NOMAD's editor)."""
+    if isinstance(type_, MEnum):
+        component = ELNComponentEnum.EnumEditQuantity
+    elif type_ is Datetime:
+        component = ELNComponentEnum.DateTimeEditQuantity
+    else:
+        component = ELNComponentEnum.NumberEditQuantity
+    eln = {'component': component}
+    if display_unit:
+        eln['defaultDisplayUnit'] = display_unit
+    return Quantity(
+        type=type_,
+        unit=unit,
+        description=description,
+        a_eln=ELNAnnotation(**eln),
+    )
+
+
+# Choices of the settings dropdowns. 'other' stands in for the options not
+# collected from the researchers yet.
+OTHER = 'other'
+RHEED_IMAGE_TYPES = ('Single image', OTHER)
+RHEED_TRACKING = ('On', 'Off', OTHER)
+RHEED_IMAGE_MODES = ('Grayscale', OTHER)
+RHEED_COMPRESSIONS = ('None', OTHER)
+# The limits of the RHEED gun's supply.
+RHEED_GUN_MAX_VOLTAGE_KV = 30
+RHEED_GUN_MAX_FILAMENT_CURRENT_A = 1.7
+MIC_WAFER_MATERIALS = (OTHER,)
+MIC_DERIVATION_METHODS = ('Savitzky-Golay', OTHER)
+MIC_FILTER_METHODS = ('Simple', OTHER)
+MIC_FILTERS = ('No filter', OTHER)
+MIC_DECIMATION_METHODS = ('None', OTHER)
+
+
+class RHEEDCameraSettings(ArchiveSection):
+    """The settings of the RHEED camera, as shown in the KSA 400 software."""
+
+    m_def = Section(label='RHEED camera settings')
+    image_type = _setting(MEnum(*RHEED_IMAGE_TYPES))
+    exposure_time = _setting(float, unit='s', display_unit='ms')
+    frames_averaged = _setting(int, 'Number of frames averaged ("Average").')
+    background_subtraction = _setting(float)
+    tracking = _setting(MEnum(*RHEED_TRACKING))
+    delay = _setting(float, unit='s')
+    width = _setting(int, 'Image width in pixels.')
+    height = _setting(int, 'Image height in pixels.')
+    mode = _setting(MEnum(*RHEED_IMAGE_MODES))
+    bit_depth = _setting(int)
+    compression = _setting(MEnum(*RHEED_COMPRESSIONS))
+    data_recorded = _setting(
+        Datetime, 'When the data was recorded ("Data recorded" in KSA 400).'
+    )
+    elapsed_time = _setting(float, unit='s')
+
+
+class RHEEDGunSettings(ArchiveSection):
+    """The settings of the RHEED electron gun."""
+
+    m_def = Section(label='RHEED gun settings')
+    voltage = _setting(
+        float,
+        f'Acceleration voltage, 0-{RHEED_GUN_MAX_VOLTAGE_KV} kV.',
+        unit='V',
+        display_unit='kV',
+    )
+    filament_current = _setting(
+        float, f'0-{RHEED_GUN_MAX_FILAMENT_CURRENT_A} A.', unit='A'
+    )
+
+    def normalize(self, archive: EntryArchive, logger: BoundLogger) -> None:
+        super().normalize(archive, logger)
+        # The dashboard refuses these; a value typed in NOMAD's editor is kept,
+        # with a warning, as the entry cannot be refused there.
+        limits = (
+            ('voltage', 'voltage', RHEED_GUN_MAX_VOLTAGE_KV, 'kV'),
+            (
+                'filament_current',
+                'filament current',
+                RHEED_GUN_MAX_FILAMENT_CURRENT_A,
+                'A',
+            ),
+        )
+        for name, label, maximum, unit in limits:
+            value = self.m_get(name)
+            if value is None:
+                continue
+            magnitude = value.to(unit).magnitude
+            if not 0 <= magnitude <= maximum:
+                logger.warning(
+                    f'RHEED gun {label} {magnitude:g} {unit} is outside the '
+                    f'range of the gun, 0-{maximum} {unit}.'
+                )
+
+
 class RHEED(InSituTechnique, PlotSection):
     """
     RHEED captures from the KSA 400 software. The exported ROI intensity maps
@@ -337,6 +436,8 @@ class RHEED(InSituTechnique, PlotSection):
     """
 
     m_def = Section(label='RHEED')
+    camera_settings = SubSection(section_def=RHEEDCameraSettings)
+    gun_settings = SubSection(section_def=RHEEDGunSettings)
     pattern_native_files = _files('Pattern captures, native KSA 400 format (.img).')
     pattern_export_files = _files('Pattern captures, exported images (.png).')
     roi_intensity_native_files = _files(
@@ -476,6 +577,35 @@ class CurvatureData(ExportedData):
         return figures
 
 
+class MICSettings(ArchiveSection):
+    """
+    The settings of the EZ-Curve software: the wafer parameters, and how the
+    measurement is derived, filtered and decimated.
+    """
+
+    m_def = Section(label='MIC settings')
+    # Wafer parameters
+    wafer_thickness = _setting(float, unit='m', display_unit='µm')
+    wafer_diameter = _setting(float, unit='m', display_unit='mm')
+    wafer_material = _setting(MEnum(*MIC_WAFER_MATERIALS))
+    biaxial_modulus = _setting(
+        float, 'Biaxial modulus of the wafer.', unit='Pa', display_unit='GPa'
+    )
+    initial_bow = _setting(float, unit='m', display_unit='µm')
+    # Derivation parameters
+    process_noise_variance = _setting(int, '"Proc. n. variance" in EZ-Curve.')
+    derivation_method = _setting(MEnum(*MIC_DERIVATION_METHODS))
+    polynomial_order = _setting(int, 'At least 1.')
+    window_length = _setting(int)
+    # Measurement filtering
+    filter_points = _setting(int, 'Number of points of the measurement filter.')
+    filter_method = _setting(MEnum(*MIC_FILTER_METHODS))
+    filter = _setting(MEnum(*MIC_FILTERS))
+    # Decimation
+    decimation_points = _setting(int, 'Number of points of the decimation.')
+    decimation_method = _setting(MEnum(*MIC_DECIMATION_METHODS))
+
+
 class MIC(InSituTechnique, PlotSection):
     """
     Magnification inferred curvature, from the EZ-Curve software. The exported
@@ -483,6 +613,7 @@ class MIC(InSituTechnique, PlotSection):
     """
 
     m_def = Section(label='MIC')
+    settings = SubSection(section_def=MICSettings)
     native_files = _files('Native EZ-Curve files (.ezc).')
     export_files = _files('Exported curvature data (.csv).')
     curvature_data = SubSection(

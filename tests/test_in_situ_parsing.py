@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 from helpers import ENTRY_CREATE_TIME
 from nomad.datamodel import EntryArchive, EntryMetadata
+from nomad.units import ureg
 from structlog.testing import CapturingLogger
 
 from differ_pld4e_schemas.in_situ import (
@@ -14,6 +15,7 @@ from differ_pld4e_schemas.in_situ import (
     LAEDS,
     CurvatureData,
     LAEDSSpectrum,
+    RHEEDGunSettings,
     read_columns,
     split_header,
 )
@@ -123,3 +125,30 @@ def test_commas_in_a_file_with_decimal_points_are_not_decimal_commas():
     # as 1.234 (the line is then not numbers, and the file is refused).
     with pytest.raises(ValueError):
         read_columns(['0.5\t1.0', '1,234\t2.0'])
+
+
+def test_rheed_gun_settings_outside_the_range_of_the_gun_are_reported():
+    within = RHEEDGunSettings(
+        voltage=ureg.Quantity(30, 'kV'), filament_current=ureg.Quantity(0, 'A')
+    )
+    assert _normalize(within) == []
+    outside = RHEEDGunSettings(
+        voltage=ureg.Quantity(31, 'kV'), filament_current=ureg.Quantity(1.8, 'A')
+    )
+    assert _normalize(outside) == [
+        (
+            'warning',
+            'RHEED gun voltage 31 kV is outside the range of the gun, 0-30 kV.',
+        ),
+        (
+            'warning',
+            'RHEED gun filament current 1.8 A is outside the range of the gun, '
+            '0-1.7 A.',
+        ),
+    ]
+    assert _normalize(RHEEDGunSettings(voltage=ureg.Quantity(-1, 'V'))) == [
+        (
+            'warning',
+            'RHEED gun voltage -0.001 kV is outside the range of the gun, 0-30 kV.',
+        )
+    ]

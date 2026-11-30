@@ -20,7 +20,17 @@ jobs:
         uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      
+
+      - name: Check that the release tag is the package version
+        # The version is set by hand in pyproject.toml; a release tagged
+        # otherwise would publish a package whose version does not match it.
+        run: |
+          version=$(grep -m1 '^version = ' pyproject.toml | cut -d'"' -f2)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Release tag $GITHUB_REF_NAME is not v$version (pyproject.toml)"
+            exit 1
+          fi
+
       - name: build package
         run: |
           uv build

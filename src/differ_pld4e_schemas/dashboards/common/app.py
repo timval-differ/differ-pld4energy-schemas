@@ -7,6 +7,11 @@ app only serves the page and the form logic that must be the same everywhere:
 the form definition, validation and the conversion to archive files. Every
 logbook dashboard serves the same page; what differs comes with its form
 definition (`client` holds the page's texts and settings).
+
+The endpoints that take a form need a logged-in user, checked as in the
+publication dashboard: NOMAD's session cookie only reaches NOMAD's API, so the
+page sends a short-lived signature token from the API with each request. Their
+request bodies are limited in size (`MAX_BODY_BYTES`).
 """
 
 from __future__ import annotations
@@ -15,13 +20,16 @@ import hashlib
 import html
 import logging
 import re
+from collections.abc import Callable
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Literal
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from .archive import SpecError
 from .convert import NotALogbook, UnsafeLogbookFile
@@ -30,6 +38,54 @@ from .rules import step_time_warnings
 STATIC = Path(__file__).parent / 'static'
 
 logger = logging.getLogger(__name__)
+
+# A form with the archive files a save overwrites is some hundred kB; the limit
+# leaves ample room and only stops requests no page sends.
+MAX_BODY_BYTES = 10 * 1024 * 1024
+TOO_LARGE = f'The request is larger than {MAX_BODY_BYTES // (1024 * 1024)} MB.'
+
+
+def current_user() -> Callable:
+    """The logged-in user: NOMAD's own check of the token."""
+    from nomad.app.v1.routers.auth import get_current_user
+    from nomad.auth.scopes import Scope as AuthScope
+
+    return get_current_user([AuthScope.UPLOADS_READ], allow_anonymous=False)
+
+
+class LimitBodySize:
+    """
+    Answers a request whose body is larger than `max_bytes` with a 413: at
+    once when its Content-Length says so, else once that much has arrived (an
+    HTTPException while FastAPI reads the body, which it answers as such).
+    """
+
+    def __init__(self, app: ASGIApp, max_bytes: int) -> None:
+        self.app = app
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope['type'] != 'http':
+            await self.app(scope, receive, send)
+            return
+        length = dict(scope['headers']).get(b'content-length', b'')
+        if length.isdigit() and int(length) > self.max_bytes:
+            response = JSONResponse({'detail': TOO_LARGE}, status_code=413)
+            await response(scope, receive, send)
+            return
+        received = 0
+
+        async def limited_receive() -> Message:
+            nonlocal received
+            message = await receive()
+            if message['type'] == 'http.request':
+                received += len(message.get('body', b''))
+                if received > self.max_bytes:
+                    raise HTTPException(status_code=413, detail=TOO_LARGE)
+            return message
+
+        await self.app(scope, limited_receive, send)
+
 
 # What reading a form of the wrong shape raises, e.g. a list where an object is
 # expected. The form comes from the browser or from a draft in an upload.
@@ -131,16 +187,23 @@ def with_database(spec: dict, request: FormRequest) -> dict:
 
 class ArchiveRequest(BaseModel):
     data: dict
-    mode: str = 'edit'
+    mode: Literal['edit', 'recipe'] = 'edit'
 
 
-def create_app(form_spec: dict, rules, converter) -> FastAPI:
+def create_app(
+    form_spec: dict,
+    rules,
+    converter,
+    user_dependency: Callable | None = None,
+) -> FastAPI:
     """
     `rules` is the dashboard's `LogbookRules`, `converter` its
-    `LogbookConverter`.
+    `LogbookConverter`. `user_dependency` replaces NOMAD's login check (tests).
     """
     title = form_spec['client']['title']
     app = FastAPI(title=f'{title} dashboard')
+    app.add_middleware(LimitBodySize, max_bytes=MAX_BODY_BYTES)
+    logged_in = [Depends(user_dependency or current_user())]
     # The static files are read from disk on every request, but the Python code
     # only on start. The page compares this version with its own to tell when
     # NOMAD has to be restarted after an update.
@@ -157,7 +220,7 @@ def create_app(form_spec: dict, rules, converter) -> FastAPI:
     async def get_spec():
         return spec
 
-    @app.post('/api/validate')
+    @app.post('/api/validate', dependencies=logged_in)
     async def post_validate(request: FormRequest):
         with malformed_request('validate'):
             return {
@@ -165,7 +228,7 @@ def create_app(form_spec: dict, rules, converter) -> FastAPI:
                 'warnings': step_time_warnings(request.form),
             }
 
-    @app.post('/api/archive')
+    @app.post('/api/archive', dependencies=logged_in)
     async def post_archive(request: FormRequest):
         with malformed_request('archive'):
             request_spec = with_database(spec, request)
@@ -183,7 +246,7 @@ def create_app(form_spec: dict, rules, converter) -> FastAPI:
                 }
             return {'errors': [], **result}
 
-    @app.post('/api/draft-name')
+    @app.post('/api/draft-name', dependencies=logged_in)
     async def post_draft_name(request: FormRequest):
         """
         Where a draft of the form is kept in the upload. Drafts are plain files,
@@ -195,7 +258,7 @@ def create_app(form_spec: dict, rules, converter) -> FastAPI:
                 return {'errors': errors, 'path': None}
             return {'errors': [], 'path': converter.draft_path(request.form)}
 
-    @app.post('/api/form-from-archive')
+    @app.post('/api/form-from-archive', dependencies=logged_in)
     async def post_form_from_archive(request: ArchiveRequest):
         with malformed_request('form-from-archive'):
             try:

@@ -146,6 +146,11 @@ The app serves:
 | `POST /api/draft-name` | Where a draft of the form is kept in the upload. |
 | `POST /api/form-from-archive` | A saved logbook (or a recipe) read back into a form. |
 
+The `POST` endpoints need a logged-in user, checked as in the publication
+dashboard (below): the page sends a signature token from NOMAD's API with each
+one, and without it they answer **401**. The page and `api/spec` need no login.
+A request body over 10 MB gets a **413**.
+
 No request is answered with a 500. A body that does not fit the request model
 (e.g. `form` is not an object) gets FastAPI's **422**; a form whose content has
 an unexpected shape gets **400 "Malformed form: …"** where reading it fails, or

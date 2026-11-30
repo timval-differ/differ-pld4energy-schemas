@@ -36,10 +36,25 @@ export async function api(path, options = {}) {
   return body;
 }
 
+/**
+ * A request to this dashboard's own API: GET without a body, else POST. A POST
+ * needs the logged-in user. NOMAD's session cookie is sent to NOMAD's API only,
+ * so it carries a signature token from the API (valid for 10 s, so one is
+ * fetched per request), as in the publication dashboard.
+ * @param {string} path e.g. 'api/archive'
+ * @param {object} [body]
+ */
 export async function dashboard(path, body) {
+  /** @type {Object<string, string>} */
+  const headers = {};
+  if (body !== undefined) {
+    const {signature_token: token} = await api('/auth/signature_token');
+    headers['Content-Type'] = 'application/json';
+    headers.Authorization = `Bearer ${token}`;
+  }
   const response = await fetch(DASHBOARD + path, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: body === undefined ? {} : {'Content-Type': 'application/json'},
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await response.text();
@@ -51,9 +66,11 @@ export async function dashboard(path, body) {
   }
   if (!response.ok) {
     const detail = json && json.detail;
-    throw new Error(detail
+    const error = /** @type {Error & {status?: number}} */ (new Error(detail
       ? (typeof detail === 'string' ? detail : JSON.stringify(detail))
-      : `HTTP ${response.status}`);
+      : `HTTP ${response.status}`));
+    error.status = response.status;
+    throw error;
   }
   if (json === null) throw new Error(`The dashboard sent no data (HTTP ${response.status}).`);
   return json;

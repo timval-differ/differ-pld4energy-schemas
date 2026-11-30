@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 
 from differ_pld4e_schemas.snapshot import build_snapshot
 
-from ..common.app import RevalidatedStaticFiles
+from ..common.app import RevalidatedStaticFiles, current_user
 from .jobs import AlreadyRunning, Jobs
 from .source import NomadFilesSource, nomad_entries, nomad_read_access
 
@@ -42,14 +42,6 @@ class LoggedInUser(Protocol):
     """What the endpoints use of NOMAD's `User`."""
 
     user_id: str
-
-
-def current_user():
-    """The logged-in user: NOMAD's own check of the token."""
-    from nomad.app.v1.routers.auth import get_current_user
-    from nomad.auth.scopes import Scope
-
-    return get_current_user([Scope.UPLOADS_READ], allow_anonymous=False)
 
 
 def default_jobs() -> Jobs:

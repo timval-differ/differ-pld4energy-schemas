@@ -25,6 +25,7 @@ from nomad_material_processing.vapor_deposition.pvd.pld import (
 from differ_pld4e_schemas import m_package
 from differ_pld4e_schemas.base_sections import RunDetails
 from differ_pld4e_schemas.database import check_database_reference
+from differ_pld4e_schemas.gas import UHV
 from differ_pld4e_schemas.in_situ import InSituTechniques
 from differ_pld4e_schemas.laser import LaserCalibration, LaserParameters
 from differ_pld4e_schemas.process_steps import (
@@ -454,6 +455,56 @@ class LAPLDCoolDownStep(CoolDownStep, LAPLDHeaterControl, LAPLDStep):
     ramp_on = _ramp_on()
 
 
+def _summary(type_, description, unit=None, display_unit=None):
+    return Quantity(
+        type=type_,
+        unit=unit,
+        description=f'Read-only: {description}',
+        a_display={'unit': display_unit} if display_unit else None,
+    )
+
+
+class DepositionSummary(ArchiveSection):
+    """
+    Read-only copy of the main parameters of one deposition step, made on save.
+    NOMAD's search only finds quantities of the declared step type, not those of
+    the deposition step, so the search apps filter on this copy.
+    """
+
+    m_def = Section(label_quantity='step_name')
+    step_name = _summary(str, 'name of the deposition step.')
+    target_material = _summary(str, 'material of the target of the step.')
+    substrate_temperature = _summary(
+        float, 'substrate temperature of the step.', 'K', 'celsius'
+    )
+    pressure = _summary(float, 'chamber pressure of the step.', 'Pa', 'mbar')
+    atmosphere = _summary(str, 'background gas or UHV.')
+    gases = _summary(str, 'background gases of the step, e.g. Ar+O2.')
+    laser_fluence = _summary(float, 'laser fluence.', 'J / m^2', 'J / cm^2')
+    laser_energy = _summary(float, 'laser energy.', 'J', 'mJ')
+    laser_frequency = _summary(float, 'laser frequency.', 'Hz')
+    number_of_laser_pulses = _summary(int, 'number of laser pulses.')
+    film_thickness = _summary(float, 'intended film thickness.', 'm', 'nm')
+
+    @classmethod
+    def of(cls, step: PLDDepositionStep, target_material: str | None):
+        laser = step.laser
+        gases = sorted({gas.gas for gas in step.background_gases or [] if gas.gas})
+        return cls(
+            step_name=step.name or step.m_def.label,
+            target_material=target_material,
+            substrate_temperature=step.substrate_temperature,
+            pressure=step.pressure,
+            atmosphere=step.atmosphere,
+            gases='+'.join(gases) if gases and step.atmosphere != UHV else None,
+            laser_fluence=laser.laser_fluence if laser else None,
+            laser_energy=laser.laser_energy if laser else None,
+            laser_frequency=laser.laser_frequency if laser else None,
+            number_of_laser_pulses=laser.number_of_laser_pulses if laser else None,
+            film_thickness=step.film_thickness,
+        )
+
+
 class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, EntryData):
     """
     Electronic lab notebook of one PLD run. Use SA-PLD or LA-PLD logbook. A run
@@ -492,6 +543,12 @@ class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, Entr
         a_browser={'adaptor': 'RawFileAdaptor'},
         a_eln=ELNAnnotation(component=ELNComponentEnum.FileEditQuantity),
     )
+    deposition_summary = SubSection(
+        section_def=DepositionSummary,
+        repeats=True,
+        description='Read-only: the main parameters of each deposition step, '
+        'remade on save, for the PLD runs search app.',
+    )
 
     def normalize(self, archive: EntryArchive, logger: BoundLogger) -> None:
         self.default_datetime(archive, logger)
@@ -507,6 +564,7 @@ class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, Entr
         self._apply_recipe(logger)
         self._normalize_step_targets(logger, _upload_id(archive))
         super().normalize(archive, logger)
+        self._summarize_depositions(_upload_id(archive))
         # The figures of the in-situ measurements (normalized before the
         # logbook), so that they show on the entry's overview.
         measurements = self.in_situ_measurements or []
@@ -620,6 +678,24 @@ class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, Entr
                 )
             step.target_number = match.target_number if match else None
             step.fill_sources()
+
+    def _summarize_depositions(self, upload_id=None) -> None:
+        """Remakes `deposition_summary` from the deposition steps."""
+        # The copy in the target details is kept when a target cannot be read.
+        copied = {
+            _reference_key(t.target, upload_id): t.material
+            for t in self.targets or []
+            if t.target is not None
+        }
+        self.deposition_summary = [
+            DepositionSummary.of(
+                step,
+                resolved(step.target, 'material')[0]
+                or copied.get(_reference_key(step.target, upload_id)),
+            )
+            for step in getattr(self, 'steps', None) or []
+            if isinstance(step, PLDDepositionStep)
+        ]
 
 
 class SAPLDLogbook(PLDLogbook):

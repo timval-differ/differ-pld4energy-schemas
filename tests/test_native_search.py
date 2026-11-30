@@ -9,6 +9,7 @@ import pytest
 from helpers import ENTRY_CREATE_TIME
 from nomad.client import normalize_all
 from nomad.datamodel import EntryArchive, EntryMetadata
+from nomad.metainfo.elasticsearch_extension import entry_type
 
 import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
 from differ_pld4e_schemas.composition import parse_formula
@@ -21,6 +22,9 @@ from differ_pld4e_schemas.in_situ import (
 )
 from differ_pld4e_schemas.laser import LaserParameters
 from differ_pld4e_schemas.pld_deposition import (
+    LAPLDDepositionStep,
+    LAPLDLogbook,
+    PLDLogbook,
     SAPLDDepositionStep,
     SAPLDHeatingStep,
     SAPLDLogbook,
@@ -39,6 +43,7 @@ START = datetime(2026, 11, 5, 8, 15, tzinfo=UTC)
 PULSES = 3000
 SUBSTRATE_TEMPERATURE = 973.0
 PRESSURE = 10.0
+FLUENCE = 15000.0  # J/m^2, i.e. 1.5 J/cm^2
 POWER = 100.0
 
 
@@ -159,6 +164,55 @@ def test_pld_logbook_is_a_native_pulsed_laser_deposition(ysz, sto):
     # The in-situ measurement does not take over the workflow of the run.
     assert archive.workflow2.name == logbook.name
     assert not archive.workflow2.inputs
+
+
+@pytest.mark.parametrize(
+    'logbook_cls, step_cls',
+    [(SAPLDLogbook, SAPLDDepositionStep), (LAPLDLogbook, LAPLDDepositionStep)],
+)
+def test_deposition_parameters_are_searchable(logbook_cls, step_cls, ysz):
+    """
+    NOMAD offers as search quantities only the fields of the declared step
+    type, not those of the deposition step; the deposition summary has them.
+    The PLD runs app names them after `PLDLogbook`: a filter on
+    `data.<path>#PLDLogbook` finds an entry whose section derives from it.
+    """
+    if not entry_type.mapping:
+        entry_type.create_mapping(EntryArchive.m_def)
+    entry_type.reload_quantities_dynamic()
+    schema = logbook_cls.m_def.qualified_name()
+    base = PLDLogbook.m_def.qualified_name()
+    assert f'data.steps.laser.laser_fluence#{schema}' not in entry_type.quantities
+    assert f'data.deposition_summary.laser_fluence#{base}' in entry_type.quantities
+
+    logbook = logbook_cls(
+        datetime=START,
+        targets=[SelectedTarget(target_number=1, target=ysz)],
+        steps=[
+            step_cls(
+                substrate_temperature=SUBSTRATE_TEMPERATURE,
+                pressure=PRESSURE,
+                laser=LaserParameters(
+                    laser_fluence=FLUENCE, number_of_laser_pulses=PULSES
+                ),
+            )
+        ],
+    )
+    archive = normalized(logbook)
+    archive.metadata.apply_archive_metadata(archive)
+    indexed = {
+        q.id.split('#')[0]: q
+        for q in archive.metadata.search_quantities
+        if q.id.endswith('#' + schema)
+    }
+    assert indexed['data.deposition_summary.laser_fluence'].float_value == FLUENCE
+    assert indexed['data.deposition_summary.number_of_laser_pulses'].int_value == (
+        PULSES
+    )
+    assert indexed['data.deposition_summary.target_material'].str_value == '8YSZ'
+    # What NOMAD matches a `#PLDLogbook` filter against (get_dynamic_filter).
+    for path in ('data.deposition_summary.laser_fluence', 'data.targets.material'):
+        assert base in indexed[path].segments['1']['definitions'], path
 
 
 def test_sps_logbook_is_a_native_sputter_deposition():

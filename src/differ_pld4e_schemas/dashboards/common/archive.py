@@ -110,7 +110,7 @@ def _convert(number, source, target, field):
 
 # Values NOMAD derives when it processes an entry, and writes into the raw file
 # when an entry is saved in its editor: not kept from an earlier version.
-DERIVED_KEYS = frozenset({'figures'})
+DERIVED_KEYS = frozenset({'figures', 'deposition_summary'})
 
 
 def merge_onto(existing: dict | None, generated: dict, owned) -> dict:

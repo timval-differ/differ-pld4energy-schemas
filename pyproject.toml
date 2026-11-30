@@ -30,10 +30,12 @@ dependencies = [
     # change between minor versions. CI also runs against the newest ones.
     "nomad-lab>=2.0.1,<2.1",
     "nomad-material-processing>=1.0.7,<1.1",
-    "fastapi>=0.100",
-    # Reads the LA-EDS .sp0 spectra. Not on PyPI, so installed from git; in
-    # nomad-distro-dev uv uses the workspace member instead (its source wins).
-    "laeds-tools @ git+https://github.com/timval-differ/la-eds-tools.git",
+    # nomad-lab pins the exact version; the bound only guards a standalone install.
+    "fastapi>=0.100,<1",
+    # Reads the LA-EDS .sp0 spectra. Not on PyPI, so installed from git, pinned
+    # to a release tag so that a build is reproducible; in nomad-distro-dev uv
+    # uses the workspace member instead (its source wins).
+    "laeds-tools @ git+https://github.com/timval-differ/la-eds-tools.git@v0.1.1",
     # Reads the SE (CompleteEASE) exports; also a dependency of nomad-lab.
     "pandas",
     # Time zone data for zoneinfo where the system has none (Windows, slim images).

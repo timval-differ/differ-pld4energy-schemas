@@ -127,7 +127,8 @@ def read_columns(lines, delimiter=None) -> tuple[list[str] | None, np.ndarray]:
     that is not numbers before the data is the header; blank lines are skipped.
     Returns the header names and an array of one row per column.
     """
-    header, rows = None, []
+    header: list[str] | None = None
+    rows: list[list[float]] = []
     lines = list(lines)
     # A decimal comma, as some Windows exports write it ('1,5' is 1.5): only in
     # a file whose numbers have no decimal point, where a comma cannot be a
@@ -936,12 +937,13 @@ class SESettings(ArchiveSection):
             if key == 'Enabled' and value.lower() in _ENABLED:
                 settings.enabled = _ENABLED[value.lower()]
                 continue
-            name, type_ = SE_METHOD_KEYS.get(key, (None, None))
-            if name is None:
+            known = SE_METHOD_KEYS.get(key)
+            if known is None:
                 if key == 'Enabled' and warn is not None:
                     warn(f'Enabled {value!r} is not 0 or 1; kept as text')
                 other.append(f'{key}={value}' if value else key)
                 continue
+            name, type_ = known
             try:
                 setattr(settings, name, setting_number(value, type_))
             except ValueError as why:

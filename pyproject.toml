@@ -48,6 +48,7 @@ Repository = "https://github.com/timval-differ/differ-pld4energy-schemas"
 [project.optional-dependencies]
 dev = [
     "ruff",
+    "mypy",
     "pytest",
     "structlog",
     "mkdocs",
@@ -125,6 +126,23 @@ fixable = ["ALL"]
 
 # Allow unused variables when underscore-prefixed.
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.mypy]
+files = ["src/differ_pld4e_schemas"]
+python_version = "3.11"
+# nomad-lab, nomad-material-processing, laeds-tools, plotly, pandas and PyYAML
+# ship no type information, so what comes from them is not checked (Any).
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Metainfo sections: their quantities (`self.name`, `self.datetime`) are made
+# at runtime by NOMAD, from base classes mypy cannot see.
+module = [
+    "differ_pld4e_schemas.base_sections",
+    "differ_pld4e_schemas.in_situ",
+    "differ_pld4e_schemas.sample",
+]
+disable_error_code = ["has-type"]
 
 [tool.ruff.lint.mccabe]
 # The most complex functions when the check was added; lower it as they are

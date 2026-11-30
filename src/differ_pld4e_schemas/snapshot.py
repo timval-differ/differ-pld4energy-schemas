@@ -260,11 +260,11 @@ class _Snapshot:
         its references rewritten, or None if it cannot be read.
         """
         try:
-            text = content.decode('utf-8')
+            raw_text = content.decode('utf-8')
         except UnicodeDecodeError:
             self.problems.append(f'{path}: is not UTF-8 text, so cannot be read.')
             return None
-        text = self._with_processed_data(text, origin, path)
+        text = self._with_processed_data(raw_text, origin, path)
         if text is None:
             return None
 

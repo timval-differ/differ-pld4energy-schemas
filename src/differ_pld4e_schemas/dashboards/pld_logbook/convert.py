@@ -10,6 +10,7 @@ logbook, e.g. `#/data/steps/2`; in the form it names them by their uid.
 from __future__ import annotations
 
 import re
+from typing import Any
 
 from differ_pld4e_schemas import pld_deposition
 from differ_pld4e_schemas.in_situ import InSituTechniques
@@ -63,14 +64,14 @@ STEP_REFERENCE = re.compile(r'/data/steps/(\d+)$')
 
 
 def _measurement_to_archive(item: dict, data: dict, fields: list, references):
-    measurement = {}
+    measurement: dict[str, Any] = {}
     if item.get('sample'):
         # The native measured samples; a measurement has one.
         sample = references.get(item['sample'], item['sample'])
         measurement['samples'] = [{'reference': sample}]
     # The first step with an ID counts (validation refuses copies), as for
     # samples in rules.sample_choice.
-    positions = {}
+    positions: dict[str, int] = {}
     for i, step in enumerate(data.get('steps') or []):
         positions.setdefault(step.get('uid'), i)
     steps = [
@@ -83,7 +84,7 @@ def _measurement_to_archive(item: dict, data: dict, fields: list, references):
     for technique in _techniques(fields):
         if not item.get(technique):
             continue
-        entry = {}
+        entry: dict[str, Any] = {}
         fill(
             entry,
             _technique_class(technique),
@@ -154,7 +155,7 @@ class PLDConverter(LogbookConverter):
     ) -> None:
         sections = sections_of(spec)
         if section_requirement(sections['laser'], spec, data) != 'none':
-            laser_details = {}
+            laser_details: dict[str, Any] = {}
             fill(
                 laser_details,
                 LaserCalibration,

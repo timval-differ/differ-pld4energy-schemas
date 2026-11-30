@@ -16,8 +16,9 @@ thread pool, so their file and database access does not hold up other requests.
 
 # No `from __future__ import annotations`: FastAPI must see the `User` type of
 # the endpoints, which is made in `create_app`.
+from collections.abc import Callable
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Protocol
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
@@ -35,6 +36,12 @@ COMMON_STATIC = Path(__file__).parents[1] / 'common' / 'static'
 
 class ExportRequest(BaseModel):
     upload_id: str = Field(min_length=1, max_length=64, pattern=r'^[\w-]+$')
+
+
+class LoggedInUser(Protocol):
+    """What the endpoints use of NOMAD's `User`."""
+
+    user_id: str
 
 
 def current_user():
@@ -59,7 +66,7 @@ def api_url() -> str:
 
 def create_app(
     jobs: Jobs | None = None,
-    user_dependency=None,
+    user_dependency: Callable | None = None,
     read_access=nomad_read_access,
     entries=nomad_entries,
 ) -> FastAPI:
@@ -68,7 +75,7 @@ def create_app(
     uploads and entry lookup; tests replace them (see `source.py`).
     """
     jobs = jobs or default_jobs()
-    User = Annotated[object, Depends(user_dependency or current_user())]
+    User = Annotated[LoggedInUser, Depends(user_dependency or current_user())]
     app = FastAPI(title='Publication export dashboard')
 
     @app.get('/', include_in_schema=False)

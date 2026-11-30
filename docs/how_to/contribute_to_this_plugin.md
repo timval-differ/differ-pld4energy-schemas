@@ -29,13 +29,14 @@ tests, and where to make a change. This page has the recipes for common changes.
 ## Develop and test
 
 Develop in [`nomad-distro-dev`](install_this_plugin.md#in-a-local-development-setup-nomad-distro-dev),
-with the plugin in `packages/differ-pld4energy-schemas` (Python 3.10 or newer).
+with the plugin in `packages/differ-pld4energy-schemas` (Python 3.11 or newer).
 From the plugin folder:
 
 ```sh
 uv run pytest            # all Python tests (schemas and dashboards)
 uv run ruff check src tests
 uv run ruff format src tests
+uv run mypy              # type check of src/ (configured in pyproject.toml)
 ```
 
 The tests work from any folder (also from the distribution root). What each

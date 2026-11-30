@@ -16,6 +16,7 @@ from __future__ import annotations
 import math
 import re
 from datetime import date, datetime, time, timedelta
+from typing import Any
 
 from differ_pld4e_schemas.time_zone import lab_instant
 
@@ -23,7 +24,7 @@ from differ_pld4e_schemas.time_zone import lab_instant
 def lookup(key: str, local: dict, root: dict):
     if not key.startswith('/'):
         return local.get(key)
-    value = root
+    value: Any = root
     for part in key.strip('/').split('/'):
         value = value.get(part) if isinstance(value, dict) else None
     return value
@@ -208,7 +209,7 @@ def step_times(run: dict, steps: list) -> list[tuple]:
     previous = lab_instant(day, clock)
     times = []
     for step in steps:
-        pair = []
+        pair: list[datetime | None] = []
         for key in ('start_time', 'end_time'):
             clock = parse_time(step.get(key))
             if clock is None:

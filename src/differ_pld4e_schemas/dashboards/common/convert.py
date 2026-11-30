@@ -452,7 +452,7 @@ class LogbookConverter:
         return None
 
     @staticmethod
-    def variant_of(variants: dict, m_def: str, system: str):
+    def variant_of(variants: dict, m_def: str | None, system: str) -> str | None:
         for key, variant in variants.items():
             if (m_def or '').endswith(f'.{variant["sections"][system]}'):
                 return key

@@ -123,7 +123,7 @@ def assign_sample_numbers(rows) -> list:
         (number_of(stored) or 0 for here, stored in rows if here and stored),
         default=0,
     )
-    numbers = []
+    numbers: list[int | None] = []
     for here, stored in rows:
         if here and not stored:
             highest += 1

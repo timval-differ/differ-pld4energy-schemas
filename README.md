@@ -83,6 +83,7 @@ We use [Ruff](https://docs.astral.sh/ruff/) for linting and formatting the code;
 uv run ruff check src tests
 uv run ruff format src tests
 ```
+CI also type checks the code with [mypy](https://mypy.readthedocs.io/): `uv run mypy`.
 
 ### Debugging
 

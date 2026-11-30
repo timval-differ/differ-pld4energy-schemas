@@ -5,6 +5,7 @@ an unknown kind is silently ignored by both. These tests check every field,
 condition and section of both dashboards' definitions.
 """
 
+import contextlib
 import re
 from pathlib import Path
 
@@ -299,12 +300,10 @@ def test_field_units_match_schema_units(spec, module, classes):
     for where, field, candidates in _number_fields(spec, module, classes):
         quantities = []
         for section_cls in candidates:
-            try:
+            with contextlib.suppress(KeyError):
                 quantities.append(
                     (section_cls, quantity_of(section_cls, field['archive']))
                 )
-            except KeyError:
-                pass
         if not quantities:
             problems.append(f'{where}: {field["archive"]} is in none of {candidates}')
         for section_cls, quantity in quantities:

@@ -187,7 +187,7 @@ def sample_number(item: dict, root: dict) -> int | None:
     numbers = assign_sample_numbers(
         (made_here(other.get('origin')), _stored_sample_id(other)) for other in samples
     )
-    for other, assigned in zip(samples, numbers):
+    for other, assigned in zip(samples, numbers, strict=True):
         if other is item or (item.get('uid') and other.get('uid') == item['uid']):
             return assigned
     return None

@@ -45,7 +45,7 @@ def test_reopened_logbook_shows_the_lab_clock(module, data):
     assert form['run']['time'] == data['run']['time']
     # Nothing is left for the browser to convert.
     assert 'start' not in form['run']
-    for step, original in zip(form['steps'], data['steps']):
+    for step, original in zip(form['steps'], data['steps'], strict=True):
         assert step.get('start_time') == original.get('start_time')
         assert step.get('end_time') == original.get('end_time')
 

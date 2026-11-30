@@ -639,7 +639,7 @@ def test_la_has_extra_carriers_and_particle_reduction_plate():
         substrate_carrier='Sample select carrier', particle_reduction_plate='in use'
     )
     assert la.particle_reduction_plate == 'in use'
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError, match='not a value of this enumeration'):
         SAPLDLogbook(substrate_carrier='4" wafer carrier')
 
 

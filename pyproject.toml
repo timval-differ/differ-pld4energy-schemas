@@ -105,6 +105,14 @@ select = [
     "I",
     # pylint
     "PL",
+    # flake8-bugbear: likely bugs, e.g. zip() of lists of different lengths
+    "B",
+    # flake8-blind-except: `except Exception` that hides an error
+    "BLE",
+    # flake8-simplify
+    "SIM",
+    # mccabe: function complexity
+    "C90",
 ]
 
 ignore = [
@@ -117,6 +125,11 @@ fixable = ["ALL"]
 
 # Allow unused variables when underscore-prefixed.
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.mccabe]
+# The most complex functions when the check was added; lower it as they are
+# split up, so no function grows more complex than these.
+max-complexity = 13
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["PLC0415"] # import-outside-top-level

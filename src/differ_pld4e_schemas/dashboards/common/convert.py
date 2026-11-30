@@ -260,7 +260,7 @@ class LogbookConverter:
         variants = sections_of(spec)['steps']['variants']
         items = data.get('steps') or []
         times = step_times(data.get('run') or {}, items)
-        for item, (start, end) in zip(items, times):
+        for item, (start, end) in zip(items, times, strict=True):
             variant = variants[item['type']]
             step_cls = self.step_class(variant, system)
             step = {'m_def': step_cls.m_def.qualified_name()}

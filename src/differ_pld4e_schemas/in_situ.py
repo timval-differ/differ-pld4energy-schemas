@@ -540,7 +540,7 @@ class CurvatureData(ExportedData):
         size = block_size(columns.shape[1])
         columns = block_mean(columns, size)
         data = cls(file=path, averaged_samples=size)
-        for name, values in zip(header, columns):
+        for name, values in zip(header, columns, strict=True):
             column, unit = split_header(name)
             key = MIC_COLUMNS.get(column.lower())
             if key is None:
@@ -819,7 +819,9 @@ def _angle_series(name, values, angles):
     """One (name, values) per angle of incidence; just `name` for one angle."""
     if len(angles) == 1:
         return [(name, values[0])]
-    return [(f'{name}, {angle:g}°', row) for angle, row in zip(angles, values)]
+    return [
+        (f'{name}, {angle:g}°', row) for angle, row in zip(angles, values, strict=True)
+    ]
 
 
 def _se_setting(type_, key, meaning=None, unit=None):

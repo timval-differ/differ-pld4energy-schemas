@@ -467,7 +467,7 @@ class SampleRun(ArchiveSection):
             (made_here(item.origin), item.sample_id) for item in items
         )
         seen = set()
-        for item, number in zip(items, numbers):
+        for item, number in zip(items, numbers, strict=True):
             if not made_here(item.origin):
                 self._copy_existing(item)
             else:

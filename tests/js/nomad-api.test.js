@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {afterEach, describe, test} from 'node:test';
 
 import {
-  api, dashboard, putArchive, rawFileText, readNomadDraft,
+  api, dashboard, putArchive, rawFileBytes, rawFileText, readNomadDraft,
 } from '../../src/differ_pld4e_schemas/dashboards/common/static/nomad-api.js';
 import {
   entryRef, fileNameFor, formatNumber, uploadOfRef, uploadPath, validUploadId,
@@ -99,7 +99,15 @@ describe('NOMAD API', () => {
     assert.equal(await rawFileText('u1', 'pld_files/a b.txt'), '1 2\n3 4');
     assert.equal(requests[0].url, '/api/v1/uploads/u1/raw/pld_files/a%20b.txt');
     answer(403, 'no');
-    await assert.rejects(rawFileText('u1', 'x.txt'), /HTTP 403/);
+    await assert.rejects(rawFileText('u1', 'x.txt'), {message: 'HTTP 403', status: 403});
+  });
+
+  test('a raw file NOMAD refuses throws its detail and status', async () => {
+    // E.g. once the session cookie has expired: the dashboard asks to log in again.
+    answer(401, '{"detail": "Could not validate credentials. The given token is invalid."}');
+    await assert.rejects(rawFileBytes('u1', 'a.sp0'), {
+      message: 'HTTP 401: Could not validate credentials. The given token is invalid.', status: 401,
+    });
   });
 });
 

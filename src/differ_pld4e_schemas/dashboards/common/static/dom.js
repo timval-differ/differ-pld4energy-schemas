@@ -24,3 +24,14 @@ export function el(tag, attrs, ...children) {
   }
   return node;
 }
+
+/**
+ * Replaces the children of `node` with `children` (nodes, text, or lists of
+ * them), skipping null, undefined and false as el()
+ * does: the browser's replaceChildren() would show them as text ("null").
+ * @param {{replaceChildren: (...nodes: any[]) => void}} node
+ * @param {...any} children
+ */
+export function setChildren(node, ...children) {
+  node.replaceChildren(...children.flat().filter((child) => child !== null && child !== undefined && child !== false));
+}

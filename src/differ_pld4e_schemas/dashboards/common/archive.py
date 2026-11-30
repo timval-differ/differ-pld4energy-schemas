@@ -13,6 +13,7 @@ import re
 from datetime import date, datetime, time
 
 from nomad.units import ureg
+from pint.errors import PintError
 
 from differ_pld4e_schemas.time_zone import lab_instant, lab_wall_time
 
@@ -104,7 +105,9 @@ def _convert(number, source, target, field):
         return number
     try:
         return ureg.Quantity(number, source).to(target).magnitude
-    except Exception as error:  # pint's errors, e.g. DimensionalityError
+    # PintError covers e.g. DimensionalityError and UndefinedUnitError; a number
+    # pint cannot take raises TypeError or ValueError.
+    except (PintError, TypeError, ValueError) as error:
         raise SpecError(f'{field.get("key")}: {source} -> {target}: {error}') from error
 
 

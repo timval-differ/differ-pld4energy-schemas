@@ -185,6 +185,8 @@ def test_unit_mismatch_between_spec_and_schema_is_a_server_error(caplog):
         to_archive_value('1', field, Quantity)
     with pytest.raises(SpecError):
         to_archive_value('1', {**field, 'unit': None}, Quantity)
+    with pytest.raises(SpecError):  # pint's UndefinedUnitError
+        to_archive_value('1', {**field, 'unit': 'not_a_unit'}, Quantity)
 
 
 def test_spec_error_gives_a_500_with_a_logged_traceback(monkeypatch, caplog):

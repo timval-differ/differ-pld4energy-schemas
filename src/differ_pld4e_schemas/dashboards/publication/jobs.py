@@ -24,6 +24,7 @@ import uuid
 import zipfile
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from enum import StrEnum
 from pathlib import Path
 
 from differ_pld4e_schemas.snapshot import SnapshotError
@@ -41,6 +42,15 @@ INTERRUPTED = (
 UNEXPECTED = 'The export failed unexpectedly. Ask a maintainer to check the NOMAD log.'
 
 _ID = re.compile(r'[0-9a-f]{32}')
+
+
+class Status(StrEnum):
+    """The state of an export, as kept in its `job.json` and read by the page."""
+
+    RUNNING = 'running'
+    DONE = 'done'
+    FAILED = 'failed'
+
 
 _executor: ThreadPoolExecutor | None = None
 _executor_lock = threading.Lock()
@@ -87,10 +97,10 @@ class Jobs:
         except (OSError, json.JSONDecodeError):
             return None
         if (
-            state['status'] == 'running'
+            state['status'] == Status.RUNNING
             and time.time() - state['started'] > STUCK_AFTER
         ):
-            return {**state, 'status': 'failed', 'error': INTERRUPTED}
+            return {**state, 'status': Status.FAILED, 'error': INTERRUPTED}
         return state
 
     def get(self, job_id: str, user_id: str) -> dict:
@@ -104,7 +114,7 @@ class Jobs:
     def zip_path(self, job_id: str, user_id: str) -> Path:
         state = self.get(job_id, user_id)
         path = self._folder(job_id) / state.get('file_name', '')
-        if state['status'] != 'done' or not path.is_file():
+        if state['status'] != Status.DONE or not path.is_file():
             raise KeyError(job_id)
         return path
 
@@ -135,7 +145,7 @@ class Jobs:
         """Run `build` (the files of the export) in the background."""
         self.remove_expired()
         if any(
-            state['user_id'] == user_id and state['status'] == 'running'
+            state['user_id'] == user_id and state['status'] == Status.RUNNING
             for _, state in self._all()
         ):
             raise AlreadyRunning(user_id)
@@ -144,7 +154,7 @@ class Jobs:
         state = {
             'user_id': user_id,
             'upload_id': upload_id,
-            'status': 'running',
+            'status': Status.RUNNING,
             'started': time.time(),
         }
         self._write(job_id, state)
@@ -159,17 +169,19 @@ class Jobs:
                 with zipfile.ZipFile(
                     self._folder(job_id) / file_name, 'w', zipfile.ZIP_DEFLATED
                 ) as archive:
+                    # Popped once zipped, to free each file's bytes early;
+                    # sorted() iterates over a copy of the keys.
                     for path in sorted(files):
                         archive.writestr(path, files.pop(path))
-                result = {'status': 'done', 'file_name': file_name}
+                result = {'status': Status.DONE, 'file_name': file_name}
             except SnapshotError as error:
-                result = {'status': 'failed', 'error': str(error)}
+                result = {'status': Status.FAILED, 'error': str(error)}
             except Exception:
                 # A bug, or NOMAD failing: logged in full, the user told in short.
                 logger.exception(
                     'Export %s of upload %s failed', job_id, state['upload_id']
                 )
-                result = {'status': 'failed', 'error': UNEXPECTED}
+                result = {'status': Status.FAILED, 'error': UNEXPECTED}
             self._write(job_id, {**state, **result})
         except Exception:
             # Nobody reads the future of this thread: log it, or it is lost.

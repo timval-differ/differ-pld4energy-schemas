@@ -60,6 +60,7 @@ from differ_pld4e_schemas.target import CIRCULAR, RECTANGULAR, PLDTarget
 TARGET_NUMBER = 3
 UUID_LENGTH = 36
 NUMBER_OF_CHANNELS = 3
+PULSES = 3000
 
 SA_STEPS = (
     SAPLDPreAblationStep,
@@ -300,6 +301,62 @@ def test_step_target_shows_selected_target():
     for step in logbook.steps:
         assert step.target is fe2o3
         assert step.target_number == TARGET_NUMBER
+
+
+def test_deposition_summary_has_one_entry_per_deposition_step():
+    fe2o3 = PLDTarget(material='Fe2O3')
+    ysz = PLDTarget(material='8YSZ')
+    logbook = LAPLDLogbook(
+        targets=[
+            SelectedTarget(target_number=1, target=fe2o3),
+            SelectedTarget(target_number=2, target=ysz),
+        ],
+        steps=[
+            LAPLDPreAblationStep(target=fe2o3),
+            LAPLDDepositionStep(
+                name='buffer',
+                target=ysz,
+                substrate_temperature=973.15,
+                pressure=0.02,
+                background_gases=[BackgroundGas(gas='O2'), BackgroundGas(gas='Ar')],
+                laser=LaserParameters(
+                    laser_fluence=15000.0,
+                    laser_frequency=5.0,
+                    number_of_laser_pulses=PULSES,
+                ),
+                film_thickness=2e-8,
+            ),
+            LAPLDDepositionStep(target=fe2o3, atmosphere='UHV'),
+        ],
+    )
+    _normalize(logbook)
+    first, second = logbook.deposition_summary
+    assert first.step_name == 'buffer'
+    assert first.target_material == '8YSZ'
+    assert first.substrate_temperature.to('K').magnitude == pytest.approx(973.15)
+    assert first.pressure.to('Pa').magnitude == pytest.approx(0.02)
+    assert first.atmosphere == 'Background gas'
+    assert first.gases == 'Ar+O2'
+    assert first.laser_fluence.to('J/cm^2').magnitude == pytest.approx(1.5)
+    assert first.laser_frequency.to('Hz').magnitude == pytest.approx(5.0)
+    assert first.number_of_laser_pulses == PULSES
+    assert first.film_thickness.to('nm').magnitude == pytest.approx(20)
+    # A step without a name is named by its type; UHV has no background gas.
+    assert second.step_name == 'Pulsed laser deposition step'
+    assert second.target_material == 'Fe2O3'
+    assert second.atmosphere == 'UHV'
+    assert second.gases is None
+    assert second.laser_fluence is None
+
+
+def test_deposition_summary_is_remade_on_every_save():
+    logbook = SAPLDLogbook(steps=[SAPLDDepositionStep(name='film')])
+    _normalize(logbook)
+    _normalize(logbook)
+    assert [s.step_name for s in logbook.deposition_summary] == ['film']
+    logbook.steps = [SAPLDHeatingStep()]
+    _normalize(logbook)
+    assert not logbook.deposition_summary
 
 
 def test_step_target_not_selected_is_reported():
@@ -946,6 +1003,9 @@ def test_example_logbooks(file_name, system, tmp_path):
     assert logbook.samples[0].sample_id == f'{system}_2026-10-22_09:00_S01'
     heating = next(s for s in logbook.steps if 'Heating' in s.m_def.name)
     assert heating.heater_output == pytest.approx(35)
+    (summary,) = logbook.deposition_summary
+    assert summary.number_of_laser_pulses == PULSES
+    assert summary.gases == 'O2'
 
 
 # GUI-created entries store m_def as '<package name>.<section name>'

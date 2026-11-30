@@ -69,6 +69,7 @@ def test_the_form_decides_what_it_holds():
             'name': 'old name',
             'base_pressure': 1.0,
             'figures': [{'label': 'x'}],
+            'deposition_summary': [{'step_name': 'old step'}],
             # The run's comments field writes the description: the form decides it.
             'description': 'edited in NOMAD',
         },
@@ -83,6 +84,7 @@ def test_the_form_decides_what_it_holds():
     assert 'particle_reduction_plate' not in logbook
     # Figures are made again when NOMAD processes the logbook.
     assert 'figures' not in logbook
+    assert 'deposition_summary' not in logbook
     assert 'description' not in files[SAMPLE]
     assert logbook.get('description') != 'edited in NOMAD'
 

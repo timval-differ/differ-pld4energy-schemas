@@ -617,6 +617,18 @@ class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, Entr
                     )
                 seen_numbers.add(selected.target_number)
 
+    def _recipe_problem(self, recipe) -> str | None:
+        """Why `recipe` cannot be applied to this logbook, if it cannot."""
+        if recipe is None:
+            return 'Select a recipe before applying it.'
+        if not _resolvable(recipe):
+            return 'The recipe cannot be read: check that its entry exists.'
+        if not isinstance(recipe, type(self)):
+            return (
+                f'The recipe is from {recipe.m_def.name}, not from {self.m_def.name}.'
+            )
+        return None
+
     def _apply_recipe(self, logger: BoundLogger) -> None:
         loader = self.load_recipe
         if loader is None or not loader.apply_recipe:
@@ -625,16 +637,9 @@ class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, Entr
         if 'steps' not in self.m_def.all_sub_sections:
             return
         recipe = loader.recipe
-        if recipe is None:
-            logger.error('Select a recipe before applying it.')
-            return
-        if not _resolvable(recipe):
-            logger.error('The recipe cannot be read: check that its entry exists.')
-            return
-        if not isinstance(recipe, type(self)):
-            logger.error(
-                f'The recipe is from {recipe.m_def.name}, not from {self.m_def.name}.'
-            )
+        problem = self._recipe_problem(recipe)
+        if problem:
+            logger.error(problem)
             return
         if loader.sample is not None:
             samples = [loader.sample]

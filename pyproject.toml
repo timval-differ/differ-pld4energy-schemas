@@ -145,9 +145,9 @@ module = [
 disable_error_code = ["has-type"]
 
 [tool.ruff.lint.mccabe]
-# The most complex functions when the check was added; lower it as they are
-# split up, so no function grows more complex than these.
-max-complexity = 13
+# Ruff's default. A function over it is split into named parts, rather than
+# raising the limit or silencing the rule for it.
+max-complexity = 10
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["PLC0415"] # import-outside-top-level

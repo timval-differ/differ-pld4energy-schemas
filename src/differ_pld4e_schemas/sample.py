@@ -450,6 +450,15 @@ class SampleInRun(_SampleDetails, CompositeSystemReference):
         return sample
 
 
+def _warn_if_listed_twice(item, seen: set, logger: BoundLogger) -> None:
+    """Warn if the sample ID of `item` is in `seen`, the IDs listed before it."""
+    if item.sample_id is None:
+        return
+    if item.sample_id in seen:
+        logger.warning(f'Sample {item.sample_id} is listed twice.')
+    seen.add(item.sample_id)
+
+
 class SampleRun(ArchiveSection):
     """
     A run that starts from the samples it makes or processes. Mixed into a
@@ -466,7 +475,7 @@ class SampleRun(ArchiveSection):
         numbers = assign_sample_numbers(
             (made_here(item.origin), item.sample_id) for item in items
         )
-        seen = set()
+        seen: set[str] = set()
         for item, number in zip(items, numbers, strict=True):
             if not made_here(item.origin):
                 self._copy_existing(item)
@@ -477,27 +486,29 @@ class SampleRun(ArchiveSection):
                 item._copy_substrate_and_films()
                 if not item.name:
                     item.name = item._generated_name()
-            if item.sample_id is not None:
-                if item.sample_id in seen:
-                    logger.warning(f'Sample {item.sample_id} is listed twice.')
-                seen.add(item.sample_id)
-            if not made_here(item.origin):
-                if item.reference is None:
-                    logger.warning('Select the existing sample.')
-            elif item.reference is None and item.sample_id:
-                item.reference = self._create_sample_entry(
-                    item, archive, system, start, logger
-                )
+            _warn_if_listed_twice(item, seen, logger)
             if made_here(item.origin):
-                # The UUID of the Sample entry, which owns it; else one from the ID.
-                (linked_uuid,) = resolved(item.reference, 'sample_uuid')
-                item.sample_uuid = (
-                    linked_uuid or item.sample_uuid or sample_uuid_for(item.sample_id)
-                )
+                self._link_new_sample(item, archive, logger, system, start)
+            elif item.reference is None:
+                logger.warning('Select the existing sample.')
             # The sample ID, as on the Sample entry. Only set once the entry is
             # linked: without a link NOMAD would look the entry up by it.
             if item.reference is not None and item.sample_id:
                 item.lab_id = item.sample_id
+
+    def _link_new_sample(
+        self, item, archive: EntryArchive, logger: BoundLogger, system, start
+    ) -> None:
+        """Link a sample made in this run to its Sample entry, made if needed."""
+        if item.reference is None and item.sample_id:
+            item.reference = self._create_sample_entry(
+                item, archive, system, start, logger
+            )
+        # The UUID of the Sample entry, which owns it; else one from the ID.
+        (linked_uuid,) = resolved(item.reference, 'sample_uuid')
+        item.sample_uuid = (
+            linked_uuid or item.sample_uuid or sample_uuid_for(item.sample_id)
+        )
 
     @staticmethod
     def _new_sample_id(archive, system, start, number):

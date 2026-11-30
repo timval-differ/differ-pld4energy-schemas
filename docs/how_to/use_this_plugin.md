@@ -323,17 +323,24 @@ fit is not read (a warning says why).
 
 ### LA-EDS spectrum
 
-The `.sp0` file has no energy axis; it is rebuilt as
-`E = E0 + channel number × energy per channel` (channels counted from 0) and
-plotted as intensity versus energy.
+Each `.sp0` file is read (with the
+[laeds_tools](https://github.com/timval-differ/la-eds-tools) plugin) into a
+spectrum under `spectra`, with the settings from the file's header, and plotted
+as intensity versus energy. The file has no energy axis; it is rebuilt from the
+calibration in the file as `E = CalZero + channel number × CalGain` (channels
+counted from 0). laeds_tools also turns each `.sp0` file into a spectrum entry
+of its own, where you can fill in the run conditions; the logbook's spectrum
+links to it.
 
-!!! note "Not yet automatic"
-    The `.sp0` file is not read yet: the location of E0 in the file still has to
-    be confirmed with an example file. Until then the spectrum (intensity per
-    channel) can only be added via an archive file, together with E0 and the
-    energy per channel. With only `.sp0` files, LA-EDS stays `awaiting data`
-    and a warning says the files are not read. The number of channels is taken
-    from the intensity.
+You do not need to enter E0 or the energy per channel when you add a `.sp0`
+file. If you do and they differ from the file, a warning says so and the file's
+values are used. A file that cannot be read gets a warning and makes the status
+`unreadable data`.
+
+Without a file, a spectrum (intensity per channel) can still be added via an
+archive file, together with E0 and the energy per channel:
+`E = E0 + channel number × energy per channel`. The number of channels is taken
+from the intensity.
 
 ## Write logbooks as archive files
 
@@ -367,7 +374,8 @@ Instead of using the form, you can upload YAML or JSON archive files; see
 | Select a recipe before applying it. | error | Pick a recipe in load recipe. |
 | The recipe is from ..., not from .... | error | Use a recipe of the same system. |
 | LA-EDS number of channels ... does not match the intensity; ... is used. | warning | Check the intensity data. |
-| LA-EDS: .sp0 files are not read yet ... | warning | Add the spectrum through an archive file for now. |
+| LA-EDS E0 (or energy per channel) ... differs from ... in ...; the value in the file is used. | warning | Clear the value or correct it; the file decides. |
+| LA-EDS: could not read ...: ... | warning | Check that the file is an RSX `.sp0` file and not truncated; replace it. |
 | MIC: ...: column ... gives no unit; read as ... | warning | Check that EZ-Curve exported that column in the stored unit. |
 | MIC: could not read ...: ... is not a unit of ... | warning | Export the file in units of the same kind (length, 1/length, ...). |
 | The 1st window transmission is ... %, which cannot be ... | warning | Check the energies before and after the chamber. |

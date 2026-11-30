@@ -510,7 +510,7 @@ list when the entry is processed again.
 | `energy_offset` | number | eV | E0, energy of channel 0. Default 0 if empty. |
 | `energy_per_channel` | number | eV | |
 | `number_of_channels` | integer | | Taken from the intensity if empty. |
-| `intensity` | list of numbers | counts | **Generated**: intensity per channel (to be read from `.sp0`; archive files only for now). |
+| `intensity` | list of numbers | counts | Intensity per channel of a spectrum entered without a `.sp0` file (archive files). Spectra from `.sp0` files are under `spectra`. |
 | `energy` | list of numbers | eV | **Generated**: `E0 + channel × energy per channel`. |
 
 A plot of intensity versus energy is added on save.

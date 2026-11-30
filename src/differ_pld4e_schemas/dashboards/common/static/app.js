@@ -1913,14 +1913,17 @@ function formWithoutPending(form) {
   return copy;
 }
 
-/* Saving needs the NOMAD session; checked before anything is written. */
-async function checkSession() {
+/*
+ * Saving needs the NOMAD session; checked before anything is written. `again`
+ * is what to do once logged in again.
+ */
+async function checkSession(again = 'save again') {
   try {
     await api('/users/me');
   } catch (e) {
     if (e.status === 401) {
-      throw new Error('Your NOMAD session has expired. Log in to NOMAD again in another tab, then save '
-        + 'again: the form is kept.');
+      throw new Error(`Your NOMAD session has expired. Log in to NOMAD again in another tab, then ${again}: `
+        + 'the form is kept.');
     }
     throw e;
   }
@@ -2185,23 +2188,26 @@ function reportFields(fields, local) {
 /*
  * The report with the charts of its data files, as on the page. Saved files
  * are read from NOMAD, also those not plotted on the page yet; a file that
- * cannot be read or plotted is named in a note.
+ * cannot be read or plotted is named in a note. `refused` tells whether NOMAD
+ * refused to give a file (401), e.g. as the session has expired.
  */
 async function withCharts(blocks) {
   const sources = fileSources();
+  let refused = false;
   const charts = async (name, chart) => {
     const fileName = displayName(name);
     try {
       const plots = await filePlots(chart, name, sources);
       return plots.map((plot) => ({kind: 'chart', caption: fileName, ...plot}));
     } catch (error) {
+      if (error.status === 401) refused = true;
       return [{kind: 'note', text: `Could not plot ${fileName}: ${error.message}`}];
     }
   };
   const expanded = await Promise.all(blocks.map(async (block) => (block.kind === 'file-charts'
     ? (await Promise.all((block.files || []).map((name) => charts(name, block.chart)))).flat()
     : [block])));
-  return expanded.flat();
+  return {blocks: expanded.flat(), refused};
 }
 
 function reportBlocks() {
@@ -2253,7 +2259,10 @@ async function exportPdf() {
   try {
     const report = reportBlocks();
     if (report.some((b) => b.kind === 'file-charts')) showBanner(message);
-    blocks = await withCharts(report);
+    const result = await withCharts(report);
+    // No PDF without its charts if only the expired session kept them out.
+    if (result.refused) await checkSession('export the PDF again');
+    blocks = result.blocks;
   } catch (error) {
     showBanner('Could not make the PDF: ' + error.message, 'error');
     return;

@@ -139,7 +139,7 @@ ignore_missing_imports = true
 # at runtime by NOMAD, from base classes mypy cannot see.
 module = [
     "differ_pld4e_schemas.base_sections",
-    "differ_pld4e_schemas.in_situ",
+    "differ_pld4e_schemas.in_situ.*",
     "differ_pld4e_schemas.sample",
 ]
 disable_error_code = ["has-type"]

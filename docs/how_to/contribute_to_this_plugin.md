@@ -18,7 +18,7 @@ tests, and where to make a change. This page has the recipes for common changes.
 | `stages.py` | `HeaterStagePosition`, `TargetStage`, `CartesianHeaterScan`, `PolarHeaterScan` |
 | `sample.py` | System-agnostic samples: the `Sample` entry, the `SubstrateType` entry (the substrate database), `SampleInRun`, `Layer`, the `SampleRun` base of a run, `sample_id()` and `sample_name()` |
 | `target.py` | `Target`, and the `PLDTarget` and `SputterTarget` database entries |
-| `in_situ.py` | In-situ techniques: reading and plotting exported RHEED and MIC files, LA-EDS `.sp0` spectra (with laeds_tools) and SE exports |
+| `in_situ/` | In-situ techniques, one module each: `rheed.py` and `mic.py` (exported files), `laeds.py` (`.sp0` spectra, with laeds_tools), `se.py` (SE exports); `common.py` reads and plots exported files, `measurements.py` is the measurement of a run |
 | `woollam.py` | Reading CompleteEASE ellipsometry exports (`.dat`), without NOMAD code |
 | `composition.py` | Chemical formulas of targets and substrate types, and the elements NOMAD's search uses |
 | `database.py` | The target and substrate database: the one upload that holds every target and substrate type |

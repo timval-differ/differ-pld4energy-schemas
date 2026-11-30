@@ -200,7 +200,9 @@ the steps do not need are left out.
 The data files the dashboard plots (RHEED ROI intensities, MIC curvature, LA-EDS
 `.sp0` spectra) are plotted in the report as well, under the files they come
 from. Saved files are read from NOMAD for this, also those you have not plotted
-on the page; a file that cannot be read is named in the report instead.
+on the page; a file that cannot be read is named in the report instead. Reading
+them needs your NOMAD session: if it has expired, no PDF is made and the
+dashboard asks you to log in to NOMAD again in another tab and export again.
 
 Any logbook can be exported, saved or not. Unless it is a complete logbook that
 was saved to NOMAD, the report says **DRAFT / INCOMPLETE: this is not a logged

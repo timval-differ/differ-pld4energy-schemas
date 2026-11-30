@@ -59,19 +59,31 @@ export async function dashboard(path, body) {
   return json;
 }
 
-/* The bytes of a raw file in an upload, e.g. an export to decode (charts.decodeExport). */
-export async function rawFileBytes(uploadId, path) {
+/*
+ * A raw file in an upload. An error answer throws, like `api`, an Error with
+ * its `detail` and HTTP `status` (e.g. 401 once the session has expired).
+ */
+async function rawFile(uploadId, path) {
   const url = API + uploadPath(uploadId, 'raw', path);
   const response = await fetch(url, {credentials: 'same-origin'});
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.arrayBuffer();
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    const detail = body && typeof body.detail === 'string' ? body.detail : '';
+    const error = /** @type {Error & {status?: number}} */ (
+      new Error(`HTTP ${response.status}${detail ? ': ' + detail : ''}`));
+    error.status = response.status;
+    throw error;
+  }
+  return response;
+}
+
+/* The bytes of a raw file in an upload, e.g. an export to decode (charts.decodeExport). */
+export async function rawFileBytes(uploadId, path) {
+  return (await rawFile(uploadId, path)).arrayBuffer();
 }
 
 export async function rawFileText(uploadId, path) {
-  const url = API + uploadPath(uploadId, 'raw', path);
-  const response = await fetch(url, {credentials: 'same-origin'});
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.text();
+  return (await rawFile(uploadId, path)).text();
 }
 
 /**

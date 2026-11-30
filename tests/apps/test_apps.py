@@ -11,11 +11,8 @@ from fnmatch import fnmatch
 from pathlib import Path
 
 import pytest
-from nomad.app.v1.routers.apps import (
-    _build_app_response,
-    _initialize_search_quantities,
-)
 from nomad.config.models.plugins import AppEntryPoint
+from nomad.config.models.ui import WidgetScatterPlot
 from nomad.datamodel import EntryArchive
 from nomad.metainfo.elasticsearch_extension import (
     entry_type,
@@ -69,6 +66,21 @@ def _key(name):
     return re.sub(r'\[\*\]', '', name)
 
 
+def _read_with_jmespath(app):
+    """Columns and scatter-plot axes: NOMAD reads them with JMESPath."""
+    scatter = [w for w in app.dashboard.widgets if isinstance(w, WidgetScatterPlot)]
+    return {name for name, _ in _axes([app.columns, scatter])}
+
+
+def _named_exactly(app):
+    """Menu items, the other widgets and the locked filters: registered names."""
+    widgets = [w for w in app.dashboard.widgets if not isinstance(w, WidgetScatterPlot)]
+    names = {name for name, _ in _axes([app.menu, widgets])}
+    return names | (
+        set(app.filters_locked) - {'section_defs.definition_qualified_name'}
+    )
+
+
 def test_apps_are_registered_in_pyproject():
     with PYPROJECT.open('rb') as file:
         plugins = tomllib.load(file)['project']['entry-points']['nomad.plugin']
@@ -87,16 +99,34 @@ def test_app_paths_are_unique():
 
 
 @pytest.mark.parametrize('app', APPS)
+def test_search_quantities_are_named_as_nomad_serves_them(app, registered):
+    """
+    The rule of NOMAD's app API (`_build_app_response`): menu items, widgets
+    and locked filters need a registered name, so no `[*]`; columns and
+    scatter-plot axes are read with JMESPath and may use `[*]`. Breaking it is
+    an HTTP 422 in the browser.
+    """
+    exact = _named_exactly(app)
+    assert exact, 'the app has no filters'
+    assert sorted(name for name in exact if name not in registered) == []
+    jmespath = _read_with_jmespath(app)
+    assert sorted(name for name in jmespath if _key(name) not in registered) == []
+
+
+@pytest.mark.parametrize('app', APPS)
 def test_nomad_serves_the_app(app, registered):
     """
-    What NOMAD's app API checks before it serves an app: filters, menu items
-    and widgets need a registered name (no `[*]`); columns and scatter axes are
-    read with JMESPath. An error here is an HTTP 422 in the browser.
+    The same with NOMAD's own check. It needs NOMAD's server (the
+    `infrastructure` extra), as in nomad-distro-dev; the plugin's CI installs
+    NOMAD without it.
     """
-    assert any(True for _ in _axes(app)), 'the app uses no search quantities'
-    _initialize_search_quantities()
-    response = _build_app_response(app)
-    assert response['search_quantities']
+    routers = pytest.importorskip(
+        'nomad.app.v1.routers.apps',
+        reason="needs NOMAD's server dependencies",
+        exc_type=ImportError,
+    )
+    routers._initialize_search_quantities()
+    assert routers._build_app_response(app)['search_quantities']
 
 
 @pytest.mark.parametrize('app', APPS)

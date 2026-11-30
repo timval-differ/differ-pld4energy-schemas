@@ -3,11 +3,9 @@
 from nomad.config.models.ui import (
     App,
     Axis,
-    AxisLimitedScale,
     Column,
     Dashboard,
     Format,
-    Markers,
     Menu,
     MenuItemHistogram,
     MenuItemPeriodicTable,
@@ -16,7 +14,6 @@ from nomad.config.models.ui import (
     SearchQuantities,
     WidgetHistogram,
     WidgetPeriodicTable,
-    WidgetScatterPlot,
     WidgetTerms,
 )
 
@@ -57,7 +54,7 @@ def _q(path: str) -> str:
 
 
 def _c(path: str) -> str:
-    """For a results column or a scatter-plot axis."""
+    """For a results column."""
     return column(path, BOTH)
 
 
@@ -210,22 +207,20 @@ pld_runs = App(
                 search_quantity=_q(OPERATOR),
                 layout=layout(18, 0, 6, 8),
             ),
-            # One point per deposition step: the axes read every value.
-            WidgetScatterPlot(
-                title='Process window',
-                x=AxisLimitedScale(
-                    search_quantity=_c(PRESSURE),
-                    unit='mbar',
-                    scale='log',
-                    title='Pressure',
-                ),
-                y=AxisLimitedScale(
-                    search_quantity=_c(TEMPERATURE),
-                    unit='celsius',
-                    title='Substrate temperature',
-                ),
-                markers=Markers(color=Axis(search_quantity=_c(SYSTEM))),
-                layout=layout(0, 8, 12, 8),
+            # Histograms, not a scatter plot of temperature against pressure:
+            # the v2 GUI's scatter plot fails the whole page when no run of
+            # the search has the values (e.g. logbooks not yet reprocessed).
+            WidgetHistogram(
+                title='Substrate temperature',
+                x=Axis(search_quantity=_q(TEMPERATURE), unit='celsius'),
+                n_bins=30,
+                layout=layout(0, 8, 12, 4),
+            ),
+            WidgetHistogram(
+                title='Pressure',
+                x=Axis(search_quantity=_q(PRESSURE), unit='mbar', scale='log'),
+                n_bins=30,
+                layout=layout(0, 12, 12, 4),
             ),
             WidgetHistogram(
                 title='Laser fluence',

@@ -228,6 +228,7 @@ and typing them by hand would let them disagree with their source.
 | Applied recipe | load recipe | A record of what was applied. | Apply a recipe. |
 | Spectra (energy, intensity, header settings) | LA-EDS | Read from the `.sp0` files. | Replace the file. |
 | Energy, intensity | LA-EDS, without a file | Calculated from the intensity entered, E0 and the energy per channel. | Change E0 or the energy per channel. |
+| Psi, Delta, depolarization, acquisition settings | SE | Read from the exported `.dat` files. | Replace the file. |
 
 The sample **name** is generated too, but can be overwritten: it only describes
 the sample.
@@ -352,7 +353,7 @@ after the run, so a technique can be saved without files: its `data_status` is
 then `awaiting data`, with a warning on every save, until a file is added. The
 run's metadata is safe in NOMAD in the meantime, and the missing data stays
 visible. A file that is read (RHEED ROI intensities, MIC curvature, LA-EDS
-spectra) but cannot be read is reported, and makes the status `unreadable
+spectra, SE exports) but cannot be read is reported, and makes the status `unreadable
 data`; data read from it before is not kept, as it may no longer be right.
 
 LA-EDS `.sp0` files are read with the
@@ -366,6 +367,26 @@ entered by hand that differs from the file gets a warning; the file decides.
 Without a file, a spectrum can still be entered by hand. The LA-EDS spectrum
 supplier changes from RSX1000 to RaySpec RSX2000; its format is read by
 laeds_tools, not here.
+
+SE exports (`.dat`) of J.A. Woollam's CompleteEASE are read in
+`woollam.py`, which has no NOMAD code in it, so that an ellipsometry reader
+such as [pynxtools-ellips](https://github.com/FAIRmat-NFDI/pynxtools-ellips)
+can take its place later. Each file becomes an `SE data` section whose
+quantities are named and shaped after the
+[NXellipsometry](https://manual.nexusformat.org/classes/applications/NXellipsometry.html)
+application definition: `measured_data` holds Psi and Delta as [angle of
+incidence, (Psi, Delta), wavelength], with `measured_data_errors`,
+`wavelength_spectrum` (nm), `angle_of_incidence` and `depolarization` (%).
+The acquisition and calibration settings of the export's `VASEmethod[...]`
+line go into an `SE settings` section, one quantity per key (e.g. `FixedPol`
+as `fixed_polarizer_angle`, `WinRet1` as `window_retardance_1`); keys not
+known are kept as text in `other_settings`.
+Exports of CompleteEASE 4 (untagged Psi/Delta rows, interleaved with the
+other rows) and 6 (rows tagged `E`, grouped) are both read, for any number of
+angles. A depolarization below 0 is not physical (noise where the signal is
+weak) and is kept as exported. The `uR` rows are kept as `u_r`; their meaning
+is not confirmed. The native `.SE` and `.iSE` files are closed binary formats
+and are only stored.
 
 ## The logbook dashboards
 

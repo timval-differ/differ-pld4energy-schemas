@@ -112,9 +112,65 @@ export function readSp0(text) {
   };
 }
 
+/* The wavelength unit of a CompleteEASE export, in nm (as woollam._WAVELENGTH_UNITS). */
+const WOOLLAM_UNITS = {nm: 1, angstroms: 0.1, angstrom: 0.1, um: 1000};
+/* A byte order mark at the start of a line. */
+const BOM = new RegExp('^' + String.fromCharCode(0xfeff));
+
+/*
+ * Wavelength (nm) and, per angle of incidence, Psi and Delta (degree) of a
+ * J.A. Woollam CompleteEASE export (.dat), read as woollam.read_woollam_dat
+ * does: a title, the VASEmethod[...] line, the wavelength unit, then tab
+ * separated rows. Psi/Delta rows are tagged 'E' (CompleteEASE 6) or not
+ * (CompleteEASE 4); other rows (dPolE, uR, ...) are not plotted.
+ */
+export function readWoollam(text) {
+  const lines = text.split(/\r\n|\r|\n/);
+  const method = lines.slice(0, 5).findIndex((line) => line.replace(BOM, '').trim().startsWith('VASEmethod['));
+  if (method < 0) throw new Error('not a CompleteEASE export (no VASEmethod[...] line)');
+  const unit = (lines[method + 1] || '').trim();
+  const scale = WOOLLAM_UNITS[unit.toLowerCase()];
+  if (scale === undefined) {
+    throw new Error(`line ${method + 2}: spectral unit '${unit}' is not supported (nm, Angstroms or um)`);
+  }
+  const number = (p) => (p === '' ? NaN : Number(p));
+  // Psi and Delta by wavelength, per angle, in the order of the file.
+  const byAngle = new Map();
+  for (let i = method + 2; i < lines.length; i++) {
+    const parts = lines[i].split('\t').map((p) => p.trim());
+    if (parts[0] === '') continue;
+    if (parts[0] === 'E') parts.shift();
+    else if (!Number.isFinite(number(parts[0]))) continue;
+    const values = parts.slice(0, 6).map(number);
+    if (values.length < 6 || !values.every(Number.isFinite)) throw new Error(`line ${i + 1}: expected 6 numbers`);
+    const [wavelength, angle, psi, delta] = values;
+    if (!byAngle.has(angle)) byAngle.set(angle, new Map());
+    const rows = byAngle.get(angle);
+    if (rows.has(wavelength)) throw new Error(`the wavelength ${wavelength} appears twice at ${angle} degree`);
+    rows.set(wavelength, [psi, delta]);
+  }
+  if (!byAngle.size) throw new Error('no Psi/Delta rows');
+  const angles = [...byAngle.keys()].sort((a, b) => a - b);
+  // The wavelengths in the order of the first angle; the others are matched to them.
+  const wavelengths = [...byAngle.get(angles[0]).keys()];
+  const header = ['Wavelength (nm)'];
+  const columns = [wavelengths.map((w) => w * scale)];
+  for (const angle of angles) {
+    const rows = byAngle.get(angle);
+    if (rows.size !== wavelengths.length || !wavelengths.every((w) => rows.has(w))) {
+      throw new Error(`the angles ${angles[0]} and ${angle} degree do not have the same wavelengths`);
+    }
+    header.push(`Psi ${angle}° (°)`, `Delta ${angle}° (°)`);
+    columns.push(wavelengths.map((w) => rows.get(w)[0]), wavelengths.map((w) => rows.get(w)[1]));
+  }
+  return {header, columns};
+}
+
 /* Header and columns of a file's text, in the chart's `format`. */
 export function readChartData(chart, text) {
-  return chart.format === 'sp0' ? readSp0(text) : readColumns(text, chart.delimiter);
+  if (chart.format === 'sp0') return readSp0(text);
+  if (chart.format === 'woollam') return readWoollam(text);
+  return readColumns(text, chart.delimiter);
 }
 
 /* The mean of each block of samples, keeping at most `points`. */
@@ -135,7 +191,16 @@ export function chartPlots(chart, {header, columns}) {
   const x = blockMean(columns[0], CHART_POINTS);
   const plots = chart.plots.map((plot) => {
     let series;
-    if (plot.columns === null) {
+    if (plot.prefix) {
+      // One series per column named '<prefix> <rest>', e.g. 'Psi 60°' per angle.
+      const prefix = `${plot.prefix.toLowerCase()} `;
+      const matching = (header || []).map((h, index) => ({rest: name(h), index}))
+        .filter(({rest}) => rest.startsWith(prefix))
+        .map(({index}) => ({rest: header[index].split('(')[0].trim().slice(prefix.length), index}));
+      series = matching.map(({rest, index}) => ({
+        name: matching.length > 1 ? `${plot.name}, ${rest}` : plot.name, values: columns[index],
+      }));
+    } else if (plot.columns === null) {
       series = columns.slice(1).map((values, i) => ({name: plot.name.replace('{n}', i + 1), values}));
     } else {
       series = plot.columns.map((column, i) => {

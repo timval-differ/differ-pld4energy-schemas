@@ -84,6 +84,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -319,6 +326,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -493,6 +507,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -657,6 +678,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -831,6 +859,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -1005,6 +1040,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -1179,6 +1221,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -1353,6 +1402,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -1527,6 +1583,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -1701,6 +1764,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -1875,6 +1945,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -2048,6 +2125,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -2230,6 +2314,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -2399,6 +2490,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -2563,6 +2661,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -2732,6 +2837,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -2901,6 +3013,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -3065,6 +3184,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -3234,6 +3360,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -3403,6 +3536,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -3572,6 +3712,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -3741,6 +3888,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -3905,6 +4059,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -4074,6 +4235,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -4243,6 +4411,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -4407,6 +4582,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -4576,6 +4758,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -4745,6 +4934,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -4914,6 +5110,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -5083,6 +5286,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -5252,6 +5462,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -5422,6 +5639,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -5592,6 +5816,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -5761,6 +5992,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -5932,6 +6170,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -6107,6 +6352,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -6269,6 +6521,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -6454,6 +6713,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -6621,6 +6887,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -6798,6 +7071,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -6962,6 +7242,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -7128,6 +7415,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -7300,6 +7594,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -7472,6 +7773,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -7641,6 +7949,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -7720,6 +8035,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -7892,6 +8214,13 @@
         "pending:a1b2/pattern1.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -8065,6 +8394,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -8234,6 +8570,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -8402,6 +8745,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -8567,6 +8917,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -8732,6 +9089,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -8901,6 +9265,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -9065,6 +9436,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -9234,6 +9612,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -9399,6 +9784,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -9563,6 +9955,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -9727,6 +10126,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -9896,6 +10302,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -10065,6 +10478,13 @@
         "pld_files/run1/in_situ_1/pattern2.png"
        ],
        "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "pld_files/run1/in_situ_1/ellipsometry.SE"
+       ],
        "steps": [
         "step2"
        ],
@@ -14132,20 +14552,53 @@
       },
       {
        "archive": null,
-       "group": "SE",
+       "group": "SE (CompleteEASE)",
        "key": "se",
        "kind": "bool",
-       "label": "SE used",
+       "label": "SE (CompleteEASE) used",
        "required": false
       },
       {
-       "accept": "",
-       "archive": "se.files",
+       "accept": ".SE,.iSE",
+       "archive": "se.native_files",
        "chart": null,
-       "group": "SE",
-       "key": "se_files",
+       "group": "SE (CompleteEASE)",
+       "key": "se_native_files",
        "kind": "files",
-       "label": "Data files",
+       "label": "Native files (.SE, .iSE)",
+       "required": false,
+       "technique": "se",
+       "visible_if": {
+        "equals": true,
+        "key": "se"
+       }
+      },
+      {
+       "accept": ".dat",
+       "archive": "se.export_files",
+       "chart": {
+        "format": "woollam",
+        "plots": [
+         {
+          "name": "Psi",
+          "prefix": "Psi",
+          "title": "SE Psi",
+          "y_title": "Psi (°)"
+         },
+         {
+          "name": "Delta",
+          "prefix": "Delta",
+          "title": "SE Delta",
+          "y_title": "Delta (°)"
+         }
+        ],
+        "x_title": "Wavelength (nm)",
+        "x_unit": "nm"
+       },
+       "group": "SE (CompleteEASE)",
+       "key": "se_export_files",
+       "kind": "files",
+       "label": "Exported data (.dat)",
        "required": false,
        "technique": "se",
        "visible_if": {
@@ -14155,7 +14608,7 @@
       },
       {
        "archive": "se.comments",
-       "group": "SE",
+       "group": "SE (CompleteEASE)",
        "key": "se_comments",
        "kind": "textarea",
        "label": "Comments",

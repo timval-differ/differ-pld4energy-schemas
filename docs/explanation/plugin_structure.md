@@ -53,6 +53,7 @@ differ-pld4energy-schemas/
 │   ├── laser.py, gas.py,        laser calibration, background gases,
 │   │   stages.py                heater and target stages
 │   ├── in_situ.py               in-situ techniques; reads and plots exported data files
+│   ├── woollam.py               reads CompleteEASE ellipsometry exports (no NOMAD code)
 │   ├── composition.py,          chemical formulas → elements (native search),
 │   │   database.py,             the target and substrate database upload,
 │   │   references.py            comparing and copying references
@@ -173,7 +174,7 @@ transpiler; Node is only used to type-check and test them.
 | --- | --- | --- |
 | `app.js` | The page: start page, form rendering, NOMAD lookups, dialogs, save, drafts, PDF report. Holds the page's state in one `app` object. | `rules.js`, `charts.js`, `files.js`, `nomad-api.js`, `pdf.js`, `config.js`, `dom.js`, `util.js` |
 | `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js` |
-| `charts.js` | Reading and plotting exported data files (text exports, and LA-EDS `.sp0` spectra as `in_situ.py` reads them). | `dom.js`, `files.js`, `util.js` |
+| `charts.js` | Reading and plotting exported data files (text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ.py` reads them). | `dom.js`, `files.js`, `util.js` |
 | `files.js` | Data files chosen but not uploaded yet: the `pending:<id>/<name>` tokens in the form, and the folders and unique names a save uploads them to. | – |
 | `nomad-api.js` | Requests to NOMAD (with the session cookie) and to the dashboard's API. | `config.js`, `util.js` |
 | `pdf.js` | A small PDF writer for the report, with the plots of its data files (the sandboxed frame ignores `window.print()`). | `charts.js`, `util.js` |

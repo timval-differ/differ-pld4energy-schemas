@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {describe, test} from 'node:test';
 
 import {
-  CHART_POINTS, blockMean, chartPlots, decodeExport, filePlots, niceTicks, readChartData, readColumns, readSp0,
+  CHART_POINTS, blockMean, chartPlots, decodeExport, filePlots, niceTicks, readChartData, readColumns, readSp0, readWoollam,
 } from '../../src/differ_pld4e_schemas/dashboards/common/static/charts.js';
 import {pendingToken} from '../../src/differ_pld4e_schemas/dashboards/common/static/files.js';
 
@@ -28,6 +28,7 @@ function chartDefinitions() {
 }
 const [RHEED_CHART, MIC_CHART] = ['null', ';'].map((d) => chartDefinitions().find((c) => String(c.delimiter) === d));
 const LAEDS_CHART = chartDefinitions().find((c) => c.format === 'sp0');
+const SE_CHART = chartDefinitions().find((c) => c.format === 'woollam');
 const SP0 = 'LAEDS/t90s_d140cm_f1.65A_P1e-8_light-on.sp0';
 
 describe('reading LA-EDS .sp0 spectra (as laeds_tools.parsers.sp0_reader)', () => {
@@ -79,6 +80,61 @@ describe('reading LA-EDS .sp0 spectra (as laeds_tools.parsers.sp0_reader)', () =
     // 4096 channels, averaged in blocks of 5.
     assert.equal(plot.x.length, 820);
     assert.ok(Math.abs(plot.x[1] - 0.035) < 1e-12);
+  });
+});
+
+describe('reading CompleteEASE ellipsometry exports (as woollam.read_woollam_dat)', () => {
+  const SE = 'SE/synthetic_completeease4.dat';
+  const dat = (unit, ...rows) => ['title', 'VASEmethod[CompleteEASE=6.37]', unit, ...rows].join('\r\n');
+
+  test('the SE chart plots Psi and Delta against the wavelength', () => {
+    assert.equal(SE_CHART.x_unit, 'nm');
+    const plots = chartPlots(SE_CHART, readChartData(SE_CHART, exports(SE)));
+    assert.deepEqual(plots.map((p) => [p.title, p.yTitle]), [['SE Psi', 'Psi (°)'], ['SE Delta', 'Delta (°)']]);
+    const [psi, delta] = plots;
+    assert.equal(psi.x.length, 291);
+    assert.deepEqual([psi.x[0], psi.x[290]], [250, 1700]);
+    // One angle: the series are named after the quantity alone.
+    assert.deepEqual(psi.series.map((s) => s.name), ['Psi']);
+    assert.equal(psi.series[0].values[0], 37.5);
+    assert.equal(delta.series[0].values[0], 145);
+  });
+
+  test('tagged rows of several angles, in Angstroms, give a series per angle', () => {
+    const text = dat('Angstroms',
+      'E\t5000\t70\t30\t100\t0.1\t0.2', 'E\t6000\t70\t31\t101\t0.1\t0.2',
+      'E\t5000\t50\t20\t90\t0.1\t0.2', 'E\t6000\t50\t21\t91\t0.1\t0.2', 'dPolE\t5000\t50\t1\t1');
+    const [psi] = chartPlots(SE_CHART, readWoollam(text));
+    assert.deepEqual(psi.x, [500, 600]);
+    assert.deepEqual(psi.series.map((s) => [s.name, s.values]), [['Psi, 50°', [20, 21]], ['Psi, 70°', [30, 31]]]);
+  });
+
+  test('fields after the expected ones are ignored, and angles may order the wavelengths differently', () => {
+    const extra = readWoollam(dat('nm', 'E\t400\t60\t1\t2\t3\t4\t5\t6\t7', '500\t60\t11\t12\t13\t14\t"x'));
+    assert.deepEqual(extra.columns, [[400, 500], [1, 11], [2, 12]]);
+    const reordered = readWoollam(dat('nm',
+      '500\t50\t20\t90\t0\t0', '600\t50\t21\t91\t0\t0', '600\t60\t31\t101\t0\t0', '500\t60\t30\t100\t0\t0'));
+    assert.deepEqual(reordered.columns, [[500, 600], [20, 21], [90, 91], [30, 31], [100, 101]]);
+  });
+
+  test('a file that is not an export, or not as expected, is refused', () => {
+    assert.throws(() => readWoollam('Time (s);x\n1;2'), /not a CompleteEASE export/);
+    assert.throws(() => readWoollam(dat('eV', '500\t60\t20\t90\t0.1\t0.2')),
+      /line 3: spectral unit 'eV' is not supported \(nm, Angstroms or um\)/);
+    assert.throws(() => readWoollam('t\nVASEmethod[A=1]'), /line 3: spectral unit ''/);
+    assert.throws(() => readWoollam(dat('nm', '500\t60\t20\t90\t0.1')), /line 4: expected 6 numbers/);
+    assert.throws(() => readWoollam(dat('nm', '500\t60\tinf\t90\t0.1\t0.2')), /line 4: expected 6 numbers/);
+    assert.throws(() => readWoollam(dat('nm', '500\t60\t20\t90\t0\t0', '-5\t60\t20\t90\t0\t0')),
+      /line 5: wavelength -5 is not positive/);
+    assert.throws(() => readWoollam(dat('nm', '500\t90\t20\t90\t0\t0')),
+      /line 4: angle of incidence 90 degree is not between 0 and 90/);
+    // Values that cannot be right are plotted as exported (NOMAD warns about them).
+    assert.deepEqual(readWoollam(dat('nm', '500\t60\t-1\t-200\t-0.1\t0')).columns, [[500], [-1], [-200]]);
+    assert.throws(() => readWoollam(dat('nm', '500\t60\t20\t90\t0\t0', '500\t60\t21\t91\t0\t0')),
+      /the wavelength 500 appears twice at 60 degree/);
+    assert.throws(() => readWoollam(dat('nm', 'dPolE\t500\t60\t1\t1')), /no Psi\/Delta rows/);
+    assert.throws(() => readWoollam(dat('nm', '500\t50\t20\t90\t0\t0', '600\t60\t20\t90\t0\t0')),
+      /do not have the same wavelengths/);
   });
 });
 

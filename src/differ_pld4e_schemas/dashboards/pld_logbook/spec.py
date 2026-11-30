@@ -619,7 +619,13 @@ IN_SITU_TECHNIQUES = {
             ('export_files', 'Exported files (.csv)', '.csv'),
         ],
     ),
-    'se': ('SE', [('files', 'Data files', '')]),
+    'se': (
+        'SE (CompleteEASE)',
+        [
+            ('native_files', 'Native files (.SE, .iSE)', '.SE,.iSE'),
+            ('export_files', 'Exported data (.dat)', '.dat'),
+        ],
+    ),
     'la_eds': ('LA-EDS (RSX1000)', [('sp0_files', 'Spectra (.sp0)', '.sp0')]),
     'oes': ('OES', [('files', 'Data files', '')]),
     'shg': ('SHG', [('files', 'Data files', '')]),
@@ -638,9 +644,12 @@ def _mic_plot(title, column, unit):
 # Exported data files the page plots when they are added, and puts in the PDF
 # report. A text export (`format` 'columns') has its columns separated by
 # `delimiter` (None: white space), the first being the x axis; an Iridium .sp0
-# spectrum (`format` 'sp0') is read as energy and counts, as in in_situ.LAEDS.
+# spectrum (`format` 'sp0') is read as energy and counts, as in in_situ.LAEDS;
+# a CompleteEASE export (`format` 'woollam') as the wavelength and a Psi and a
+# Delta column per angle of incidence, as in in_situ.SE.
 # `x_title` and `x_unit` describe the x axis. A plot shows the `columns` named
-# in the file's header, or all others if None.
+# in the file's header, or all others if None, or those whose name starts with
+# `prefix` (named after the rest of their name, e.g. the angle).
 _TIME_AXIS = {'x_title': 'Time (s)', 'x_unit': 's'}
 FILE_CHARTS = {
     'rheed_roi_intensity_export_files': {
@@ -663,6 +672,20 @@ FILE_CHARTS = {
         'plots': [
             _mic_plot('Stress x thickness', 'Stress x Thickness', 'GPa·nm'),
             _mic_plot('Curvature', 'Curvature', '1/km'),
+        ],
+    },
+    'se_export_files': {
+        'format': 'woollam',
+        'x_title': 'Wavelength (nm)',
+        'x_unit': 'nm',
+        'plots': [
+            {'title': 'SE Psi', 'y_title': 'Psi (°)', 'prefix': 'Psi', 'name': 'Psi'},
+            {
+                'title': 'SE Delta',
+                'y_title': 'Delta (°)',
+                'prefix': 'Delta',
+                'name': 'Delta',
+            },
         ],
     },
     'la_eds_sp0_files': {

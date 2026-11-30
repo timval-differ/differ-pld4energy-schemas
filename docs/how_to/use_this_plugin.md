@@ -307,7 +307,8 @@ one RHEED entry per capture):
 | RHEED | KSA 400 | pattern capture: native `.img` and exported `.png`; ROI intensity map: native `.kdt` and exported `.txt` |
 | MIC | EZ-Curve | native `.ezc` and exported `.csv` |
 | LA-EDS | RSX1000 (later RaySpec RSX2000) | `.sp0` file, energy offset E0 (eV), energy per channel (eV), number of channels |
-| SE, OES, SHG | – | one data file each |
+| SE | J.A. Woollam CompleteEASE | native `.SE` / `.iSE` and exported `.dat` |
+| OES, SHG | – | one data file each |
 
 Native files can only be reopened in the instrument software. Upload them
 anyway: they are the raw data. The exported files can be opened elsewhere.

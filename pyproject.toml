@@ -15,7 +15,7 @@ classifiers = [
 ]
 name = "differ_pld4e_schemas"
 description = "NOMAD schemas and the PLD and sputter logbook dashboards of the PLD4Energy lab at DIFFER"
-version = "0.6.3"
+version = "0.7.0"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -34,6 +34,8 @@ dependencies = [
     # Reads the LA-EDS .sp0 spectra. Not on PyPI, so installed from git; in
     # nomad-distro-dev uv uses the workspace member instead (its source wins).
     "laeds-tools @ git+https://github.com/timval-differ/la-eds-tools.git",
+    # Reads the SE (CompleteEASE) exports; also a dependency of nomad-lab.
+    "pandas",
     # Time zone data for zoneinfo where the system has none (Windows, slim images).
     "tzdata",
 ]

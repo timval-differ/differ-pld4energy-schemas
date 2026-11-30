@@ -889,6 +889,8 @@ class SEData(ArchiveSection):
             text = method['AcqTime']
             try:
                 count_time = setting_number(text, float)
+                if count_time <= 0 and warn is not None:
+                    warn(f'AcqTime {text!r} is not positive; kept as exported')
             except ValueError as why:
                 if warn is not None:
                     warn(f'AcqTime {text!r} {why}; kept as text')

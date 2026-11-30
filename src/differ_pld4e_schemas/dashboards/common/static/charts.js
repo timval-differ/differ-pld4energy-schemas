@@ -144,6 +144,11 @@ export function readWoollam(text) {
     const values = parts.slice(0, 6).map(number);
     if (values.length < 6 || !values.every(Number.isFinite)) throw new Error(`line ${i + 1}: expected 6 numbers`);
     const [wavelength, angle, psi, delta] = values;
+    // As woollam._check_axes: spectra on such an axis could not be placed.
+    if (wavelength <= 0) throw new Error(`line ${i + 1}: wavelength ${wavelength} is not positive`);
+    if (!(angle > 0 && angle < 90)) {
+      throw new Error(`line ${i + 1}: angle of incidence ${angle} degree is not between 0 and 90`);
+    }
     if (!byAngle.has(angle)) byAngle.set(angle, new Map());
     const rows = byAngle.get(angle);
     if (rows.has(wavelength)) throw new Error(`the wavelength ${wavelength} appears twice at ${angle} degree`);

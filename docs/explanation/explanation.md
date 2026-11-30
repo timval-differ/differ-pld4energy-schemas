@@ -383,7 +383,11 @@ as `fixed_polarizer_angle`, `WinRet1` as `window_retardance_1`); keys not
 known are kept as text in `other_settings`.
 Exports of CompleteEASE 4 (untagged Psi/Delta rows, interleaved with the
 other rows) and 6 (rows tagged `E`, grouped) are both read, for any number of
-angles. A depolarization below 0 is not physical (noise where the signal is
+angles. A file with a wavelength that is not positive, or an angle of
+incidence not between 0 and 90°, is not read. Psi outside 0 to 90°, negative
+errors of Psi or Delta, and an acquisition time that is not positive cannot be
+right either: they get a warning and are kept as exported. Delta is not
+checked, as conventions differ in its range. A depolarization below 0 is not physical (noise where the signal is
 weak) and is kept as exported. The `uR` rows are kept as `u_r`; their meaning
 is not confirmed. The native `.SE` and `.iSE` files are closed binary formats
 and are only stored.

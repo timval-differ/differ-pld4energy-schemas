@@ -138,6 +138,46 @@ def _numbers(rows: list[tuple[int, list[str]]], names: tuple[str, ...]) -> pd.Da
     return pd.DataFrame(table, columns=list(names))
 
 
+def _check_axes(psi_delta: pd.DataFrame, rows: list[tuple[int, list[str]]]) -> None:
+    """Refuse a wavelength that is not positive or an angle of incidence not
+    between 0 and 90 degree: the spectra could not be placed."""
+    lines = [number for number, _ in rows]
+    for row, (wavelength, angle) in enumerate(
+        psi_delta[['wavelength', 'angle']].to_numpy()
+    ):
+        if wavelength <= 0:
+            raise ValueError(
+                f'line {lines[row]}: wavelength {wavelength:g} is not positive'
+            )
+        if not 0 < angle < 90:  # noqa: PLR2004
+            raise ValueError(
+                f'line {lines[row]}: angle of incidence {angle:g} degree is not '
+                'between 0 and 90'
+            )
+
+
+def _out_of_range(
+    psi_delta: pd.DataFrame, rows: list[tuple[int, list[str]]]
+) -> list[str]:
+    """Psi values outside 0 to 90 degree and negative errors: they cannot be
+    right, but are kept as exported."""
+    lines = np.array([number for number, _ in rows])
+    problems = []
+    for bad, what in (
+        (~psi_delta['psi'].between(0, 90), 'Psi outside 0 to 90 degree'),
+        (psi_delta['psi_error'] < 0, 'negative errors of Psi'),
+        (psi_delta['delta_error'] < 0, 'negative errors of Delta'),
+    ):
+        count = int(bad.sum())
+        if count:
+            rows_have = '1 row has' if count == 1 else f'{count} rows have'
+            problems.append(
+                f'{rows_have} {what} (first on line '
+                f'{lines[bad.to_numpy()][0]}); kept as exported'
+            )
+    return problems
+
+
 def read_woollam_dat(lines: list[str]) -> WoollamExport:
     """
     The data of a CompleteEASE export from its lines. Raises ValueError for a
@@ -160,6 +200,7 @@ def read_woollam_dat(lines: list[str]) -> WoollamExport:
     if PSI_DELTA not in rows:
         raise ValueError('no Psi/Delta rows')
     psi_delta = _numbers(rows[PSI_DELTA], _PSI_DELTA_COLUMNS)
+    _check_axes(psi_delta, rows[PSI_DELTA])
 
     angles = np.unique(psi_delta['angle'].to_numpy())
     first = psi_delta[psi_delta['angle'] == angles[0]]['wavelength'].to_numpy()
@@ -184,6 +225,7 @@ def read_woollam_dat(lines: list[str]) -> WoollamExport:
         f'{key} is given twice in the VASEmethod line; the first value is used'
         for key in _repeated_keys(method_line)
     ]
+    problems += _out_of_range(psi_delta, rows[PSI_DELTA])
 
     def grid(values: pd.Series) -> np.ndarray:
         return values.reindex(index).to_numpy(dtype=float).reshape(shape)

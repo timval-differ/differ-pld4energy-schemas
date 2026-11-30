@@ -123,6 +123,19 @@ def test_extra_rows_that_cannot_be_read_are_reported_not_refused(extra, problem)
         (_lines(['500\t60\t20\t90\t0.1']), 'line 4: expected 6 numbers'),
         (_lines(['500\t60\tinf\t90\t0.1\t0.2']), 'line 4: expected 6 numbers'),
         (_lines(['500\t60\t20\t90\t"0.1\t0.2']), 'line 4: expected 6 numbers'),
+        (
+            _lines(['500\t60\t20\t90\t0\t0', '-5\t60\t20\t90\t0\t0']),
+            'line 5: wavelength -5 is not positive',
+        ),
+        (_lines(['0\t60\t20\t90\t0\t0']), 'line 4: wavelength 0 is not positive'),
+        (
+            _lines(['500\t90\t20\t90\t0\t0']),
+            'line 4: angle of incidence 90 degree is not between 0 and 90',
+        ),
+        (
+            _lines(['500\t-60\t20\t90\t0\t0']),
+            'line 4: angle of incidence -60 degree is not between 0 and 90',
+        ),
         (_lines(['dPolE\t500\t60\t1\t1']), 'no Psi/Delta rows'),
         (
             _lines(['500\t50\t20\t90\t0.1\t0.2', '600\t60\t20\t90\t0.1\t0.2']),
@@ -289,4 +302,31 @@ def test_what_is_not_kept_is_reported():
     assert warned == [
         "AcqTime 'fast' is not a number; kept as text",
         'rows of kind Tr are not read',
+    ]
+
+
+def test_values_that_cannot_be_right_are_reported_and_kept():
+    warned = []
+    lines = [
+        't',
+        'VASEmethod[AcqTime=-1]',
+        'nm',
+        '400\t60\t20\t90\t0.1\t0.2',
+        '500\t60\t-1\t90\t-0.1\t0.2',
+        '600\t60\t91\t-200\t0.1\t-0.2',
+    ]
+    data = SEData.read('x.dat', '\n'.join(lines).encode(), warned.append)
+    assert warned == [
+        "AcqTime '-1' is not positive; kept as exported",
+        '2 rows have Psi outside 0 to 90 degree (first on line 5); kept as exported',
+        '1 row has negative errors of Psi (first on line 5); kept as exported',
+        '1 row has negative errors of Delta (first on line 6); kept as exported',
+    ]
+    assert data.count_time.to('s').magnitude == -1
+    measured = data.measured_data.to('degree').magnitude
+    # Delta is not checked: conventions allow negative values.
+    assert measured[0, :, 1:].tolist() == [[-1, 91], [90, -200]]
+    assert data.measured_data_errors.to('degree').magnitude[0, :, 1].tolist() == [
+        -0.1,
+        0.2,
     ]

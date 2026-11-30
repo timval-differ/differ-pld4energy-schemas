@@ -124,6 +124,12 @@ describe('reading CompleteEASE ellipsometry exports (as woollam.read_woollam_dat
     assert.throws(() => readWoollam('t\nVASEmethod[A=1]'), /line 3: spectral unit ''/);
     assert.throws(() => readWoollam(dat('nm', '500\t60\t20\t90\t0.1')), /line 4: expected 6 numbers/);
     assert.throws(() => readWoollam(dat('nm', '500\t60\tinf\t90\t0.1\t0.2')), /line 4: expected 6 numbers/);
+    assert.throws(() => readWoollam(dat('nm', '500\t60\t20\t90\t0\t0', '-5\t60\t20\t90\t0\t0')),
+      /line 5: wavelength -5 is not positive/);
+    assert.throws(() => readWoollam(dat('nm', '500\t90\t20\t90\t0\t0')),
+      /line 4: angle of incidence 90 degree is not between 0 and 90/);
+    // Values that cannot be right are plotted as exported (NOMAD warns about them).
+    assert.deepEqual(readWoollam(dat('nm', '500\t60\t-1\t-200\t-0.1\t0')).columns, [[500], [-1], [-200]]);
     assert.throws(() => readWoollam(dat('nm', '500\t60\t20\t90\t0\t0', '500\t60\t21\t91\t0\t0')),
       /the wavelength 500 appears twice at 60 degree/);
     assert.throws(() => readWoollam(dat('nm', 'dPolE\t500\t60\t1\t1')), /no Psi\/Delta rows/);

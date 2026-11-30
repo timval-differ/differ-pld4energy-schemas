@@ -4,6 +4,7 @@ added in NOMAD's entry editor stay in the logbook and in its Sample files.
 """
 
 import copy
+from http import HTTPStatus
 
 import pytest
 from fastapi.testclient import TestClient
@@ -134,6 +135,45 @@ def test_the_api_takes_the_existing_files():
         json={'form': _reopened(), 'logbook_file': LOGBOOK, 'existing': existing},
     ).json()
     assert body['errors'][0]['path'] == 'logbook_file'
+
+
+@pytest.mark.parametrize(
+    'existing',
+    [
+        {'logbook': ['x']},
+        {'samples': [1]},
+        {'samples': {SAMPLE: 'x'}},
+        {'samples': {SAMPLE: None}},
+    ],
+)
+def test_the_api_refuses_existing_files_of_another_shape(existing):
+    client = TestClient(pld_logbook_dashboard_entry_point.load())
+    response = client.post(
+        '/api/archive',
+        json={'form': _reopened(), 'logbook_file': LOGBOOK, 'existing': existing},
+    )
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
+
+
+def test_the_api_takes_existing_files_with_parts_left_out():
+    """As the page sends them: no logbook (not read), or no samples."""
+    client = TestClient(pld_logbook_dashboard_entry_point.load())
+    for existing in ({'logbook': None, 'samples': {}}, {}, {'logbook': None}):
+        body = client.post(
+            '/api/archive',
+            json={'form': _reopened(), 'logbook_file': LOGBOOK, 'existing': existing},
+        ).json()
+        assert body['errors'] == [], existing
+    body = client.post(
+        '/api/archive',
+        json={
+            'form': _reopened(),
+            'logbook_file': LOGBOOK,
+            'existing': {'samples': _existing(sample={'lab_id': 'box 3'})['samples']},
+        },
+    ).json()
+    files = {f['file_name']: f['archive']['data'] for f in body['files']}
+    assert files[SAMPLE]['lab_id'] == 'box 3'
 
 
 def test_values_the_sample_normalizer_derives_are_not_kept():

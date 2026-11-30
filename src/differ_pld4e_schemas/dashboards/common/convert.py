@@ -319,7 +319,7 @@ class LogbookConverter:
         UnsafeLogbookFile if it has steps the form cannot hold.
         """
         existing_logbook = existing.get('logbook')
-        if not isinstance(existing_logbook, dict):
+        if existing_logbook is None:
             return None
         unknown = self.unknown_steps(existing_logbook, spec)
         if unknown:
@@ -347,13 +347,11 @@ class LogbookConverter:
             )
 
     @staticmethod
-    def merge_existing_samples(files: list, existing_samples) -> None:
+    def merge_existing_samples(files: list, existing_samples: dict[str, dict]) -> None:
         """Keep what the form does not hold of the Sample files a save overwrites."""
-        if not isinstance(existing_samples, dict):
-            return
         for file in files:
             old = existing_samples.get(file['file_name'])
-            if file['overwrite'] and isinstance(old, dict):
+            if file['overwrite'] and old is not None:
                 file['archive']['data'] = merge_onto(
                     old, file['archive']['data'], SAMPLE_KEYS
                 )
@@ -375,7 +373,8 @@ class LogbookConverter:
         this dashboard makes (`is_logbook_file`), else `UnsafeLogbookFile`.
 
         `existing` holds the files a save overwrites as they are in the upload,
-        `{'logbook': <data>, 'samples': {file name: <data>}}`. What the form does
+        `{'logbook': <data> or None, 'samples': {file name: <data>}}` (both
+        optional; the API checks this shape, `app.ExistingFiles`). What the form does
         not hold is kept from them (`merge_onto`), so a save does not remove
         what was added in NOMAD's entry editor. A logbook with steps the form
         cannot hold is not overwritten (`UnsafeLogbookFile`).
@@ -403,7 +402,7 @@ class LogbookConverter:
         overwrite = logbook_file is not None
         if logbook_file is None:
             logbook_file = file_name_for(run_file_stem(data))
-        existing = existing if isinstance(existing, dict) else {}
+        existing = existing or {}
         existing_logbook = (
             self.overwritten_logbook(logbook_file, existing, spec)
             if overwrite
@@ -429,7 +428,7 @@ class LogbookConverter:
             logbook = merge_onto(
                 existing_logbook, logbook, self.owned_logbook_keys(spec)
             )
-        self.merge_existing_samples(files, existing.get('samples'))
+        self.merge_existing_samples(files, existing.get('samples') or {})
         files.append(
             {
                 'file_name': logbook_file,

@@ -152,9 +152,11 @@ one, and without it they answer **401**. The page and `api/spec` need no login.
 A request body over 10 MB gets a **413**.
 
 No request is answered with a 500. A body that does not fit the request model
-(e.g. `form` is not an object) gets FastAPI's **422**; a form whose content has
-an unexpected shape gets **400 "Malformed form: …"** where reading it fails, or
-a 200 that lists the problems where validation catches them.
+(e.g. `form` is not an object, or `existing` is not
+`{logbook: object or null, samples: {file name: object}}`) gets FastAPI's
+**422**; a form whose content has an unexpected shape gets **400 "Malformed
+form (<error type>)"** where reading it fails, with the details only in the
+NOMAD log, or a 200 that lists the problems where validation catches them.
 
 ### The form definition is the contract
 

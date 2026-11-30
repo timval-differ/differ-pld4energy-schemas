@@ -110,10 +110,14 @@ def malformed_request(endpoint: str):
         raise
     except MALFORMED as error:
         # With the traceback: a bug that raises one of these looks the same.
+        # The answer names only the kind of error; the details are in the log.
         logger.warning('%s: malformed request: %r', endpoint, error, exc_info=True)
         raise HTTPException(
             status_code=400,
-            detail=f'Malformed form: {type(error).__name__}: {error}',
+            detail=(
+                f'Malformed form ({type(error).__name__}). If it came from this '
+                'page, ask a maintainer to check the NOMAD log.'
+            ),
         ) from error
 
 
@@ -163,11 +167,20 @@ class RevalidatedStaticFiles(StaticFiles):
         return response
 
 
+class ExistingFiles(BaseModel):
+    """
+    The files a save overwrites, as they are in the upload: their archive
+    `data`, the samples by file name (convert.form_to_files).
+    """
+
+    logbook: dict | None = None
+    samples: dict[str, dict] = Field(default_factory=dict)
+
+
 class FormRequest(BaseModel):
     form: dict
     logbook_file: str | None = Field(None, max_length=255)
-    # The files a save overwrites, as they are in the upload (convert.form_to_files).
-    existing: dict | None = None
+    existing: ExistingFiles | None = None
     # The target and substrate database the user chose on the page, instead of
     # the lab's (prototype: every user may use one of their own uploads). It
     # only decides which targets and substrates count as from the database;
@@ -237,7 +250,10 @@ def create_app(
                 return {'errors': errors, 'files': []}
             try:
                 result = converter.form_to_files(
-                    request.form, request_spec, request.logbook_file, request.existing
+                    request.form,
+                    request_spec,
+                    request.logbook_file,
+                    request.existing.model_dump() if request.existing else None,
                 )
             except UnsafeLogbookFile as error:
                 return {

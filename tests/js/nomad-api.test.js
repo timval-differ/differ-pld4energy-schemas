@@ -151,7 +151,7 @@ describe('dashboard API', () => {
   });
 
   test('errors and answers without data are reported', async () => {
-    answer(400, '{"detail": "Malformed form: KeyError"}');
+    answer(400, '{"detail": "Malformed form (KeyError). If it came from this page, ask a maintainer to check the NOMAD log."}');
     await assert.rejects(dashboard('api/archive', {}), /Malformed form/);
     answer(413, '<html>Too large</html>');
     await assert.rejects(dashboard('api/archive', {}), /HTTP 413/);

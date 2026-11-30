@@ -205,3 +205,21 @@ def test_spec_error_gives_a_500_with_a_logged_traceback(monkeypatch, caplog):
     assert any(
         record.levelname == 'ERROR' and record.exc_info for record in caplog.records
     )
+
+
+def test_a_malformed_form_is_answered_without_its_details(monkeypatch, caplog):
+    """The answer names the kind of error only; the log has the rest."""
+    from differ_pld4e_schemas.dashboards.pld_logbook.rules import RULES
+
+    def broken(form, spec):
+        raise KeyError('an_internal_key')
+
+    monkeypatch.setattr(RULES, 'validate', broken)
+    entry_point, data = DASHBOARDS['pld']
+    client = TestClient(entry_point.load())
+    response = client.post('/api/validate', json={'form': data})
+    assert response.status_code == HTTP_BAD_REQUEST
+    detail = response.json()['detail']
+    assert detail.startswith('Malformed form (KeyError)')
+    assert 'an_internal_key' not in detail
+    assert 'an_internal_key' in caplog.text

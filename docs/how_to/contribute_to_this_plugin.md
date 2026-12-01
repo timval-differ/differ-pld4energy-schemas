@@ -18,7 +18,7 @@ tests, and where to make a change. This page has the recipes for common changes.
 | `stages.py` | `HeaterStagePosition`, `TargetStage`, `CartesianHeaterScan`, `PolarHeaterScan` |
 | `sample.py` | System-agnostic samples: the `Sample` entry, the `SubstrateType` entry (the substrate database), `SampleInRun`, `Layer`, the `SampleRun` base of a run, `sample_id()` and `sample_name()` |
 | `target.py` | `Target`, and the `PLDTarget` and `SputterTarget` database entries |
-| `in_situ.py` | In-situ techniques: reading and plotting exported RHEED and MIC files, LA-EDS `.sp0` spectra (with laeds_tools) and SE exports |
+| `in_situ/` | In-situ techniques, one module each: `rheed.py` and `mic.py` (exported files), `laeds.py` (`.sp0` spectra, with laeds_tools), `se.py` (SE exports); `common.py` reads and plots exported files, `measurements.py` is the measurement of a run |
 | `woollam.py` | Reading CompleteEASE ellipsometry exports (`.dat`), without NOMAD code |
 | `composition.py` | Chemical formulas of targets and substrate types, and the elements NOMAD's search uses |
 | `database.py` | The target and substrate database: the one upload that holds every target and substrate type |
@@ -134,13 +134,14 @@ form definition, rules and converter.
 | `pld_logbook/`, `sputter_logbook/` | One dashboard each: |
 | `.../__init__.py` | Dashboard entry point |
 | `.../spec.py` | Form definition, including `client`: the page's texts and settings (title, draft folder, film steps, ...) |
+| `pld_logbook/steps_spec.py`, `pld_logbook/in_situ_spec.py` | The PLD form's process steps (variants, laser, stages, scans) and in-situ measurements (techniques, data-file charts, settings) |
 | `.../rules.py` | The dashboard's `LogbookRules` (film steps, systems whose steps have a sample mask, extra computed values) |
 | `.../convert.py` | The dashboard's `LogbookConverter`, with the sections only it has (PLD: laser, in-situ; SPS: general comments) |
 | `.../app.py` | Creates the app with `common.app.create_app` |
 | `common/app.py` | FastAPI app: serves the page, `api/spec`, `api/validate`, `api/archive`, `api/draft-name`, `api/form-from-archive` |
 | `common/rules.py` | `LogbookRules`: computed values, section requirements, validation, draft checks |
 | `common/convert.py` | `LogbookConverter`: form ⇄ archive for run, samples, system details, targets and steps; file and draft names |
-| `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the page: form, NOMAD lookups, dialogs, save, drafts), `rules.js` (computed values and validation, mirroring `rules.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `config.js` (URLs), `util.js`, `constants.js` |
+| `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (starts the page) and the page's parts, sharing the state in `state.js`: `form.js`, `lookups.js` (NOMAD lookups), `render.js`, `home.js` (start page), `dialogs.js`, `save.js`, `report.js` (PDF report), `nomad-drafts.js`; `rules.js` (computed values and validation, mirroring `rules.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `config.js` (URLs), `util.js`, `constants.js` |
 | `common/fields.py` | `field()`, `number()`, `comments()` |
 | `common/steps.py` | Field groups of every system: gases, pressure, temperature, heating and cool-down |
 | `common/values.py` | Conditions (`evaluate`), reading form values |

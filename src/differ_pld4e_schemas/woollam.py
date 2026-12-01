@@ -178,6 +178,32 @@ def _out_of_range(
     return problems
 
 
+def _psi_delta_grid(
+    psi_delta: pd.DataFrame,
+) -> tuple[np.ndarray, np.ndarray, pd.DataFrame]:
+    """
+    The angles, the wavelengths (as at the first angle) and the Psi/Delta rows
+    by (angle, wavelength). ValueError unless every angle has the same
+    wavelengths, each once.
+    """
+    angles = np.unique(psi_delta['angle'].to_numpy())
+    first = psi_delta[psi_delta['angle'] == angles[0]]['wavelength'].to_numpy()
+    for angle in angles[1:]:
+        others = psi_delta[psi_delta['angle'] == angle]['wavelength'].to_numpy()
+        if not np.array_equal(np.sort(others), np.sort(first)):
+            raise ValueError(
+                f'the angles {angles[0]:g} and {angle:g} degree do not have the '
+                'same wavelengths'
+            )
+    table = psi_delta.set_index(['angle', 'wavelength'])
+    if table.index.duplicated().any():
+        angle, wavelength = table.index[table.index.duplicated()][0]
+        raise ValueError(
+            f'the wavelength {wavelength:g} appears twice at {angle:g} degree'
+        )
+    return angles, first, table
+
+
 def read_woollam_dat(lines: list[str]) -> WoollamExport:
     """
     The data of a CompleteEASE export from its lines. Raises ValueError for a
@@ -202,22 +228,7 @@ def read_woollam_dat(lines: list[str]) -> WoollamExport:
     psi_delta = _numbers(rows[PSI_DELTA], _PSI_DELTA_COLUMNS)
     _check_axes(psi_delta, rows[PSI_DELTA])
 
-    angles = np.unique(psi_delta['angle'].to_numpy())
-    first = psi_delta[psi_delta['angle'] == angles[0]]['wavelength'].to_numpy()
-    for angle in angles[1:]:
-        others = psi_delta[psi_delta['angle'] == angle]['wavelength'].to_numpy()
-        if not np.array_equal(np.sort(others), np.sort(first)):
-            raise ValueError(
-                f'the angles {angles[0]:g} and {angle:g} degree do not have the '
-                'same wavelengths'
-            )
-    table = psi_delta.set_index(['angle', 'wavelength'])
-    if table.index.duplicated().any():
-        angle, wavelength = table.index[table.index.duplicated()][0]
-        raise ValueError(
-            f'the wavelength {wavelength:g} appears twice at {angle:g} degree'
-        )
-
+    angles, first, table = _psi_delta_grid(psi_delta)
     index = pd.MultiIndex.from_product([angles, first], names=['angle', 'wavelength'])
     shape = (len(angles), len(first))
     method_line = lines[method_index].lstrip(BOM)

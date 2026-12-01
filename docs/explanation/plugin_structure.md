@@ -52,7 +52,8 @@ differ-pld4energy-schemas/
 │   ├── target.py                PLD and sputter target database entries
 │   ├── laser.py, gas.py,        laser calibration, background gases,
 │   │   stages.py                heater and target stages
-│   ├── in_situ.py               in-situ techniques; reads and plots exported data files
+│   ├── in_situ/                 in-situ techniques, one module each (rheed, mic, laeds,
+│   │                            se), on common.py: reading and plotting exported files
 │   ├── woollam.py               reads CompleteEASE ellipsometry exports (no NOMAD code)
 │   ├── composition.py,          chemical formulas → elements (native search),
 │   │   database.py,             the target and substrate database upload,
@@ -63,7 +64,8 @@ differ-pld4energy-schemas/
 │   │                            substrate types
 │   └── dashboards/
 │       ├── __init__.py          the three dashboard entry points
-│       ├── pld_logbook/         PLD dashboard: spec.py, rules.py, convert.py, app.py
+│       ├── pld_logbook/         PLD dashboard: spec.py (with steps_spec.py and
+│       │                        in_situ_spec.py), rules.py, convert.py, app.py
 │       ├── sputter_logbook/     sputter dashboard: the same four files
 │       ├── publication/         export for publication: app.py, jobs.py
 │       │                        (background exports), source.py (reads uploads
@@ -115,11 +117,11 @@ method, elements and lab ID; see [Search](explanation.md#search).
 - **Systems** are kept apart by class hierarchy: a step must inherit from its
   system's step class (`SAPLDStep`, `LAPLDStep`, `SPSStep`) to be offered in
   that logbook; shared content lives in base classes and `process_steps.py`.
-- **Exported data files** (RHEED, MIC) are read in `in_situ.py`. Instrument
+- **Exported data files** (RHEED, MIC) are read in `in_situ/`. Instrument
   exports come in several encodings (the MIC export has a Latin-1 header), so
   they are read as bytes and decoded as a whole (`decode_export`). The
   dashboard's `charts.js` reads the same files in the browser to plot them on
-  the page and in the PDF report (`FILE_CHARTS` in `pld_logbook/spec.py`).
+  the page and in the PDF report (`FILE_CHARTS` in `pld_logbook/in_situ_spec.py`).
 
 ## Part 2: the dashboards
 
@@ -130,7 +132,7 @@ converter)` with the dashboard's own three parts:
 
 | Part | File | What it is |
 | --- | --- | --- |
-| Form definition (spec) | `<name>/spec.py` | Every section and field of the form: kind, unit, schema path (`archive`), choices, when it is shown (`visible_if`) and required. Its `client` part holds the page's texts and settings. |
+| Form definition (spec) | `<name>/spec.py` | Every section and field of the form: kind, unit, schema path (`archive`), choices, when it is shown (`visible_if`) and required. Its `client` part holds the page's texts and settings. The PLD one keeps its process steps in `steps_spec.py` and its in-situ measurements in `in_situ_spec.py`. |
 | Rules | `<name>/rules.py` | A `LogbookRules`: which steps grow films, on which samples, extra computed values. |
 | Converter | `<name>/convert.py` | A `LogbookConverter`, plus the sections only this dashboard has (PLD: laser, in-situ). |
 
@@ -182,9 +184,11 @@ transpiler; Node is only used to type-check and test them.
 
 | Module | What | Uses |
 | --- | --- | --- |
-| `app.js` | The page: start page, form rendering, NOMAD lookups, dialogs, save, drafts, PDF report. Holds the page's state in one `app` object. | `rules.js`, `charts.js`, `files.js`, `nomad-api.js`, `pdf.js`, `config.js`, `dom.js`, `util.js` |
+| `app.js` | Starts the page (`init`); no other module imports it. | the page's modules below |
+| `state.js` | The page's state in one `app` object, the rules bound to it, small helpers. | `rules.js` |
+| `form.js`, `lookups.js`, `render.js`, `home.js`, `dialogs.js`, `save.js`, `report.js`, `nomad-drafts.js` | The parts of the page: new logbooks and the draft kept in the browser; lookups in NOMAD; rendering the form; the start page and list cards; dialogs; saving; the PDF report; drafts kept in NOMAD. They share `app` and call each other's functions. | `state.js`, each other, and the modules below |
 | `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js` |
-| `charts.js` | Reading and plotting exported data files (text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ.py` reads them). | `dom.js`, `files.js`, `util.js` |
+| `charts.js` | Reading and plotting exported data files (text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ/` reads them). | `dom.js`, `files.js`, `util.js` |
 | `files.js` | Data files chosen but not uploaded yet: the `pending:<id>/<name>` tokens in the form, and the folders and unique names a save uploads them to. | – |
 | `nomad-api.js` | Requests to NOMAD (with the session cookie) and to the dashboard's API. | `config.js`, `util.js` |
 | `pdf.js` | A small PDF writer for the report, with the plots of its data files (the sandboxed frame ignores `window.print()`). | `charts.js`, `util.js` |
@@ -195,10 +199,14 @@ transpiler; Node is only used to type-check and test them.
 Rules for the scripts:
 
 - They never name a system or dashboard: what differs comes from the spec.
-- Modules other than `app.js` have no state of their own; they get what they
-  need as arguments (see `renderFileCharts`).
-- A file is type-checked once it starts with `// @ts-check` (all but `app.js`
-  so far), using JSDoc types.
+- The page's state lives in `app` (`state.js`). The page's parts read and change
+  it; the other modules have no state of their own and get what they need as
+  arguments (see `renderFileCharts`).
+- The page's parts import each other's functions, a cycle ES modules allow as
+  long as no module calls an import while it loads: only `app.js` runs code
+  then (`init`), after all of them are loaded.
+- A file is type-checked once it starts with `// @ts-check` (all but the
+  page's parts so far), using JSDoc types.
 - NOMAD shows the dashboard in a sandboxed frame without `allow-modals`:
   `window.confirm/alert/prompt/print` do nothing, so the page has its own
   dialogs and makes PDFs itself (a test enforces this).
@@ -436,7 +444,7 @@ dependencies weekly.
 | change validation | `common/rules.py` and `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |
 | change what is saved | `common/convert.py` (or the dashboard's `convert.py`), `common/samples.py` | [What happens when a logbook is saved](#what-happens-when-a-logbook-is-saved) |
 | change the page | `static/app.js`, or the module the code belongs to | [The page](#the-page-es-modules-without-a-build-step) |
-| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ.py` and `static/charts.js` | `FILE_CHARTS` in `pld_logbook/spec.py` |
+| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ/<technique>.py` and `static/charts.js` | `FILE_CHARTS` in `pld_logbook/in_situ_spec.py` |
 | add a dashboard for another system | a new folder like `sputter_logbook/` (spec, rules, convert, app, `__init__.py` with the entry point), export the entry point from `dashboards/__init__.py`, and register it under `[project.entry-points."nomad.plugin"]` in `pyproject.toml` | `dashboards/__init__.py` |
 | change what an export for publication holds, or how it rewrites references | `snapshot.py` | [Part 3: the publication dashboard](#part-3-the-publication-dashboard) |
 | change the docs | `docs/`, `mkdocs.yml` | [Contribute to the documentation](../how_to/contribute_to_the_documentation.md) |

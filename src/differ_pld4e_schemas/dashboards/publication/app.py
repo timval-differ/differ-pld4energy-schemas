@@ -16,8 +16,9 @@ thread pool, so their file and database access does not hold up other requests.
 
 # No `from __future__ import annotations`: FastAPI must see the `User` type of
 # the endpoints, which is made in `create_app`.
+from collections.abc import Callable
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Protocol
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
@@ -25,7 +26,7 @@ from pydantic import BaseModel, Field
 
 from differ_pld4e_schemas.snapshot import build_snapshot
 
-from ..common.app import RevalidatedStaticFiles
+from ..common.app import RevalidatedStaticFiles, current_user
 from .jobs import AlreadyRunning, Jobs
 from .source import NomadFilesSource, nomad_entries, nomad_read_access
 
@@ -37,12 +38,10 @@ class ExportRequest(BaseModel):
     upload_id: str = Field(min_length=1, max_length=64, pattern=r'^[\w-]+$')
 
 
-def current_user():
-    """The logged-in user: NOMAD's own check of the token."""
-    from nomad.app.v1.routers.auth import get_current_user
-    from nomad.auth.scopes import Scope
+class LoggedInUser(Protocol):
+    """What the endpoints use of NOMAD's `User`."""
 
-    return get_current_user([Scope.UPLOADS_READ], allow_anonymous=False)
+    user_id: str
 
 
 def default_jobs() -> Jobs:
@@ -59,7 +58,7 @@ def api_url() -> str:
 
 def create_app(
     jobs: Jobs | None = None,
-    user_dependency=None,
+    user_dependency: Callable | None = None,
     read_access=nomad_read_access,
     entries=nomad_entries,
 ) -> FastAPI:
@@ -68,7 +67,7 @@ def create_app(
     uploads and entry lookup; tests replace them (see `source.py`).
     """
     jobs = jobs or default_jobs()
-    User = Annotated[object, Depends(user_dependency or current_user())]
+    User = Annotated[LoggedInUser, Depends(user_dependency or current_user())]
     app = FastAPI(title='Publication export dashboard')
 
     @app.get('/', include_in_schema=False)

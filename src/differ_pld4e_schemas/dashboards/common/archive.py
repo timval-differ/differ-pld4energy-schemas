@@ -11,8 +11,10 @@ import copy
 import math
 import re
 from datetime import date, datetime, time
+from typing import Any
 
 from nomad.units import ureg
+from pint.errors import PintError
 
 from differ_pld4e_schemas.time_zone import lab_instant, lab_wall_time
 
@@ -78,12 +80,13 @@ def set_path(target: dict, path: str, value) -> None:
     target[name] = value
 
 
-def get_path(source: dict, path: str):
+def get_path(source: dict, path: str) -> Any:
+    value: Any = source
     for part in path.split('.'):
-        if not isinstance(source, dict):
+        if not isinstance(value, dict):
             return None
-        source = source.get(part)
-    return source
+        value = value.get(part)
+    return value
 
 
 class SpecError(RuntimeError):
@@ -104,7 +107,9 @@ def _convert(number, source, target, field):
         return number
     try:
         return ureg.Quantity(number, source).to(target).magnitude
-    except Exception as error:  # pint's errors, e.g. DimensionalityError
+    # PintError covers e.g. DimensionalityError and UndefinedUnitError; a number
+    # pint cannot take raises TypeError or ValueError.
+    except (PintError, TypeError, ValueError) as error:
         raise SpecError(f'{field.get("key")}: {source} -> {target}: {error}') from error
 
 

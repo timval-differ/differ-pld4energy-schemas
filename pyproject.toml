@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0.0", "setuptools-scm>=8.0"]
+requires = ["setuptools>=61.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -15,7 +15,7 @@ classifiers = [
 ]
 name = "differ_pld4e_schemas"
 description = "NOMAD schemas and the PLD and sputter logbook dashboards of the PLD4Energy lab at DIFFER"
-version = "0.9.0"
+version = "0.10.0"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -30,10 +30,12 @@ dependencies = [
     # change between minor versions. CI also runs against the newest ones.
     "nomad-lab>=2.0.1,<2.1",
     "nomad-material-processing>=1.0.7,<1.1",
-    "fastapi>=0.100",
-    # Reads the LA-EDS .sp0 spectra. Not on PyPI, so installed from git; in
-    # nomad-distro-dev uv uses the workspace member instead (its source wins).
-    "laeds-tools @ git+https://github.com/timval-differ/la-eds-tools.git",
+    # nomad-lab pins the exact version; the bound only guards a standalone install.
+    "fastapi>=0.100,<1",
+    # Reads the LA-EDS .sp0 spectra. Not on PyPI, so installed from git, pinned
+    # to a release tag so that a build is reproducible; in nomad-distro-dev uv
+    # uses the workspace member instead (its source wins).
+    "laeds-tools @ git+https://github.com/timval-differ/la-eds-tools.git@v0.1.1",
     # Reads the SE (CompleteEASE) exports; also a dependency of nomad-lab.
     "pandas",
     # Time zone data for zoneinfo where the system has none (Windows, slim images).
@@ -46,6 +48,7 @@ Repository = "https://github.com/timval-differ/differ-pld4energy-schemas"
 [project.optional-dependencies]
 dev = [
     "ruff",
+    "mypy",
     "pytest",
     "structlog",
     "mkdocs",
@@ -103,6 +106,14 @@ select = [
     "I",
     # pylint
     "PL",
+    # flake8-bugbear: likely bugs, e.g. zip() of lists of different lengths
+    "B",
+    # flake8-blind-except: `except Exception` that hides an error
+    "BLE",
+    # flake8-simplify
+    "SIM",
+    # mccabe: function complexity
+    "C90",
 ]
 
 ignore = [
@@ -115,6 +126,28 @@ fixable = ["ALL"]
 
 # Allow unused variables when underscore-prefixed.
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.mypy]
+files = ["src/differ_pld4e_schemas"]
+python_version = "3.11"
+# nomad-lab, nomad-material-processing, laeds-tools, plotly, pandas and PyYAML
+# ship no type information, so what comes from them is not checked (Any).
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Metainfo sections: their quantities (`self.name`, `self.datetime`) are made
+# at runtime by NOMAD, from base classes mypy cannot see.
+module = [
+    "differ_pld4e_schemas.base_sections",
+    "differ_pld4e_schemas.in_situ",
+    "differ_pld4e_schemas.sample",
+]
+disable_error_code = ["has-type"]
+
+[tool.ruff.lint.mccabe]
+# The most complex functions when the check was added; lower it as they are
+# split up, so no function grows more complex than these.
+max-complexity = 13
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["PLC0415"] # import-outside-top-level

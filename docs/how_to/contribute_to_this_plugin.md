@@ -29,13 +29,14 @@ tests, and where to make a change. This page has the recipes for common changes.
 ## Develop and test
 
 Develop in [`nomad-distro-dev`](install_this_plugin.md#in-a-local-development-setup-nomad-distro-dev),
-with the plugin in `packages/differ-pld4energy-schemas` (Python 3.10 or newer).
+with the plugin in `packages/differ-pld4energy-schemas` (Python 3.11 or newer).
 From the plugin folder:
 
 ```sh
 uv run pytest            # all Python tests (schemas and dashboards)
 uv run ruff check src tests
 uv run ruff format src tests
+uv run mypy              # type check of src/ (configured in pyproject.toml)
 ```
 
 The tests work from any folder (also from the distribution root). What each
@@ -233,9 +234,14 @@ repository:
 
 1. Branch from `main` (`git switch -c fix/…`).
 2. Commit, with tests and the documentation in the same change, and push.
+   A change users notice also raises `version` in `pyproject.toml`; the
+   version is set by hand there, not taken from git.
 3. Open a pull request in the plugin repository. CI must pass
    (`install-and-test`, `dashboard-scripts`, `ruff-linting`).
-4. After the merge, update the distribution to the new plugin commit: in the
+4. After the merge, tag the merge commit with that version
+   (`git tag v0.8.0 <commit>`, `git push origin v0.8.0`). A GitHub release
+   builds the package, and fails if its tag is not `v` + the version.
+5. After the merge, update the distribution to the new plugin commit: in the
    distribution root, `git -C packages/differ-pld4energy-schemas switch main`,
    `git -C packages/differ-pld4energy-schemas pull`, then commit the changed
    submodule pointer (`git add packages/differ-pld4energy-schemas`).

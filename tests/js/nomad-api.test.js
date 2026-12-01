@@ -13,10 +13,21 @@ import {
 const realFetch = globalThis.fetch;
 let requests = [];
 
-/* Answer every request with `status` and `body` (text). */
+const TOKEN_URL = '/api/v1/auth/signature_token';
+let tokenRequests = 0;
+
+/*
+ * Answer every request with `status` and `body` (text), except one for a
+ * signature token (counted in `tokenRequests`, not kept in `requests`).
+ */
 function answer(status, body) {
   requests = [];
+  tokenRequests = 0;
   globalThis.fetch = async (url, options = {}) => {
+    if (url === TOKEN_URL) {
+      tokenRequests += 1;
+      return new Response('{"signature_token": "t1"}', {status: 200});
+    }
     requests.push({url, options});
     return new Response(body, {status});
   };
@@ -122,8 +133,25 @@ describe('dashboard API', () => {
     assert.equal(requests[0].options.body, '{"form":{}}');
   });
 
+  test('a POST carries a fresh signature token, a GET none', async () => {
+    answer(200, '{"sections": []}');
+    await dashboard('api/spec');
+    assert.equal(tokenRequests, 0);
+    assert.equal(requests[0].options.headers.Authorization, undefined);
+    answer(200, '{"errors": []}');
+    await dashboard('api/validate', {form: {}});
+    await dashboard('api/archive', {form: {}});
+    assert.equal(tokenRequests, 2);
+    assert.equal(requests[1].options.headers.Authorization, 'Bearer t1');
+  });
+
+  test('a refused login throws with its status', async () => {
+    answer(401, '{"detail": "Not authenticated"}');
+    await assert.rejects(dashboard('api/archive', {}), {message: 'Not authenticated', status: 401});
+  });
+
   test('errors and answers without data are reported', async () => {
-    answer(400, '{"detail": "Malformed form: KeyError"}');
+    answer(400, '{"detail": "Malformed form (KeyError). If it came from this page, ask a maintainer to check the NOMAD log."}');
     await assert.rejects(dashboard('api/archive', {}), /Malformed form/);
     answer(413, '<html>Too large</html>');
     await assert.rejects(dashboard('api/archive', {}), /HTTP 413/);

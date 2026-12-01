@@ -270,7 +270,9 @@ def _validate_run_start(root: dict) -> list[dict]:
     browser does not know the lab's clock changes, so the page reports it when
     the server checks the form.
     """
-    run = root.get('run') if isinstance(root.get('run'), dict) else {}
+    run = root.get('run')
+    if not isinstance(run, dict):
+        run = {}
     day, clock = parse_date(run.get('date')), parse_time(run.get('time'))
     if day is not None and clock is not None and is_skipped(day, clock):
         return [{'path': 'run.time', 'message': SKIPPED_TIME}]
@@ -381,7 +383,7 @@ class LogbookRules:
         """
         # The first row of a target counts, as in static/rules.js (a target
         # selected twice is reported by the validation anyway).
-        materials = {}
+        materials: dict[str, str | None] = {}
         for target in root.get('targets') or []:
             materials.setdefault(target.get('target'), target.get('material'))
         choice = sample_choice(item)

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime
+from typing import Any
 
 from differ_pld4e_schemas.sample import (
     EXISTING_SAMPLE,
@@ -187,7 +188,7 @@ def sample_number(item: dict, root: dict) -> int | None:
     numbers = assign_sample_numbers(
         (made_here(other.get('origin')), _stored_sample_id(other)) for other in samples
     )
-    for other, assigned in zip(samples, numbers):
+    for other, assigned in zip(samples, numbers, strict=True):
         if other is item or (item.get('uid') and other.get('uid') == item['uid']):
             return assigned
     return None
@@ -381,11 +382,11 @@ def samples_to_archive(  # noqa: PLR0913
     are those of the dashboard (by default only the run's system); `made_in`
     is the logbook file, recorded on the Sample entries it makes.
     """
-    system = (data.get('run') or {}).get('system')
+    system: str = (data.get('run') or {})['system']
     systems = systems or [system]
     samples, files, references, warnings = [], [], {}, []
     for index, item in enumerate(data.get('samples') or []):
-        entry = {}
+        entry: dict[str, Any] = {}
         fill(entry, SampleInRun, fields, item, data)
         entry['origin'] = origin_or_default(entry.get('origin'))
         _substrate_to_archive(item, entry)

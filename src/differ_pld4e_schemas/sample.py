@@ -123,7 +123,7 @@ def assign_sample_numbers(rows) -> list:
         (number_of(stored) or 0 for here, stored in rows if here and stored),
         default=0,
     )
-    numbers = []
+    numbers: list[int | None] = []
     for here, stored in rows:
         if here and not stored:
             highest += 1
@@ -467,7 +467,7 @@ class SampleRun(ArchiveSection):
             (made_here(item.origin), item.sample_id) for item in items
         )
         seen = set()
-        for item, number in zip(items, numbers):
+        for item, number in zip(items, numbers, strict=True):
             if not made_here(item.origin):
                 self._copy_existing(item)
             else:

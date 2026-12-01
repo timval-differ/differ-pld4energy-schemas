@@ -184,7 +184,9 @@ transpiler; Node is only used to type-check and test them.
 
 | Module | What | Uses |
 | --- | --- | --- |
-| `app.js` | The page: start page, form rendering, NOMAD lookups, dialogs, save, drafts, PDF report. Holds the page's state in one `app` object. | `rules.js`, `charts.js`, `files.js`, `nomad-api.js`, `pdf.js`, `config.js`, `dom.js`, `util.js` |
+| `app.js` | Starts the page (`init`); no other module imports it. | the page's modules below |
+| `state.js` | The page's state in one `app` object, the rules bound to it, small helpers. | `rules.js` |
+| `form.js`, `lookups.js`, `render.js`, `home.js`, `dialogs.js`, `save.js`, `report.js`, `nomad-drafts.js` | The parts of the page: new logbooks and the draft kept in the browser; lookups in NOMAD; rendering the form; the start page and list cards; dialogs; saving; the PDF report; drafts kept in NOMAD. They share `app` and call each other's functions. | `state.js`, each other, and the modules below |
 | `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js` |
 | `charts.js` | Reading and plotting exported data files (text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ/` reads them). | `dom.js`, `files.js`, `util.js` |
 | `files.js` | Data files chosen but not uploaded yet: the `pending:<id>/<name>` tokens in the form, and the folders and unique names a save uploads them to. | – |
@@ -197,10 +199,14 @@ transpiler; Node is only used to type-check and test them.
 Rules for the scripts:
 
 - They never name a system or dashboard: what differs comes from the spec.
-- Modules other than `app.js` have no state of their own; they get what they
-  need as arguments (see `renderFileCharts`).
-- A file is type-checked once it starts with `// @ts-check` (all but `app.js`
-  so far), using JSDoc types.
+- The page's state lives in `app` (`state.js`). The page's parts read and change
+  it; the other modules have no state of their own and get what they need as
+  arguments (see `renderFileCharts`).
+- The page's parts import each other's functions, a cycle ES modules allow as
+  long as no module calls an import while it loads: only `app.js` runs code
+  then (`init`), after all of them are loaded.
+- A file is type-checked once it starts with `// @ts-check` (all but the
+  page's parts so far), using JSDoc types.
 - NOMAD shows the dashboard in a sandboxed frame without `allow-modals`:
   `window.confirm/alert/prompt/print` do nothing, so the page has its own
   dialogs and makes PDFs itself (a test enforces this).

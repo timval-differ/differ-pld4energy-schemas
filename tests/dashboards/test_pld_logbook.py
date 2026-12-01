@@ -1085,14 +1085,17 @@ def test_page_offers_pdf_export(client):
     """
     page = client.get('/').text
     assert 'id="btn-pdf"' in page
-    # app.js is a module that imports the PDF writer itself.
+    # app.js is a module; its PDF report (report.js) imports the PDF writer.
     assert re.search(
         r'<script type="module" src="static/app\.js\?v=[0-9a-f]{12}">', page
     )
     script = client.get('/static/app.js').text
-    assert "import {makePdf} from './pdf.js';" in script
+    assert "import {exportPdf} from './report.js';" in script
+    report = client.get('/static/report.js').text
+    assert "import {makePdf} from './pdf.js';" in report
     assert 'export function makePdf(' in client.get('/static/pdf.js').text
     assert blocked_dialog_calls(script) == []
+    assert blocked_dialog_calls(report) == []
 
 
 def test_page_and_server_report_the_same_script_version(client):

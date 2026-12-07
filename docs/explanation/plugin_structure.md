@@ -64,7 +64,8 @@ differ-pld4energy-schemas/
 │   │                            substrate types
 │   └── dashboards/
 │       ├── __init__.py          the three dashboard entry points
-│       ├── pld_logbook/         PLD dashboard: spec.py, rules.py, convert.py, app.py
+│       ├── pld_logbook/         PLD dashboard: spec.py (with steps_spec.py and
+│       │                        in_situ_spec.py), rules.py, convert.py, app.py
 │       ├── sputter_logbook/     sputter dashboard: the same four files
 │       ├── publication/         export for publication: app.py, jobs.py
 │       │                        (background exports), source.py (reads uploads
@@ -120,7 +121,7 @@ method, elements and lab ID; see [Search](explanation.md#search).
   exports come in several encodings (the MIC export has a Latin-1 header), so
   they are read as bytes and decoded as a whole (`decode_export`). The
   dashboard's `charts.js` reads the same files in the browser to plot them on
-  the page and in the PDF report (`FILE_CHARTS` in `pld_logbook/spec.py`).
+  the page and in the PDF report (`FILE_CHARTS` in `pld_logbook/in_situ_spec.py`).
 
 ## Part 2: the dashboards
 
@@ -131,7 +132,7 @@ converter)` with the dashboard's own three parts:
 
 | Part | File | What it is |
 | --- | --- | --- |
-| Form definition (spec) | `<name>/spec.py` | Every section and field of the form: kind, unit, schema path (`archive`), choices, when it is shown (`visible_if`) and required. Its `client` part holds the page's texts and settings. |
+| Form definition (spec) | `<name>/spec.py` | Every section and field of the form: kind, unit, schema path (`archive`), choices, when it is shown (`visible_if`) and required. Its `client` part holds the page's texts and settings. The PLD one keeps its process steps in `steps_spec.py` and its in-situ measurements in `in_situ_spec.py`. |
 | Rules | `<name>/rules.py` | A `LogbookRules`: which steps grow films, on which samples, extra computed values. |
 | Converter | `<name>/convert.py` | A `LogbookConverter`, plus the sections only this dashboard has (PLD: laser, in-situ). |
 
@@ -437,7 +438,7 @@ dependencies weekly.
 | change validation | `common/rules.py` and `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |
 | change what is saved | `common/convert.py` (or the dashboard's `convert.py`), `common/samples.py` | [What happens when a logbook is saved](#what-happens-when-a-logbook-is-saved) |
 | change the page | `static/app.js`, or the module the code belongs to | [The page](#the-page-es-modules-without-a-build-step) |
-| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ/<technique>.py` and `static/charts.js` | `FILE_CHARTS` in `pld_logbook/spec.py` |
+| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ/<technique>.py` and `static/charts.js` | `FILE_CHARTS` in `pld_logbook/in_situ_spec.py` |
 | add a dashboard for another system | a new folder like `sputter_logbook/` (spec, rules, convert, app, `__init__.py` with the entry point), export the entry point from `dashboards/__init__.py`, and register it under `[project.entry-points."nomad.plugin"]` in `pyproject.toml` | `dashboards/__init__.py` |
 | change what an export for publication holds, or how it rewrites references | `snapshot.py` | [Part 3: the publication dashboard](#part-3-the-publication-dashboard) |
 | change the docs | `docs/`, `mkdocs.yml` | [Contribute to the documentation](../how_to/contribute_to_the_documentation.md) |

@@ -182,7 +182,16 @@ transpiler; Node is only used to type-check and test them.
 
 | Module | What | Uses |
 | --- | --- | --- |
-| `app.js` | The page: start page, form rendering, NOMAD lookups, dialogs, save, drafts, PDF report. Holds the page's state in one `app` object. | `rules.js`, `charts.js`, `files.js`, `nomad-api.js`, `pdf.js`, `config.js`, `dom.js`, `util.js` |
+| `app.js` | The entry point: wires the page's buttons and starts it (loads the spec, the login, a kept draft). | the page's modules below |
+| `state.js` | The page's state in one `app` object, the rules bound to it (`createRules(app)`), and helpers over it (`client()`, `showBanner`). | `rules.js`, `dom.js`, `nomad-api.js` |
+| `form.js` | The form being filled in: new and upgraded forms, list items, sample masks, `changed()` on every edit. | `util.js`, the page's modules |
+| `drafts.js` | Drafts kept in this browser and as plain files in NOMAD. | `nomad-api.js`, `files.js`, `util.js`, the page's modules |
+| `lookups.js` | Lookups in NOMAD: the user, entries, the target and substrate database, references, uploads. | `nomad-api.js`, `dom.js`, `util.js`, the page's modules |
+| `fields.js` | The controls of the fields: inputs, choices, repeating rows, files with thumbnails, step choices, sample masks. | `dom.js`, `nomad-api.js`, `files.js`, `util.js`, the page's modules |
+| `view.js` | Problems and navigation (`refresh`, `go`, `render`), the start page, and the sections, lists and steps. | `config.js`, `dom.js`, `charts.js`, `files.js`, `util.js`, the page's modules |
+| `dialogs.js` | The page's own dialogs, and starting, opening and adding logbooks, recipes, targets and substrates. | `dom.js`, `nomad-api.js`, `util.js`, the page's modules |
+| `save.js` | The save page and saving: uploading files, building the archive files, the save log. | `config.js`, `dom.js`, `nomad-api.js`, `files.js`, the page's modules |
+| `report.js` | The PDF report of the logbook. | `pdf.js`, `charts.js`, `dom.js`, `files.js`, `util.js`, the page's modules |
 | `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js` |
 | `charts.js` | Reading and plotting exported data files (text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ.py` reads them). | `dom.js`, `files.js`, `util.js` |
 | `files.js` | Data files chosen but not uploaded yet: the `pending:<id>/<name>` tokens in the form, and the folders and unique names a save uploads them to. | – |
@@ -195,10 +204,13 @@ transpiler; Node is only used to type-check and test them.
 Rules for the scripts:
 
 - They never name a system or dashboard: what differs comes from the spec.
-- Modules other than `app.js` have no state of their own; they get what they
-  need as arguments (see `renderFileCharts`).
-- A file is type-checked once it starts with `// @ts-check` (all but `app.js`
-  so far), using JSDoc types.
+- The page's modules (`app.js` to `report.js` above) share the state in
+  `state.js` and import each other in cycles. That is safe because nothing but
+  declarations runs when they load; keep it so (no top-level code that calls
+  into another page module). The other modules have no state of their own; they get
+  what they need as arguments (see `renderFileCharts`).
+- A file is type-checked once it starts with `// @ts-check` (all but the
+  page's modules so far), using JSDoc types.
 - NOMAD shows the dashboard in a sandboxed frame without `allow-modals`:
   `window.confirm/alert/prompt/print` do nothing, so the page has its own
   dialogs and makes PDFs itself (a test enforces this).
@@ -254,7 +266,7 @@ no parser reads them, so they are never entries (see
 
 | Setting | Where | What |
 | --- | --- | --- |
-| `database_upload_id` | `nomad.yaml` at the distribution root (or of the Oasis), under the options of `differ_pld4e_schemas.schema_packages:schema_package_entry_point` | The upload that holds the lab's target and substrate database. For now a user may choose their own on the page instead (`applyDatabaseChoice` in `app.js`, kept in the browser): the choice replaces the spec's `database_upload_id` on the page and is sent as `database_upload_id` with `api/archive` (`with_database` in `common/app.py`). Without either the dashboards cannot offer targets or substrates. See [Set up the target and substrate database](../how_to/use_this_plugin.md#set-up-the-target-and-substrate-database). The tests set a placeholder (`tests/conftest.py`). |
+| `database_upload_id` | `nomad.yaml` at the distribution root (or of the Oasis), under the options of `differ_pld4e_schemas.schema_packages:schema_package_entry_point` | The upload that holds the lab's target and substrate database. For now a user may choose their own on the page instead (`applyDatabaseChoice` in `lookups.js`, kept in the browser): the choice replaces the spec's `database_upload_id` on the page and is sent as `database_upload_id` with `api/archive` (`with_database` in `common/app.py`). Without either the dashboards cannot offer targets or substrates. See [Set up the target and substrate database](../how_to/use_this_plugin.md#set-up-the-target-and-substrate-database). The tests set a placeholder (`tests/conftest.py`). |
 | `lab_time_zone` | Same place as `database_upload_id` | The IANA time zone of the lab (default `Europe/Amsterdam`). Run and step times are entered and shown on its clock, and sample IDs use it (`time_zone.py`). |
 | `dashboards.enabled` | NOMAD's `nomad.yaml` | Dashboards are on by default; with `false` NOMAD serves none. |
 | `dashboards.frame_ancestors` | NOMAD's `nomad.yaml` | Origins allowed to show the dashboards in a frame (default: NOMAD itself). Add the origin of another GUI, e.g. the GUI development server, to embed them there. |
@@ -430,7 +442,7 @@ dependencies weekly.
 | show a schema field in a dashboard | `<name>/spec.py` | [Add or change a dashboard field](../how_to/contribute_to_this_plugin.md#add-or-change-a-dashboard-field) |
 | add a process step type | the schema module (step class of its system) and `spec.py` (a variant) | [Steps and sections](../how_to/contribute_to_this_plugin.md#steps-and-sections) |
 | add a computed value | the dashboard's `rules.py` (`extra_computed`) and `COMPUTED` in `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |
-| add a field kind or a field key | `common/fields.py` (`KNOWN_KINDS`, `FIELD_KEYS`, docstring), `values.py`/`rules.py`, `static/rules.js` and `app.js` (rendering) | [The form definition is the contract](#the-form-definition-is-the-contract) |
+| add a field kind or a field key | `common/fields.py` (`KNOWN_KINDS`, `FIELD_KEYS`, docstring), `values.py`/`rules.py`, `static/rules.js` and `fields.js` (rendering) | [The form definition is the contract](#the-form-definition-is-the-contract) |
 | add a section or step variant key | `pld_logbook/spec.py` (docstring), `SECTION_KEYS`/`VARIANT_KEYS` in `tests/dashboards/test_spec_contract.py`, and the code that reads it | [The form definition is the contract](#the-form-definition-is-the-contract) |
 | set up the database upload, or turn dashboards off | `nomad.yaml` at the distribution root | [Configuration](#configuration) |
 | change validation | `common/rules.py` and `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |

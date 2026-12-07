@@ -140,7 +140,7 @@ form definition, rules and converter.
 | `common/app.py` | FastAPI app: serves the page, `api/spec`, `api/validate`, `api/archive`, `api/draft-name`, `api/form-from-archive` |
 | `common/rules.py` | `LogbookRules`: computed values, section requirements, validation, draft checks |
 | `common/convert.py` | `LogbookConverter`: form ⇄ archive for run, samples, system details, targets and steps; file and draft names |
-| `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the page: form, NOMAD lookups, dialogs, save, drafts), `rules.js` (computed values and validation, mirroring `rules.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `config.js` (URLs), `util.js`, `constants.js` |
+| `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the entry point) and the page's modules `state.js`, `form.js`, `drafts.js`, `lookups.js`, `fields.js`, `view.js`, `dialogs.js`, `save.js`, `report.js` (see [the module table](../explanation/plugin_structure.md#the-page-es-modules-without-a-build-step)), `rules.js` (computed values and validation, mirroring `rules.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `config.js` (URLs), `util.js`, `constants.js` |
 | `common/fields.py` | `field()`, `number()`, `comments()` |
 | `common/steps.py` | Field groups of every system: gases, pressure, temperature, heating and cool-down |
 | `common/values.py` | Conditions (`evaluate`), reading form values |

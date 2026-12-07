@@ -68,6 +68,6 @@ def test_a_choice_must_be_an_upload_id(client, upload_id):
 
 
 def test_the_page_sends_its_choice_with_every_save(client):
-    script = client.get('/static/app.js').text
+    script = client.get('/static/save.js').text
     assert script.count('database_upload_id: databaseUpload()') == 2  # noqa: PLR2004
     assert script.count("dashboard('api/archive'") == 2  # noqa: PLR2004

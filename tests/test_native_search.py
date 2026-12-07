@@ -10,9 +10,10 @@ from helpers import ENTRY_CREATE_TIME
 from nomad.client import normalize_all
 from nomad.datamodel import EntryArchive, EntryMetadata
 from nomad.metainfo.elasticsearch_extension import entry_type
+from structlog.testing import CapturingLogger
 
 import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
-from differ_pld4e_schemas.composition import parse_formula
+from differ_pld4e_schemas.composition import apply_formula, parse_formula
 from differ_pld4e_schemas.gas import BackgroundGas
 from differ_pld4e_schemas.in_situ import (
     RHEED,
@@ -107,6 +108,16 @@ def test_target_with_a_lab_name_as_formula_gets_no_elements():
     archive = normalized(target)
     assert elements(archive) == []
     assert not target.elemental_composition
+
+
+def test_target_without_a_formula_is_asked_for_one():
+    target = PLDTarget(material='YSZ', radius=0.0125)
+    archive = EntryArchive(data=target)
+    logger = CapturingLogger()
+    apply_formula(target, archive, logger)
+    assert [call.method_name for call in logger.calls] == ['warning']
+    assert logger.calls[0].args[0].startswith('Enter the chemical formula')
+    assert elements(archive) == []
 
 
 def test_substrate_is_found_by_elements(sto):

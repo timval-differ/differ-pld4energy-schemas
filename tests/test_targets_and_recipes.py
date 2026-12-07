@@ -100,6 +100,15 @@ def test_unreadable_recipe_is_reported():
     assert any('recipe cannot be read' in message for level, message in records)
 
 
+def test_applying_without_a_selected_recipe_is_reported():
+    loader = RecipeLoader(apply_recipe=True)
+    logbook = SAPLDLogbook(load_recipe=loader)
+    records = _normalize(logbook)
+    assert not logbook.steps
+    assert ('error', 'Select a recipe before applying it.') in records
+    assert loader.apply_recipe is False
+
+
 # References by entry ID or by file
 
 

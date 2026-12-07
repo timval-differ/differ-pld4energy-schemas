@@ -9,9 +9,11 @@ import pytest
 from helpers import pld_forms as pld
 from helpers import sputter_forms as sputter
 from nomad.datamodel import EntryArchive
+from pydantic import ValidationError
 
 from differ_pld4e_schemas.dashboards.pld_logbook.convert import archive_to_form
 from differ_pld4e_schemas.dashboards.pld_logbook.rules import validate
+from differ_pld4e_schemas.schema_packages import PLD4ESchemasEntryPoint
 from differ_pld4e_schemas.time_zone import is_skipped, lab_instant, lab_wall_time
 
 DASHBOARDS = [
@@ -113,3 +115,14 @@ def test_logbook_with_utc_steps_opens_on_the_lab_clock():
     assert stored['steps'][0]['start_time'] == '2026-10-22T07:20:00+00:00'
     step = archive_to_form(stored, pld.SPEC)['steps'][0]
     assert (step['start_time'], step['end_time']) == ('09:20', '10:05')
+
+
+def test_lab_time_zone_is_an_iana_name():
+    entry_point = PLD4ESchemasEntryPoint(lab_time_zone='America/New_York')
+    assert entry_point.lab_time_zone == 'America/New_York'
+
+
+@pytest.mark.parametrize('name', ['Mars/Olympus_Mons', 'CET+1', '../etc'])
+def test_unknown_lab_time_zone_is_refused_in_the_configuration(name):
+    with pytest.raises(ValidationError, match='Unknown time zone'):
+        PLD4ESchemasEntryPoint(lab_time_zone=name)

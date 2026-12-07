@@ -75,6 +75,23 @@ def test_mic_column_in_a_unit_that_does_not_fit_is_refused():
         _mic('Time (s);Sagittal Bow (kg)', '1;2')
 
 
+@pytest.mark.parametrize(
+    'lines',
+    [
+        pytest.param(['1;2', '3;4'], id='no-header'),
+        pytest.param(['Time (s)', '1;2'], id='fewer-names-than-columns'),
+    ],
+)
+def test_mic_export_without_a_name_for_each_column_is_refused(lines):
+    with pytest.raises(ValueError, match='no header naming each column'):
+        CurvatureData.read('x.csv', lines)
+
+
+def test_mic_export_without_a_time_column_is_refused():
+    with pytest.raises(ValueError, match='no time column'):
+        _mic('Sagittal Bow (um);Tangential Bow (um)', '1;2')
+
+
 def test_la_eds_number_of_channels_follows_the_intensity():
     laeds = LAEDS(
         intensity=[1.0, 2.0, 3.0], number_of_channels=5, energy_per_channel=10

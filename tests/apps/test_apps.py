@@ -177,6 +177,18 @@ def test_display_units_fit_the_quantities(app, registered):
 
 
 @pytest.mark.parametrize('app', APPS)
+def test_display_units_need_no_offset(app, registered):
+    # The v2 GUI fails the whole page on a conversion with an offset (e.g.
+    # kelvin to celsius): its mathjs units have no value, not a null one.
+    for name, unit in _axes(app):
+        if unit is None:
+            continue
+        stored = registered[_key(name)].definition.unit
+        zero = ureg.Quantity(0, stored).to(unit).magnitude
+        assert zero == 0, f'{name}: {stored} to {unit} has an offset'
+
+
+@pytest.mark.parametrize('app', APPS)
 def test_app_shows_only_this_plugins_entries(app):
     locked = app.filters_locked['section_defs.definition_qualified_name']
     assert locked

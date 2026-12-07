@@ -34,7 +34,7 @@ Field keys:
     help         short explanation shown under the field
     min, max     limits of a number
     chart        for `files` of exported data: how the page reads and plots
-                 them, see FILE_CHARTS in pld_logbook/spec.py
+                 them, see FILE_CHARTS in common/in_situ.py
     accept       for `files`: the file types offered, as for <input accept>
     technique    for `files`: the in-situ technique the files belong to
     placeholder  example text shown in an empty input

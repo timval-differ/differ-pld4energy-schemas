@@ -97,6 +97,7 @@ FORM = {
         'substrate_carrier': '4" carrier SPS',
         'mask_used': False,
         'base_pressure': 1e-7,
+        'comments': 'Ta and Ti from the 2" positions.',
     },
     'targets': [
         {'uid': 't1', 'target': TA, 'material': 'Ta', 'target_number': '1'},
@@ -118,7 +119,19 @@ FORM = {
         SPUTTERING,
         SPUTTERING_TI,
     ],
-    'comments': {'comments': 'Ta and Ti from the 2" positions.'},
+    'in_situ': [
+        {
+            'uid': 'm1',
+            'sample': 'new:sub1',
+            'steps': ['step2', 'step3'],
+            'oes': True,
+            'oes_files': ['sps_files/run1/in_situ_1/plasma.txt'],
+            'se': True,
+            'se_native_files': ['sps_files/run1/in_situ_1/ellipsometry.SE'],
+            'se_export_files': ['sps_files/run1/in_situ_1/ellipsometry.dat'],
+        }
+    ],
+    'logfiles': {'system_logfiles': ['sps_files/run1/logfiles/sps.txt']},
 }
 
 

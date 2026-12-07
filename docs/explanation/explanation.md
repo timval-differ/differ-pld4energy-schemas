@@ -202,6 +202,12 @@ in its own `SputterPlasma` sub-section. Every sputtering step grows a film on
 the samples ticked in its sample mask (all by default), like an SA-PLD
 deposition.
 
+The SPS shares its chamber with the PLDs, so its logbook has the same in-situ
+measurements (`in_situ_measurements`, one form section defined once in
+`dashboards/common/in_situ.py`), the same system logfiles field and the same
+recipe loader (`recipes.py`). The logfiles are only stored for now; reading
+process data from them is planned.
+
 The power ramps are noted in the lab per 5 minutes. pint, which converts the
 units, cannot express "per 5 minutes", so they are stored as rates (W/s, shown
 in W/min) and the dashboard converts from W/5 min with a `scale` on the form

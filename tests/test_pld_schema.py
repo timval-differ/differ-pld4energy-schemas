@@ -54,7 +54,7 @@ from differ_pld4e_schemas.sample import (
     SubstrateType,
     sample_name,
 )
-from differ_pld4e_schemas.sps_deposition import SPSSputteringStep, SPSStep
+from differ_pld4e_schemas.sps_deposition import SPSLogbook, SPSSputteringStep, SPSStep
 from differ_pld4e_schemas.target import CIRCULAR, RECTANGULAR, PLDTarget
 
 TARGET_NUMBER = 3
@@ -973,6 +973,17 @@ def test_export_figures_show_on_the_entry(mic_dir):
     assert len(labels) == 6  # noqa: PLR2004
     assert labels[0] == 'Measurement 1: RHEED ROI intensity: step1.txt'
     assert labels[-1].startswith('Measurement 2: MIC curvature')
+
+
+def test_export_figures_show_on_the_sps_entry():
+    # The SPS shares its chamber, and so its in-situ techniques, with the PLDs.
+    logbook = SPSLogbook(
+        in_situ_measurements=[
+            InSituTechniques(rheed=[RHEED(roi_intensity_export_files=[RHEED_EXPORT])])
+        ]
+    )
+    _normalize_with_files(logbook)
+    assert [f.label for f in logbook.figures] == ['RHEED ROI intensity: step1.txt']
 
 
 # Example entries

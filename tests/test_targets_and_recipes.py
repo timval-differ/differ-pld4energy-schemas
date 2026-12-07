@@ -222,10 +222,12 @@ def test_dashboard_recipe_drops_the_same_values():
     assert recipe['steps'][0]['gas_O2_flow_setpoint'] == pytest.approx(5)
 
 
-def test_sputter_logbook_says_it_does_not_record_the_recipe():
-    data = {**sputter.FORM, 'recipe': '../uploads/u/archive/r#/data'}
-    result = sputter.form_to_files(data, sputter.SPEC)
-    assert [w['path'] for w in result['warnings']] == ['recipe']
+def test_sputter_logbook_records_the_recipe():
+    recipe = '../uploads/u/archive/r#/data'
+    result = sputter.form_to_files({**sputter.FORM, 'recipe': recipe}, sputter.SPEC)
+    assert result['warnings'] == []
+    logbook = result['files'][-1]['archive']['data']
+    assert logbook['load_recipe'] == {'recipe': recipe}
 
 
 def test_recipe_does_not_copy_heater_read_outs():

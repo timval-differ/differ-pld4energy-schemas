@@ -127,7 +127,7 @@ See [Reproduce a run with a recipe](../how_to/reuse_a_recipe.md).
 | Field | Type | Unit | Notes |
 | --- | --- | --- | --- |
 | `recipe` | reference to a logbook | | Earlier logbook of the same system. |
-| `sample` | reference to Sample | | Sample for the copied deposition steps. Default: all samples of this logbook. |
+| `sample` | reference to Sample | | Sample for the copied deposition (PLD) or sputtering (SPS) steps. Default: all samples of this logbook. |
 | `apply_recipe` | yes/no | | Tick and save to copy. Unticked after the copy. |
 | `applied_recipe` | text | | **Generated**: name of the last applied recipe. |
 
@@ -324,15 +324,18 @@ The valve position is recorded on the step, see
 | --- | --- | --- | --- |
 | `name`, `datetime`, `operator_name`, `operator_email`, `lab_id` | | | As in the PLD logbooks. |
 | `method` | text | | Native: `Sputter Deposition`. |
-| `description` | rich text | | General comments. |
+| `description` | rich text | | Comments (under *System details* in the dashboard). |
 | `pvd_system` | text | | **Generated**: `SPS`. |
 | `samples` | sub-section, repeats | | [SampleInRun](#sampleinrun), as in the PLD logbooks. Sample IDs start with `SPS_`. |
 | `substrate_carrier` | choice | | `4" carrier SPS`, `1 cm² sub plate`, `Fixed stage`. |
 | `mask_used` | yes/no | | Fixed stage only; a warning is given otherwise. |
 | `mask_type` | text | | The mask used on the fixed stage. |
 | `base_pressure` | number | mbar | Pressure of the main chamber. |
+| `system_logfiles` | list of files | | Logfiles of the run exported from the SPS software (`.txt`). Optional; stored as they are, not read yet. |
 | `targets` | sub-section, repeats | | [SelectedSputterTarget](#selectedsputtertarget) |
+| `load_recipe` | sub-section | | [RecipeLoader](#recipeloader-load-recipe), as in the PLD logbooks. |
 | `steps` | sub-section, repeats | | SPS steps, see below. |
+| `in_situ_measurements` | sub-section, repeats | | [InSituTechniques](#insitutechniques), as in the PLD logbooks. |
 
 ### SelectedSputterTarget
 

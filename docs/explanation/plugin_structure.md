@@ -47,6 +47,7 @@ differ-pld4energy-schemas/
 │   ├── sps_deposition.py        the SPS (sputter) logbook and its steps
 │   ├── process_steps.py         steps shared by all systems (gases, heating, cool-down)
 │   ├── base_sections.py         what every logbook adds to the native process (operator)
+│   ├── recipes.py               the recipe loader of the PLD and SPS logbooks
 │   ├── sample.py                Sample and Substrate type entries, SampleInRun, Layer,
 │   │                            sample IDs and names
 │   ├── target.py                PLD and sputter target database entries
@@ -77,6 +78,7 @@ differ-pld4energy-schemas/
 │           ├── archive.py       form values ⇄ archive quantities (units)
 │           ├── convert.py       LogbookConverter: form ⇄ archive files
 │           ├── steps.py         field groups every system has
+│           ├── in_situ.py       in-situ and logfiles sections, shared by PLD and SPS
 │           └── static/          the page (HTML, CSS, ES modules), no build step
 ├── tests/
 │   ├── test_*.py                the schemas (Python)
@@ -119,7 +121,7 @@ method, elements and lab ID; see [Search](explanation.md#search).
   exports come in several encodings (the MIC export has a Latin-1 header), so
   they are read as bytes and decoded as a whole (`decode_export`). The
   dashboard's `charts.js` reads the same files in the browser to plot them on
-  the page and in the PDF report (`FILE_CHARTS` in `pld_logbook/spec.py`).
+  the page and in the PDF report (`FILE_CHARTS` in `common/in_situ.py`).
 
 ## Part 2: the dashboards
 
@@ -448,7 +450,7 @@ dependencies weekly.
 | change validation | `common/rules.py` and `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |
 | change what is saved | `common/convert.py` (or the dashboard's `convert.py`), `common/samples.py` | [What happens when a logbook is saved](#what-happens-when-a-logbook-is-saved) |
 | change the page | `static/app.js`, or the module the code belongs to | [The page](#the-page-es-modules-without-a-build-step) |
-| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ.py` and `static/charts.js` | `FILE_CHARTS` in `pld_logbook/spec.py` |
+| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ.py` and `static/charts.js` | `FILE_CHARTS` in `common/in_situ.py` |
 | add a dashboard for another system | a new folder like `sputter_logbook/` (spec, rules, convert, app, `__init__.py` with the entry point), export the entry point from `dashboards/__init__.py`, and register it under `[project.entry-points."nomad.plugin"]` in `pyproject.toml` | `dashboards/__init__.py` |
 | change what an export for publication holds, or how it rewrites references | `snapshot.py` | [Part 3: the publication dashboard](#part-3-the-publication-dashboard) |
 | change the docs | `docs/`, `mkdocs.yml` | [Contribute to the documentation](../how_to/contribute_to_the_documentation.md) |

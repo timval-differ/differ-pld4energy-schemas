@@ -14,6 +14,7 @@ from __future__ import annotations
 # names (the m_def written into archive files) are built from.
 import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
 from differ_pld4e_schemas.database import database_upload_id
+from differ_pld4e_schemas.in_situ import InSituTechniquesEntry
 from differ_pld4e_schemas.sample import Sample, SubstrateType
 from differ_pld4e_schemas.sps_deposition import (
     CARRIERS,
@@ -31,7 +32,8 @@ from differ_pld4e_schemas.sps_deposition import (
 from differ_pld4e_schemas.target import SputterTarget
 from differ_pld4e_schemas.time_zone import lab_time_zone_name
 
-from ..common.fields import field, number, sample_mask, step_comments
+from ..common.fields import comments, field, number, sample_mask, step_comments
+from ..common.in_situ import in_situ_section, logfiles_section
 from ..common.samples import sample_section
 from ..common.steps import (
     gas_fields,
@@ -265,6 +267,7 @@ def form_spec() -> dict:
             'target': SputterTarget.m_def.qualified_name(),
             'sample': Sample.m_def.qualified_name(),
             'substrate': SubstrateType.m_def.qualified_name(),
+            'in_situ': InSituTechniquesEntry.m_def.qualified_name(),
         },
         'sections': [
             {
@@ -322,6 +325,7 @@ def form_spec() -> dict:
                         },
                     ),
                     number('base_pressure', 'Main chamber pressure', 'mbar'),
+                    comments(),
                 ],
             },
             {
@@ -367,18 +371,7 @@ def form_spec() -> dict:
                 ),
                 'variants': step_variants(),
             },
-            {
-                'key': 'comments',
-                'title': 'General comments',
-                'kind': 'object',
-                'fields': [
-                    field(
-                        'comments',
-                        'General comments',
-                        'textarea',
-                        archive='description',
-                    )
-                ],
-            },
+            in_situ_section(),
+            logfiles_section('SPS'),
         ],
     }

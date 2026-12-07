@@ -270,7 +270,8 @@ differences:
    sputtering steps, e.g. `Si_Ta-50nm_Ti-10nm`.
 3. **System details.** The substrate carrier (*4" carrier SPS*, *1 cm² sub
    plate* or *Fixed stage*) and the main chamber pressure. With the fixed stage,
-   say whether a mask is used and which one.
+   say whether a mask is used and which one. **Comments** are for anything
+   else about the run.
 4. **Targets.** Only needed when a step sputters (pre-sputtering or
    sputtering). Pick each target and its position: positions 1 and 2 take 2"
    targets, position 3 a 4" target. Targets come from the *sputter* target
@@ -290,9 +291,13 @@ differences:
       thickness**. A sputtering step covers the samples ticked under
       **Samples covered** (all by default): untick those shielded by a sample
       mask. Sputtering currently does not support a heating step.
-6. **General comments.** Anything else about the run.
+6. **In-situ techniques.** As in the PLD logbook: the SPS shares its chamber
+   with the PLDs, so the same techniques are offered (RHEED may not work at
+   sputter pressures).
+7. **System logfiles.** Optional: the `.txt` logfiles of the run. They are
+   stored as they are; reading process data from them is planned.
 
-There is no laser and no in-situ section.
+There is no laser section.
 
 ## Good to know
 

@@ -113,6 +113,21 @@ def _is_archive(path: str) -> bool:
     return path.lower().endswith(_ARCHIVE_SUFFIXES)
 
 
+def _ascii_archive(text: str, is_json: bool) -> str:
+    """
+    The archive `text` as pure ASCII: NOMAD opens archive files with the
+    server's default encoding, which is not UTF-8 on Windows. JSON keeps its
+    form, with escapes in its strings; YAML with other characters is written
+    again, with escapes (its comments are lost).
+    """
+    if text.isascii():
+        return text
+    if is_json:
+        # Outside ASCII only in strings, where an escape stands for the same.
+        return re.sub(r'[^\x00-\x7f]', lambda c: json.dumps(c.group(0))[1:-1], text)
+    return yaml.safe_dump(yaml.safe_load(text), sort_keys=False, width=float('inf'))
+
+
 def _parse_archive(text: str, is_json: bool) -> dict:
     """The archive in `text`; ValueError if it is not one."""
     try:
@@ -247,6 +262,8 @@ class _Snapshot:
         archive['data'] = _without_definition_ids(data)
         # In the format of the file, whose name references use. NOMAD reads JSON
         # with Python's json, which takes NaN and infinity as they are written.
+        # Unicode as it is, so that references match their file names; the
+        # archive is made ASCII after they are rewritten (`_ascii_archive`).
         if is_json:
             return json.dumps(archive, indent=2, ensure_ascii=False) + '\n'
         # Not wrapped: a reference broken over two lines would not be rewritten.
@@ -282,7 +299,9 @@ class _Snapshot:
                 return match.group(0)
             return f'../upload/archive/mainfile/{target}'
 
-        return _REFERENCE.sub(replace, text)
+        return _ascii_archive(
+            _REFERENCE.sub(replace, text), path.lower().endswith('.json')
+        )
 
     def _add(self, path: str, content: bytes, origin: str) -> None:
         if path.startswith('/') or '\\' in path or '..' in path.split('/'):

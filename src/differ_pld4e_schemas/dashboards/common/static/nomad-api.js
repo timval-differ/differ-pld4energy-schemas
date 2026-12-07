@@ -104,8 +104,22 @@ export async function rawFileText(uploadId, path) {
 }
 
 /**
- * Write an archive file. With `entryHash` (that of the entry as it was read),
- * NOMAD refuses with a 409 when the file was changed since.
+ * JSON with every character outside ASCII as a `\u` escape. NOMAD opens an
+ * archive file with the server's default encoding (cp1252 on Windows), which
+ * misreads UTF-8 text, e.g. the superscript 2 of the SPS carrier "1 cm2 sub
+ * plate"; an escape reads the same in every encoding.
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function asciiJson(value) {
+  return JSON.stringify(value).replace(
+    /[^\x00-\x7f]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+}
+
+/**
+ * Write an archive file, as pure ASCII (see `asciiJson`). With `entryHash`
+ * (that of the entry as it was read), NOMAD refuses with a 409 when the file
+ * was changed since.
  */
 export async function putArchive(uploadId, fileName, archive, overwrite, entryHash = null) {
   return api(`${uploadPath(uploadId, 'raw')}?file_name=${encodeURIComponent(fileName)}`
@@ -113,7 +127,7 @@ export async function putArchive(uploadId, fileName, archive, overwrite, entryHa
     + (entryHash ? `&entry_hash=${encodeURIComponent(entryHash)}` : ''), {
     method: 'PUT',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(archive),
+    body: asciiJson(archive),
   });
 }
 

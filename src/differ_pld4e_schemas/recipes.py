@@ -5,7 +5,7 @@ Reusing the process steps of an earlier run (a recipe) in a logbook: the
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from nomad.datamodel.data import ArchiveSection
 from nomad.datamodel.metainfo.annotations import ELNAnnotation, ELNComponentEnum
@@ -65,7 +65,7 @@ class RecipeLoader(ArchiveSection):
     )
 
 
-def apply_recipe(logbook, film_step: type, logger: BoundLogger) -> None:
+def apply_recipe(logbook, film_step: type[Any], logger: BoundLogger) -> None:
     """
     Append the steps of the recipe selected in `logbook.load_recipe`, if
     `apply_recipe` is ticked, and its targets when the logbook has none yet.

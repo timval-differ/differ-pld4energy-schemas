@@ -331,10 +331,10 @@ class SPSLogbook(
     targets = SubSection(section_def=SelectedSputterTarget, repeats=True)
     steps = SubSection(section_def=SPSStep, repeats=True)
 
-    def film_step(self) -> type:
+    def film_step(self) -> type[SputteringStep]:
         return SputteringStep
 
-    def targeted_step(self) -> type:
+    def targeted_step(self) -> type[SputterTargetedStep]:
         return SputterTargetedStep
 
     def normalize(self, archive: EntryArchive, logger: BoundLogger) -> None:

@@ -9,7 +9,7 @@ and target details (the class attributes below).
 from __future__ import annotations
 
 from collections.abc import Collection
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from nomad.datamodel.data import ArchiveSection
 from nomad.datamodel.metainfo.annotations import ELNAnnotation, ELNComponentEnum
@@ -118,11 +118,11 @@ class Logbook(ArchiveSection):
         # logbook), so that they show on the entry's overview.
         self.figures = in_situ_figures(self.in_situ_measurements)
 
-    def film_step(self) -> type:
+    def film_step(self) -> type[Any]:
         """The steps that grow a film on their samples (linked by a recipe)."""
         raise NotImplementedError
 
-    def targeted_step(self) -> type:
+    def targeted_step(self) -> type[Any]:
         """The steps that use one of the targets of the target details."""
         raise NotImplementedError
 

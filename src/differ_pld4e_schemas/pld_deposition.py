@@ -485,10 +485,10 @@ class PLDLogbook(
         'remade on save, for the PLD runs search app.',
     )
 
-    def film_step(self) -> type:
+    def film_step(self) -> type[PLDDepositionStep]:
         return PLDDepositionStep
 
-    def targeted_step(self) -> type:
+    def targeted_step(self) -> type[TargetedStep]:
         return TargetedStep
 
     def normalize(self, archive: EntryArchive, logger: BoundLogger) -> None:

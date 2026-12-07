@@ -58,6 +58,8 @@ def _c(path: str) -> str:
     return column(path, BOTH)
 
 
+# Temperatures show in kelvin, the stored unit: the v2 GUI fails the whole page
+# on a conversion with an offset, such as kelvin to celsius.
 SCIENTIFIC = Format(decimals=2, mode=ModeEnum.SCIENTIFIC)
 STANDARD = Format(decimals=1, mode=ModeEnum.STANDARD)
 
@@ -97,7 +99,6 @@ pld_runs = App(
         Column(
             search_quantity=_c(TEMPERATURE),
             title='Substrate T',
-            unit='celsius',
             format=STANDARD,
             selected=True,
         ),
@@ -168,9 +169,7 @@ pld_runs = App(
             Menu(
                 title='Deposition',
                 items=[
-                    MenuItemHistogram(
-                        x=Axis(search_quantity=_q(TEMPERATURE), unit='celsius')
-                    ),
+                    MenuItemHistogram(x=Axis(search_quantity=_q(TEMPERATURE))),
                     MenuItemHistogram(
                         x=Axis(search_quantity=_q(PRESSURE), unit='mbar', scale='log')
                     ),
@@ -212,7 +211,7 @@ pld_runs = App(
             # the search has the values (e.g. logbooks not yet reprocessed).
             WidgetHistogram(
                 title='Substrate temperature',
-                x=Axis(search_quantity=_q(TEMPERATURE), unit='celsius'),
+                x=Axis(search_quantity=_q(TEMPERATURE)),
                 n_bins=30,
                 layout=layout(0, 8, 12, 4),
             ),

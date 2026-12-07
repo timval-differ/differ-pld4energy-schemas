@@ -92,6 +92,22 @@ def test_la_eds_without_energy_per_channel_has_no_old_axis():
     assert not laeds.figures
 
 
+def test_la_eds_spectra_by_hand_are_plotted_as_those_from_files():
+    by_hand = LAEDS(intensity=[1.0, 2.0], energy_per_channel=10, energy_offset=5)
+    _normalize(by_hand)
+    spectrum = LAEDSSpectrum(file='a.sp0', energy=[5.0, 15.0], intensity=[1.0, 2.0])
+    from_file = LAEDS(sp0_files=['a.sp0'], spectra=[spectrum])
+    _normalize(from_file)
+
+    def axis(laeds):
+        (figure,) = laeds.figures
+        layout = figure.figure['layout']
+        return layout['xaxis']['title']['text'], figure.figure['data'][0]['x']
+
+    assert axis(by_hand) == ('Energy (keV)', pytest.approx([0.005, 0.015]))
+    assert axis(from_file) == axis(by_hand)
+
+
 def test_la_eds_spectra_are_kept_without_the_files():
     # Without the upload's files (no context) the spectra read before stay.
     spectrum = LAEDSSpectrum(file='a.sp0', energy=[0.0, 5.0], intensity=[1.0, 2.0])

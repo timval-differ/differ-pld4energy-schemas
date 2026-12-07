@@ -10,18 +10,12 @@
  */
 
 import {DASHBOARD} from '../../common/static/config.js';
-import {api} from '../../common/static/nomad-api.js';
+import {hideBanner, showBanner} from '../../common/static/banner.js';
+import {api, responseError} from '../../common/static/nomad-api.js';
 
 const POLL_MS = 3000;
 
 const $ = (id) => /** @type {any} */ (document.getElementById(id));
-
-function showBanner(text, kind = 'error') {
-  const banner = $('banner');
-  banner.textContent = text;
-  banner.className = `banner ${kind}`;
-  banner.hidden = !text;
-}
 
 function setStatus(...content) {
   $('status').replaceChildren(...content);
@@ -43,11 +37,7 @@ async function exportsRequest(path, options = {}) {
       Authorization: `Bearer ${token}`,
     },
   });
-  if (!response.ok) {
-    const body = await response.json().catch(() => null);
-    const detail = body && body.detail;
-    throw new Error(typeof detail === 'string' ? detail : `HTTP ${response.status}`);
-  }
+  if (!response.ok) throw responseError(response, await response.json().catch(() => null));
   return response;
 }
 
@@ -60,6 +50,7 @@ async function loadUploads() {
       e.status === 401
         ? 'You are not logged in. Log in to NOMAD and reload this page.'
         : 'Could not reach the NOMAD API: ' + e.message,
+      'error',
     );
     return;
   }
@@ -100,7 +91,7 @@ function showResult(job) {
     button.className = 'btn btn-outlined';
     button.textContent = `Download ${job.file_name}`;
     button.addEventListener('click', () =>
-      download(job).catch((e) => showBanner('The download failed: ' + e.message)),
+      download(job).catch((e) => showBanner('The download failed: ' + e.message, 'error')),
     );
     setStatus(button);
   } else {
@@ -115,7 +106,7 @@ function showResult(job) {
 async function exportUpload() {
   const button = $('btn-export');
   button.disabled = true;
-  showBanner('');
+  hideBanner();
   setStatus('Exporting…');
   let job = null;
   try {
@@ -136,6 +127,7 @@ async function exportUpload() {
       job
         ? 'Lost contact with the export, which may still be running: ' + e.message
         : 'The export could not be started: ' + e.message,
+      'error',
     );
   } finally {
     button.disabled = false;
@@ -143,4 +135,4 @@ async function exportUpload() {
 }
 
 $('btn-export').addEventListener('click', exportUpload);
-loadUploads().catch((e) => showBanner('Could not load your uploads: ' + e.message));
+loadUploads().catch((e) => showBanner('Could not load your uploads: ' + e.message, 'error'));

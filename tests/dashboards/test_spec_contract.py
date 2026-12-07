@@ -21,6 +21,7 @@ from differ_pld4e_schemas.dashboards.sputter_logbook.spec import (
     form_spec as sputter_spec,
 )
 from differ_pld4e_schemas.sample import NEW_SAMPLE
+from differ_pld4e_schemas.sps_deposition import INCH
 
 STATIC = Path(fields_module.__file__).parent / 'static'
 SECTION_KINDS = {'object', 'list', 'variant_list'}
@@ -192,6 +193,8 @@ def test_page_constants_match_python():
     assert constant('NEW_SAMPLE') == [NEW_SAMPLE]
     assert constant('MADE_HERE') == list(MADE_HERE)
     assert constant('LEVELS') == list(LEVELS)
+    inch = re.search(r'export const INCH = (.*?);', script).group(1)
+    assert float(inch) == INCH
 
 
 def test_misspelt_keys_are_found():

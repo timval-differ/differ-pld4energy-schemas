@@ -4,6 +4,8 @@
  */
 
 import {el} from './dom.js';
+import {hideBanner, showBanner} from './banner.js';
+import {NEW_UPLOAD} from './constants.js';
 import {api, dashboard, entryHash, putArchive} from './nomad-api.js';
 import {entryRef, fileNameFor, uid, validUploadId} from './util.js';
 import {clearDraft} from './drafts.js';
@@ -11,7 +13,7 @@ import {awaitingTechniques} from './fields.js';
 import {changed, newForm, newItem, section} from './form.js';
 import {copyFromRef, databaseUpload, loadReferences, loadUploads, searchEntries} from './lookups.js';
 import {logLine} from './save.js';
-import {app, checkedEdit, client, formUpload, madeHere, showBanner, toNumber} from './state.js';
+import {app, checkedEdit, client, formUpload, madeHere, toNumber} from './state.js';
 import {confirmReplace, go, render} from './view.js';
 
 export function openDialog(title, content) {
@@ -187,7 +189,7 @@ export async function recipeDialog() {
 export function uploadSelect(onChange) {
   const select = el('select', {onchange: (e) => { app.upload = e.target.value; onChange && onChange(); }});
   const options = [el('option', {value: ''}, 'Choose an upload…'),
-    el('option', {value: '__new__'}, '+ New upload')];
+    el('option', {value: NEW_UPLOAD}, '+ New upload')];
   for (const upload of app.uploads) {
     options.push(el('option', {value: upload.upload_id},
       `${upload.upload_name || 'Unnamed upload'} (${String(upload.upload_create_time || '').slice(0, 10)})`));
@@ -199,8 +201,8 @@ export function uploadSelect(onChange) {
 
 export async function ensureUpload() {
   if (formUpload()) return formUpload();
-  if (app.upload && app.upload !== '__new__') return app.upload;
-  if (app.upload === '__new__') {
+  if (app.upload && app.upload !== NEW_UPLOAD) return app.upload;
+  if (app.upload === NEW_UPLOAD) {
     const name = encodeURIComponent(app.newUploadName || client().upload_name);
     const response = await api(`/uploads?upload_name=${name}`, {method: 'POST'});
     app.upload = response.upload_id;
@@ -327,7 +329,7 @@ export async function newLogbook(force) {
   app.shown.clear();
   app.log = [];
   clearDraft();
-  document.getElementById('banner').hidden = true;
+  hideBanner();
   changed();
   go('run');
   // Targets and samples added elsewhere in NOMAD since the page was opened.

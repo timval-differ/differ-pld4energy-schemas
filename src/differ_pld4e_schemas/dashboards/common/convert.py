@@ -17,6 +17,7 @@ from datetime import UTC, datetime
 
 from differ_pld4e_schemas.gas import BACKGROUND_GAS, GASES, BackgroundGas
 from differ_pld4e_schemas.process_steps import RUN_SPECIFIC
+from differ_pld4e_schemas.sample import EXISTING_SAMPLE
 from differ_pld4e_schemas.time_zone import lab_instant, lab_wall_time
 
 from .archive import (
@@ -106,7 +107,7 @@ def run_datetime(run: dict) -> str:
 
 def parse_datetime(value) -> datetime | None:
     try:
-        return datetime.fromisoformat(str(value).replace('Z', '+00:00'))
+        return datetime.fromisoformat(str(value))
     except ValueError:
         return None
 
@@ -522,7 +523,7 @@ class LogbookConverter:
                     samples.append(
                         {
                             'uid': new_uid(),
-                            'origin': 'Existing sample',
+                            'origin': EXISTING_SAMPLE,
                             'sample': reference,
                         }
                     )

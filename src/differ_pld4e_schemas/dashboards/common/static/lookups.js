@@ -7,8 +7,9 @@ import {el} from './dom.js';
 import {api} from './nomad-api.js';
 import {entryRef, formatNumber, validUploadId} from './util.js';
 import {fillOperator} from './form.js';
-import {INCH} from './report.js';
-import {app, showBanner, validate} from './state.js';
+import {hideBanner, showBanner} from './banner.js';
+import {INCH} from './constants.js';
+import {app, validate} from './state.js';
 import {refresh, render} from './view.js';
 
 export async function loadUser() {
@@ -116,7 +117,7 @@ async function chooseDatabase(uploadId) {
   app.refs.target = [];
   app.refs.substrate = [];
   app.databaseLoading = true;
-  document.getElementById('banner').hidden = true;
+  hideBanner();
   render();
   try {
     await Promise.all([loadDatabaseAccess(), loadReferences()]);

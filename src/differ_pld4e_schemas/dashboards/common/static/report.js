@@ -12,11 +12,10 @@ import {choiceOptions} from './fields.js';
 import {refName} from './lookups.js';
 import {checkSession} from './save.js';
 import {
-  app, client, compute, evaluate, fileSources, isEmpty, sectionRequirement, showBanner,
+  app, client, compute, evaluate, fileSources, isEmpty, sectionRequirement,
 } from './state.js';
+import {showBanner} from './banner.js';
 import {itemTitle, runLabel} from './view.js';
-
-export const INCH = 0.0254;
 
 export function displayValue(field, local) {
   const root = app.form;

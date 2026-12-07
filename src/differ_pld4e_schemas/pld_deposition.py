@@ -86,9 +86,12 @@ THICKNESS_UNITS = (THICKNESS_IN_NM, THICKNESS_IN_PULSES)
 LASER_OUTPUT_LIMITATION = 50.0
 # Positions in the target carousel.
 TARGET_NUMBERS = range(1, 6)
+# The two PLD systems, as their logbooks give `pvd_system`.
+SA_PLD = 'SA-PLD'
+LA_PLD = 'LA-PLD'
 CARRIERS = {
-    'SA-PLD': ('Omicron carrier', '1" carrier'),
-    'LA-PLD': (
+    SA_PLD: ('Omicron carrier', '1" carrier'),
+    LA_PLD: (
         'Omicron carrier',
         '1" carrier',
         '4" wafer carrier',
@@ -506,11 +509,11 @@ class SAPLDLogbook(PLDLogbook):
     )
     pvd_system = Quantity(
         type=str,
-        default='SA-PLD',
+        default=SA_PLD,
         description='Read-only: fixed by the logbook type.',
     )
     substrate_carrier = Quantity(
-        type=MEnum(*CARRIERS['SA-PLD']),
+        type=MEnum(*CARRIERS[SA_PLD]),
         a_eln=ELNAnnotation(component=ELNComponentEnum.EnumEditQuantity),
     )
     steps = SubSection(section_def=SAPLDStep, repeats=True)
@@ -533,11 +536,11 @@ class LAPLDLogbook(PLDLogbook):
     )
     pvd_system = Quantity(
         type=str,
-        default='LA-PLD',
+        default=LA_PLD,
         description='Read-only: fixed by the logbook type.',
     )
     substrate_carrier = Quantity(
-        type=MEnum(*CARRIERS['LA-PLD']),
+        type=MEnum(*CARRIERS[LA_PLD]),
         a_eln=ELNAnnotation(component=ELNComponentEnum.EnumEditQuantity),
     )
     particle_reduction_plate = Quantity(

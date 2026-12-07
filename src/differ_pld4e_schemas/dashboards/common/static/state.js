@@ -4,7 +4,6 @@
  */
 
 import {createRules} from './rules.js';
-import {el} from './dom.js';
 import {rawFileBytes} from './nomad-api.js';
 
 export const app = {
@@ -15,7 +14,7 @@ export const app = {
   // Upload holding the files of an opened logbook or draft. Its file fields
   // name files there, so the logbook is saved to it, overwritten or not.
   source: null,
-  upload: '', // selected upload id, or '__new__'
+  upload: '', // selected upload id, or NEW_UPLOAD
   newUploadName: '',
   current: 'home', // 'home' (start page), a section key, or 'save'
   started: false, // whether the form holds a logbook being worked on
@@ -112,13 +111,4 @@ export function formUpload() {
 /* Where the form's files are read from, for plotting them (charts.js). */
 export function fileSources() {
   return {pendingFiles: app.pendingFiles, uploadId: formUpload(), readRaw: rawFileBytes};
-}
-
-export function showBanner(message, kind, action) {
-  const banner = document.getElementById('banner');
-  banner.replaceChildren(el('span', {}, message));
-  banner.className = 'banner' + (kind ? ' ' + kind : '');
-  if (action) banner.append(el('button', {class: 'btn btn-text', type: 'button', onclick: action.run}, action.label));
-  banner.append(el('button', {class: 'btn btn-text btn-icon', type: 'button', title: 'Close', onclick: () => { banner.hidden = true; }}, '✕'));
-  banner.hidden = false;
 }

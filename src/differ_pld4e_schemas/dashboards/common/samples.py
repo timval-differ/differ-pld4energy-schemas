@@ -24,7 +24,6 @@ Form data of one sample::
 
 from __future__ import annotations
 
-import re
 from datetime import datetime
 from typing import Any
 
@@ -38,6 +37,7 @@ from differ_pld4e_schemas.sample import (
     Sample,
     SampleInRun,
     assign_sample_numbers,
+    is_sample_id,
     made_here,
     origin_or_default,
     sample_id,
@@ -246,19 +246,6 @@ def sample_choices(root: dict) -> list:
 
 def _file_name(reference: str) -> str:
     return reference.split('/mainfile/', 1)[1].split('#', 1)[0]
-
-
-def is_sample_id(value, systems) -> bool:
-    """Whether `value` has the form of a sample ID made by one of `systems`."""
-    if not isinstance(value, str) or not systems:
-        return False
-    alternatives = '|'.join(re.escape(system) for system in systems)
-    return bool(
-        re.fullmatch(
-            rf'(?:{alternatives})_\d{{4}}-\d{{2}}-\d{{2}}_\d{{2}}:\d{{2}}_S\d{{2,}}',
-            value,
-        )
-    )
 
 
 def own_sample_file(reference, sample_id, systems) -> str | None:

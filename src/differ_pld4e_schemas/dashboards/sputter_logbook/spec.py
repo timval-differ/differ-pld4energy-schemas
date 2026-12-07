@@ -197,7 +197,7 @@ def step_variants():
 
 
 def client_settings() -> dict:
-    """Texts and settings of the page (see `static/app.js`)."""
+    """Texts and settings of the page (see `client()` in `static/state.js`)."""
     return {
         'title': 'Sputter logbook',
         'intro': (

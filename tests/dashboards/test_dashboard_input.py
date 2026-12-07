@@ -198,7 +198,7 @@ def test_new_sample_is_never_overwritten():
 
 @pytest.mark.parametrize('entry_point, data, logbook_file', DASHBOARDS)
 def test_archive_with_errors_returns_no_logbook(entry_point, data, logbook_file):
-    """The page saves only when it gets a logbook back (app.js checkArchiveResult)."""
+    """The page saves only when it gets a logbook back (save.js checkArchiveResult)."""
     client = TestClient(entry_point.load())
     invalid = copy.deepcopy(data)
     invalid['run']['operator_name'] = ''

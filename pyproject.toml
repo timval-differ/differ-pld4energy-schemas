@@ -15,7 +15,7 @@ classifiers = [
 ]
 name = "differ_pld4e_schemas"
 description = "NOMAD schemas and the PLD and sputter logbook dashboards of the PLD4Energy lab at DIFFER"
-version = "0.11.1"
+version = "0.12.0"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -185,6 +185,7 @@ pld_runs_app = "differ_pld4e_schemas.apps:pld_runs_app"
 pld_samples_app = "differ_pld4e_schemas.apps:pld_samples_app"
 pld_targets_app = "differ_pld4e_schemas.apps:pld_targets_app"
 pld_substrates_app = "differ_pld4e_schemas.apps:pld_substrates_app"
+sps_runs_app = "differ_pld4e_schemas.apps:sps_runs_app"
 
 [tool.cruft]
 # Avoid updating workflow files, this leads to permissions issues

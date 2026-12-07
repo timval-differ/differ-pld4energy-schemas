@@ -32,6 +32,7 @@ from differ_pld4e_schemas.pld_deposition import (
 )
 from differ_pld4e_schemas.sample import Layer, Sample, SampleInRun, SubstrateType
 from differ_pld4e_schemas.sps_deposition import (
+    SelectedSputterTarget,
     SPSLogbook,
     SPSSputteringStep,
     SputterPlasma,
@@ -213,6 +214,38 @@ def test_deposition_parameters_are_searchable(logbook_cls, step_cls, ysz):
     # What NOMAD matches a `#PLDLogbook` filter against (get_dynamic_filter).
     for path in ('data.deposition_summary.laser_fluence', 'data.targets.material'):
         assert base in indexed[path].segments['1']['definitions'], path
+
+
+def test_sputtering_parameters_are_searchable():
+    """The same for the SPS: the SPS runs app filters on its summary."""
+    if not entry_type.mapping:
+        entry_type.create_mapping(EntryArchive.m_def)
+    entry_type.reload_quantities_dynamic()
+    schema = SPSLogbook.m_def.qualified_name()
+    assert f'data.steps.plasma.power#{schema}' not in entry_type.quantities
+    assert f'data.deposition_summary.power#{schema}' in entry_type.quantities
+
+    ta = SputterTarget(material='Ta', chemical_formula='Ta', diameter=0.0508)
+    logbook = SPSLogbook(
+        datetime=START,
+        targets=[SelectedSputterTarget(target_number=1, target=ta)],
+        steps=[
+            SPSSputteringStep(
+                pressure=PRESSURE,
+                plasma=SputterPlasma(plasma_type='RF', power=POWER),
+            )
+        ],
+    )
+    archive = normalized(logbook)
+    archive.metadata.apply_archive_metadata(archive)
+    indexed = {
+        q.id.split('#')[0]: q
+        for q in archive.metadata.search_quantities
+        if q.id.endswith('#' + schema)
+    }
+    assert indexed['data.deposition_summary.power'].float_value == POWER
+    assert indexed['data.deposition_summary.plasma_type'].str_value == 'RF'
+    assert indexed['data.deposition_summary.target_material'].str_value == 'Ta'
 
 
 def test_sps_logbook_is_a_native_sputter_deposition():

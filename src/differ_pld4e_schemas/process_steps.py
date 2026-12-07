@@ -164,6 +164,13 @@ class GasProcessStep(PVDStep):
             )
         self.environment = self._environment()
 
+    def gas_mixture(self) -> str | None:
+        """The background gases as one term, e.g. Ar+O2; None in UHV."""
+        if self.atmosphere == UHV:
+            return None
+        gases = sorted({gas.gas for gas in self.background_gases or [] if gas.gas})
+        return '+'.join(gases) or None
+
     def _environment(self) -> ChamberEnvironment | None:
         """The native chamber environment: pressure and gas flows (set values)."""
         gases = self.background_gases if self.atmosphere != UHV else []

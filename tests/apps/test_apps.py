@@ -31,6 +31,7 @@ ENTRY_POINTS = [
     apps.pld_samples_app,
     apps.pld_targets_app,
     apps.pld_substrates_app,
+    apps.sps_runs_app,
 ]
 APPS = [pytest.param(e.app, id=e.app.path) for e in ENTRY_POINTS]
 

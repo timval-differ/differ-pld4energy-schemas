@@ -1,0 +1,107 @@
+# The checks of .github/workflows/actions.yml, for the GitLab mirror. Keep the two
+# in step until GitLab becomes the main repository.
+#
+# The full python images, not the slim ones: uv needs git to install laeds-tools
+# from github.com (pyproject.toml).
+
+# One pipeline per push: a merge request pipeline when the branch has an open
+# merge request, else a branch pipeline; never both.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+stages:
+  - check
+
+variables:
+  UV_VERSION: "0.9"
+  UV_CACHE_DIR: "$CI_PROJECT_DIR/.uv-cache"
+  UV_LINK_MODE: copy
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+.uv:
+  before_script:
+    - pip install --quiet "uv==${UV_VERSION}.*"
+  cache:
+    key:
+      files: [pyproject.toml]
+      prefix: uv-$CI_JOB_NAME_SLUG
+    paths: [.uv-cache/]
+  after_script:
+    - uv cache prune --ci || true
+
+install-and-test:
+  extends: .uv
+  stage: check
+  image: python:$PYTHON_VERSION
+  parallel:
+    matrix:
+      # The lowest and the highest supported version (pyproject.toml).
+      - PYTHON_VERSION: ["3.11", "3.14"]
+  script:
+    - uv sync --all-extras
+    - uv run mypy
+    - uv run --with coverage coverage run --source=src/differ_pld4e_schemas -m pytest -sv
+    # 98 % when the gate was set; it fails if coverage drops well below that.
+    - uv run --with coverage coverage report --fail-under=96
+    - uv run --with coverage coverage xml -o coverage.xml
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+
+newest-nomad:
+  # The newest nomad-lab and nomad-material-processing, beyond the bounds in
+  # pyproject.toml: a failure here warns of an upcoming break, it does not
+  # block a merge.
+  extends: .uv
+  stage: check
+  image: python:3.12
+  allow_failure: true
+  script:
+    - uv sync --all-extras
+    - uv pip install --python .venv/bin/python --upgrade nomad-lab nomad-material-processing
+    - uv pip list --python .venv/bin/python | grep -i nomad
+    - uv run --no-sync pytest -q
+
+docs:
+  # The documentation builds without broken links or navigation entries.
+  extends: .uv
+  stage: check
+  image: python:3.12
+  script:
+    - uv sync --extra dev
+    - uv run mkdocs build --strict
+
+dashboard-scripts:
+  # Type checking and tests of the dashboard's browser code (package.json).
+  stage: check
+  image: node:$NODE_VERSION
+  parallel:
+    matrix:
+      # The lowest supported version (package.json engines) and the current one.
+      - NODE_VERSION: ["22", "26"]
+  cache:
+    key:
+      files: [package-lock.json]
+      prefix: npm
+    paths: [.npm/]
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run typecheck
+    - npm test
+
+ruff-linting:
+  stage: check
+  image: python:3.12-slim
+  script:
+    - pip install --quiet ruff
+    - ruff check .
+    - ruff format --check .

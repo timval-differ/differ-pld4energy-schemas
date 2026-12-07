@@ -27,6 +27,7 @@ from differ_pld4e_schemas.dashboards import (
     sputter_logbook_dashboard_entry_point,
 )
 from differ_pld4e_schemas.dashboards.common.archive import SKIPPED_KINDS, quantity_of
+from differ_pld4e_schemas.dashboards.pld_logbook.spec import form_spec as pld_form_spec
 from differ_pld4e_schemas.dashboards.sputter_logbook.convert import (
     archive_to_form,
     draft_path,
@@ -44,6 +45,8 @@ from differ_pld4e_schemas.sps_deposition import (
     SPSSputteringStep,
     SputterPlasma,
 )
+
+PLD_SPEC = pld_form_spec()
 
 # Spec
 
@@ -92,7 +95,7 @@ def test_spec_archive_paths_exist_in_schema():
         ('samples', SampleInRun),
         ('run', SPSLogbook),
         ('chamber', SPSLogbook),
-        ('comments', SPSLogbook),
+        ('logfiles', SPSLogbook),
     ],
 )
 def test_spec_section_archive_paths_exist_in_schema(section_key, section_cls):
@@ -112,7 +115,9 @@ def test_spec_qualified_names_are_stable():
     assert SPEC['reference_sections']['target'] == (
         'differ_pld4e_schemas.schema_packages.schema_package.SputterTarget'
     )
-    assert 'in_situ' not in SPEC['reference_sections']
+    assert SPEC['reference_sections']['in_situ'] == (
+        'differ_pld4e_schemas.schema_packages.schema_package.InSituTechniquesEntry'
+    )
 
 
 def test_steps_requested_for_sps():
@@ -134,6 +139,28 @@ def test_client_settings_differ_from_pld():
         f for f in client['target_entry']['fields'] if f['key'] == 'diameter'
     )
     assert diameter['scale'] == pytest.approx(0.0254)
+
+
+def test_sections_follow_the_pld_logbook():
+    # The SPS shares its chamber with the PLDs: the same in-situ techniques,
+    # and the comments of the run in the system details.
+    keys = [s['key'] for s in SPEC['sections']]
+    assert keys == [
+        'run',
+        'samples',
+        'chamber',
+        'targets',
+        'steps',
+        'in_situ',
+        'logfiles',
+    ]
+    pld = {s['key']: s for s in PLD_SPEC['sections']}
+    assert _sections()['in_situ'] == pld['in_situ']
+    chamber = [f['key'] for f in _sections()['chamber']['fields']]
+    assert chamber[-1] == 'comments'
+    logfiles = _sections()['logfiles']['fields'][0]
+    assert logfiles['accept'] == '.txt'
+    assert 'SPS' in logfiles['label']
 
 
 # Validation
@@ -317,7 +344,8 @@ def test_round_trip():
     assert form['run']['system'] == 'SPS'
     assert form['run']['date'] == '2026-10-22'
     assert form['chamber']['base_pressure'] == pytest.approx(1e-7)
-    assert form['comments'] == {'comments': 'Ta and Ti from the 2" positions.'}
+    assert form['chamber']['comments'] == 'Ta and Ti from the 2" positions.'
+    assert 'comments' not in form
     assert [t['target_number'] for t in form['targets']] == ['1', '2']
     assert [s['type'] for s in form['steps']] == [
         'pre_sputtering',
@@ -340,6 +368,55 @@ def test_recipe():
     recipe = recipe_to_form(_logbook(), SPEC)
     assert recipe['system'] == 'SPS'
     assert len(recipe['steps']) == len(FORM['steps'])
+
+
+def test_in_situ_measurement_archive():
+    measurement = _logbook()['in_situ_measurements'][0]
+    assert measurement['samples'] == [
+        {'reference': f'../upload/archive/mainfile/{SAMPLE_FILE}#data'}
+    ]
+    # The sputtering steps are the third and fourth of the run.
+    assert measurement['process_steps'] == ['#/data/steps/2', '#/data/steps/3']
+    assert measurement['oes'][0]['files'] == ['sps_files/run1/in_situ_1/plasma.txt']
+    assert measurement['se'][0]['export_files'] == [
+        'sps_files/run1/in_situ_1/ellipsometry.dat'
+    ]
+    assert 'rheed' not in measurement
+
+
+def test_in_situ_round_trip():
+    form = archive_to_form(_logbook(), SPEC)
+    (measurement,) = form['in_situ']
+    assert measurement['oes'] is True
+    assert measurement['se'] is True
+    assert measurement['oes_files'] == FORM['in_situ'][0]['oes_files']
+    assert measurement['steps'] == [form['steps'][2]['uid'], form['steps'][3]['uid']]
+
+
+def test_in_situ_measurement_needs_sample_and_steps():
+    data = _form(in_situ=[{**FORM['in_situ'][0], 'sample': None, 'steps': []}])
+    errors = messages(validate(data, SPEC))
+    assert errors['in_situ.0.sample'] == 'Required.'
+    assert errors['in_situ.0.steps'] == 'Required.'
+
+
+def test_run_without_in_situ_measurements_or_logfiles_is_valid():
+    data = _form(in_situ=[], logfiles={})
+    assert validate(data, SPEC) == []
+    logbook = _logbook(data)
+    assert 'in_situ_measurements' not in logbook
+    assert 'system_logfiles' not in logbook
+
+
+def test_system_logfiles():
+    logbook = _logbook()
+    assert logbook['system_logfiles'] == ['sps_files/run1/logfiles/sps.txt']
+    assert archive_to_form(logbook, SPEC)['logfiles'] == FORM['logfiles']
+
+
+def test_recipe_leaves_out_the_in_situ_measurements():
+    recipe = recipe_to_form(_logbook(), SPEC)
+    assert set(recipe) == {'system', 'targets', 'steps'}
 
 
 def test_pld_logbook_is_rejected():

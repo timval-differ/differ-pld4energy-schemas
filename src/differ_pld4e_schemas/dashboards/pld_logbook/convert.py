@@ -1,31 +1,22 @@
 """
 Conversion between the PLD logbook form data and NOMAD archive files. The
 parts every logbook has are in `dashboards.common.convert`; this adds the
-laser details, the in-situ measurements and the system logfiles.
-
-An in-situ measurement refers to its process steps by their position in the
-logbook, e.g. `#/data/steps/2`; in the form it names them by their uid.
+laser details.
 """
 
 from __future__ import annotations
 
-import re
 from typing import Any
 
 from differ_pld4e_schemas import pld_deposition
-from differ_pld4e_schemas.in_situ import InSituTechniques
 from differ_pld4e_schemas.laser import LaserCalibration
 
 from ..common.archive import (
     SKIPPED_KINDS,
     fill,
-    get_path,
-    normalize_reference,
-    quantity_of,
     read,
-    to_form_value,
 )
-from ..common.convert import LogbookConverter, new_uid, run_file_stem, sections_of
+from ..common.convert import LogbookConverter, run_file_stem, sections_of
 from ..common.rules import section_requirement
 from .rules import RULES
 from .spec import DRAFT_DIR, LOGBOOK_SECTIONS
@@ -40,115 +31,8 @@ __all__ = [
 ]
 
 
-def _technique_fields(in_situ_fields: list, technique: str) -> list:
-    """The fields of one in-situ technique, with paths relative to its section."""
-    return [
-        dict(f, archive=f['archive'].split('.', 1)[1], form_key=f['key'])
-        for f in in_situ_fields
-        if f['archive'] and f['archive'].startswith(f'{technique}.')
-    ]
-
-
-def _technique_class(technique: str):
-    return InSituTechniques.m_def.all_sub_sections[technique].sub_section.section_cls
-
-
-def _techniques(in_situ_fields: list) -> list:
-    # A technique is ticked with a toggle that is not stored itself.
-    return [
-        f['key'] for f in in_situ_fields if f['kind'] == 'bool' and f['archive'] is None
-    ]
-
-
-STEP_REFERENCE = re.compile(r'/data/steps/(\d+)$')
-
-
-def _measurement_to_archive(item: dict, data: dict, fields: list, references):
-    measurement: dict[str, Any] = {}
-    if item.get('sample'):
-        # The native measured samples; a measurement has one.
-        sample = references.get(item['sample'], item['sample'])
-        measurement['samples'] = [{'reference': sample}]
-    # The first step with an ID counts (validation refuses copies), as for
-    # samples in rules.sample_choice.
-    positions: dict[str, int] = {}
-    for i, step in enumerate(data.get('steps') or []):
-        positions.setdefault(step.get('uid'), i)
-    steps = [
-        f'#/data/steps/{positions[uid]}'
-        for uid in item.get('steps') or []
-        if uid in positions
-    ]
-    if steps:
-        measurement['process_steps'] = steps
-    for technique in _techniques(fields):
-        if not item.get(technique):
-            continue
-        entry: dict[str, Any] = {}
-        fill(
-            entry,
-            _technique_class(technique),
-            _technique_fields(fields, technique),
-            item,
-            data,
-        )
-        # Written even without files: the technique then awaits its data.
-        measurement[technique] = [entry]
-    return measurement
-
-
-def _techniques_to_form(entry: dict, fields: list) -> dict:
-    """The techniques of one measurement section."""
-    item = {}
-    for technique in _techniques(fields):
-        if not entry.get(technique):
-            continue
-        item[technique] = True
-        technique_cls = _technique_class(technique)
-        values = entry[technique][0]
-        for field in _technique_fields(fields, technique):
-            value = get_path(values, field['archive'])  # settings are nested
-            if value is not None:
-                item[field['form_key']] = to_form_value(
-                    value, field, quantity_of(technique_cls, field['archive'])
-                )
-    return item
-
-
-def _measurement_to_form(entry: dict, fields: list, form: dict, by_reference):
-    item = {'uid': new_uid(), **_techniques_to_form(entry, fields)}
-    samples = entry.get('samples') or [{}]
-    sample = normalize_reference(samples[0].get('reference'))
-    if sample:
-        item['sample'] = by_reference.get(sample, sample)
-    uids = {step['archive_index']: step['uid'] for step in form['steps']}
-    steps = []
-    for reference in entry.get('process_steps') or []:
-        match = STEP_REFERENCE.search(str(reference))
-        if match and int(match.group(1)) in uids:
-            steps.append(uids[int(match.group(1))])
-    item['steps'] = steps
-    return item
-
-
-def _in_situ_to_archive(data: dict, sections: dict, references: dict) -> list:
-    fields = sections['in_situ']['fields']
-    return [
-        _measurement_to_archive(item, data, fields, references)
-        for item in data.get('in_situ') or []
-    ]
-
-
-def _in_situ_to_form(data: dict, sections: dict, form: dict, by_reference) -> list:
-    fields = sections['in_situ']['fields']
-    return [
-        _measurement_to_form(entry, fields, form, by_reference)
-        for entry in data.get('in_situ_measurements') or []
-    ]
-
-
 class PLDConverter(LogbookConverter):
-    extra_logbook_keys = frozenset({'laser_details', 'in_situ_measurements'})
+    extra_logbook_keys = frozenset({'laser_details'})
 
     def extra_to_archive(
         self, data: dict, spec: dict, logbook: dict, references: dict
@@ -165,16 +49,6 @@ class PLDConverter(LogbookConverter):
             )
             if laser_details:
                 logbook['laser_details'] = laser_details
-        in_situ = _in_situ_to_archive(data, sections, references)
-        if in_situ:
-            logbook['in_situ_measurements'] = in_situ
-        fill(
-            logbook,
-            self.logbook_sections[data['run']['system']],
-            sections['logfiles']['fields'],
-            data.get('logfiles') or {},
-            data,
-        )
 
     def extra_to_form(
         self, data: dict, spec: dict, form: dict, by_reference: dict
@@ -189,12 +63,6 @@ class PLDConverter(LogbookConverter):
             laser.get('transmission_window_1_manual')
         )
         form['laser'] = laser
-        form['in_situ'] = _in_situ_to_form(data, sections, form, by_reference)
-        form['logfiles'] = read(
-            data,
-            self.logbook_sections[form['run']['system']],
-            sections['logfiles']['fields'],
-        )
 
 
 CONVERTER = PLDConverter(LOGBOOK_SECTIONS, pld_deposition, RULES, DRAFT_DIR)

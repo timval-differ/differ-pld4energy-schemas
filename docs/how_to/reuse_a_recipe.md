@@ -6,8 +6,10 @@ with gases, pressures, temperatures, laser settings and stage positions. Loading
 a recipe copies those steps into the logbook you are working on, so you can run
 the same process again on the samples of this run.
 
-There is no separate "recipe" entry type: **any earlier logbook of the same PLD
-system is a recipe**. Name your logbooks clearly so you can find good recipes
+There is no separate "recipe" entry type: **any earlier logbook of the same
+system (SA-PLD, LA-PLD or SPS) is a recipe**. In an SPS logbook the sputtering
+steps take the place of the deposition steps below, and there are no laser
+details. Name your logbooks clearly so you can find good recipes
 later.
 
 ## When to use it

@@ -13,8 +13,6 @@ from __future__ import annotations
 # Importing the schema package fixes the package name that qualified section
 # names (the m_def written into archive files) are built from.
 import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
-from differ_pld4e_schemas.database import database_upload_id
-from differ_pld4e_schemas.sample import Sample, SubstrateType
 from differ_pld4e_schemas.sps_deposition import (
     CARRIERS,
     DC,
@@ -29,10 +27,11 @@ from differ_pld4e_schemas.sps_deposition import (
     SPSLogbook,
 )
 from differ_pld4e_schemas.target import SputterTarget
-from differ_pld4e_schemas.time_zone import lab_time_zone_name
 
-from ..common.fields import field, number, sample_mask, step_comments
+from ..common.fields import comments, field, number, sample_mask, step_comments
+from ..common.in_situ import in_situ_section, logfiles_section
 from ..common.samples import sample_section
+from ..common.sections import logbook_spec, run_section, targets_section
 from ..common.steps import (
     gas_fields,
     heater_output,
@@ -250,52 +249,20 @@ def client_settings() -> dict:
 def form_spec() -> dict:
     """The complete form definition, as sent to the browser."""
     fixed_stage = {'key': 'substrate_carrier', 'equals': FIXED_STAGE}
-    return {
-        'client': client_settings(),
-        'systems': list(SYSTEMS),
-        'logbook_sections': {
-            system: section.m_def.qualified_name()
-            for system, section in LOGBOOK_SECTIONS.items()
-        },
-        # Targets and substrates are chosen from this upload only.
-        'database_upload_id': database_upload_id(),
-        # The lab's clock, on which run and step times are entered.
-        'lab_time_zone': lab_time_zone_name(),
-        'reference_sections': {
-            'target': SputterTarget.m_def.qualified_name(),
-            'sample': Sample.m_def.qualified_name(),
-            'substrate': SubstrateType.m_def.qualified_name(),
-        },
-        'sections': [
-            {
-                'key': 'run',
-                'title': 'Run',
-                'kind': 'object',
-                'intro': (
+    return logbook_spec(
+        client_settings(),
+        LOGBOOK_SECTIONS,
+        SputterTarget,
+        [
+            run_section(
+                (
                     'Who does the run and when. The system, date and time make up '
                     'the sample IDs.'
                 ),
-                'fields': [
-                    field('operator_name', 'Name'),
-                    field('operator_email', 'Email'),
-                    field(
-                        'system',
-                        'PVD system',
-                        'select',
-                        options=list(SYSTEMS),
-                        default=SPS,
-                        archive=None,
-                    ),
-                    field('date', 'Date', 'date', archive=None),
-                    field('time', 'Start time', 'time', archive=None),
-                    field(
-                        'name',
-                        'Run name',
-                        placeholder='optional, e.g. Ta-Ti multilayer',
-                        required=False,
-                    ),
-                ],
-            },
+                SYSTEMS,
+                'Ta-Ti multilayer',
+                default_system=SPS,
+            ),
             sample_section(),
             {
                 'key': 'chamber',
@@ -322,39 +289,17 @@ def form_spec() -> dict:
                         },
                     ),
                     number('base_pressure', 'Main chamber pressure', 'mbar'),
+                    comments(),
                 ],
             },
-            {
-                'key': 'targets',
-                'title': 'Targets',
-                'kind': 'list',
-                'item_label': 'Target',
-                'min_items': 1,
-                'requirement': TARGET_STEPS,
-                'unique': ['target', 'target_number'],
-                'intro': (
+            targets_section(
+                (
                     'Select the targets that are in the system and enter their '
                     f'target number for this run. {_target_positions_help()}'
                 ),
-                'fields': [
-                    field(
-                        'target',
-                        'Target',
-                        'reference',
-                        reference='target',
-                        # The material names the films of the samples.
-                        ref_copy={'material': 'material'},
-                        database=True,
-                        archive=None,
-                    ),
-                    field(
-                        'target_number',
-                        'Target number',
-                        'select',
-                        options=[str(number) for number in TARGET_POSITIONS],
-                    ),
-                ],
-            },
+                TARGET_POSITIONS,
+                TARGET_STEPS,
+            ),
             {
                 'key': 'steps',
                 'title': 'Process steps',
@@ -367,18 +312,7 @@ def form_spec() -> dict:
                 ),
                 'variants': step_variants(),
             },
-            {
-                'key': 'comments',
-                'title': 'General comments',
-                'kind': 'object',
-                'fields': [
-                    field(
-                        'comments',
-                        'General comments',
-                        'textarea',
-                        archive='description',
-                    )
-                ],
-            },
+            in_situ_section(),
+            logfiles_section('SPS'),
         ],
-    }
+    )

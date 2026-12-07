@@ -54,6 +54,7 @@ __all__ = [
     'SESettings',
     'SHG',
     'energy_axis',
+    'in_situ_figures',
     'm_package',
 ]
 
@@ -1229,6 +1230,21 @@ class InSituTechniques(Measurement):
             archive.results.eln = ELN()
         known = list(archive.results.eln.methods or [])
         archive.results.eln.methods = known + [m for m in methods if m not in known]
+
+
+def in_situ_figures(measurements) -> list[PlotlyFigure]:
+    """
+    Copies of the figures of a logbook's in-situ measurements, for the
+    logbook's overview, prefixed with the measurement when there are several.
+    """
+    measurements = measurements or []
+    return [
+        figure
+        for number, measurement in enumerate(measurements, 1)
+        for figure in measurement.technique_figures(
+            f'Measurement {number}: ' if len(measurements) > 1 else ''
+        )
+    ]
 
 
 class InSituTechniquesEntry(InSituTechniques, PlotSection, EntryData):

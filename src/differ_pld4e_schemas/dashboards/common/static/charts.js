@@ -7,7 +7,7 @@ import {formatNumber} from './util.js';
  * Exported data files (e.g. RHEED ROI intensities, MIC curvature, LA-EDS
  * spectra) are plotted as soon as they are added, from the file in the browser;
  * once saved, from NOMAD on request. The field's `chart` (FILE_CHARTS in
- * spec.py) says how to read the file and what to plot. The NOMAD entry plots
+ * common/in_situ.py) says how to read the file and what to plot. The NOMAD entry plots
  * the same data, and the PDF report (pdf.js) draws the same plots.
  */
 export const SERIES_COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];

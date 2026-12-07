@@ -82,11 +82,23 @@ export function newForm() {
 /*
  * A draft kept from an earlier version of the form: sections added since get
  * their defaults, the in-situ techniques (once one set per run) become one
- * measurement, and a file field that took one file now takes a list.
+ * measurement, a file field that took one file now takes a list, and the
+ * general comments (once a section of the sputter logbook) are those of the
+ * system details, as in the PLD logbook.
  */
 export function upgradeForm(form) {
   // The browser's UTC offset, kept by older pages: times are on the lab's clock.
   if (form.run && typeof form.run === 'object') delete form.run.utc_offset;
+  const general = form.comments;
+  if (general && typeof general === 'object' && !section('comments')) {
+    if (!form.chamber || typeof form.chamber !== 'object') {
+      form.chamber = defaults((section('chamber') || {fields: []}).fields);
+    }
+    if (isEmpty(form.chamber.comments) && !isEmpty(general.comments)) {
+      form.chamber.comments = general.comments;
+    }
+    delete form.comments;
+  }
   for (const s of app.spec.sections) {
     const value = form[s.key];
     if (s.kind === 'object') {

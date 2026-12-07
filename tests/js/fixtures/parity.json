@@ -20142,11 +20142,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -20307,11 +20331,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-02-30",
@@ -20457,11 +20505,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2024-02-29",
@@ -20622,11 +20694,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "20261022",
@@ -20782,11 +20878,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-W43-4",
@@ -20942,11 +21062,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22T09:15",
@@ -21102,11 +21246,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -21262,11 +21430,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -21422,11 +21614,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -21582,11 +21798,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "name": "Ta-Ti multilayer",
@@ -21741,11 +21981,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -21901,11 +22165,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -22052,6 +22340,2526 @@
      "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
     },
     "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Mon Sep 21 11:59:09 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time without milliseconds",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.2 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time with one digit of milliseconds",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Mon Sep 21 11:59:09.2134 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time with four digits of milliseconds",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Mon Sep 21 11:59:09x213 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time with another separator",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Mon Sep 21 11:59:09 213 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time with a space for the dot",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Thu Oct  1 08:00:00.000 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time with a padded day",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Mon  Sep 21 11:59:09.213 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time with a double space",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": " Mon Sep 21 11:59:09.213 2026 ",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time with spaces around",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Tue Sep 21 11:59:09.213 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time with the wrong weekday",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Wed Sep 31 11:59:09.213 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time not in the calendar",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Mon Sep 21 24:00:00.000 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time past midnight",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "Sat Jan 01 00:00:00.000 0050",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time of year 50",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "mon sep 21 11:59:09.213 2026",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time in lower case",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_data_recorded": "2026-09-21T11:59:09.213",
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "KSA time as ISO",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
     "errors": [
      {
       "message": "Enter a number.",
@@ -22061,11 +24869,35 @@
     "form": {
      "chamber": {
       "base_pressure": "1e400",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -22216,11 +25048,35 @@
     "form": {
      "chamber": {
       "base_pressure": "1,5e-8",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -22376,11 +25232,35 @@
     "form": {
      "chamber": {
       "base_pressure": "1,000,5",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -22536,11 +25416,35 @@
     "form": {
      "chamber": {
       "base_pressure": "1_000",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -22691,11 +25595,35 @@
     "form": {
      "chamber": {
       "base_pressure": " 2.5 ",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -22851,11 +25779,35 @@
     "form": {
      "chamber": {
       "base_pressure": "1 000",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -23011,11 +25963,35 @@
     "form": {
      "chamber": {
       "base_pressure": "١٢",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -23171,11 +26147,35 @@
     "form": {
      "chamber": {
       "base_pressure": "abc",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -23331,11 +26331,35 @@
     "form": {
      "chamber": {
       "base_pressure": "Infinity",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -23486,11 +26510,35 @@
     "form": {
      "chamber": {
       "base_pressure": 0.002,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -23646,11 +26694,35 @@
     "form": {
      "chamber": {
       "base_pressure": "12,000",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -23806,11 +26878,35 @@
     "form": {
      "chamber": {
       "base_pressure": "1.000,5",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -23961,11 +27057,35 @@
     "form": {
      "chamber": {
       "base_pressure": "0,125",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -24121,11 +27241,35 @@
     "form": {
      "chamber": {
       "base_pressure": "-1,250",
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -24281,11 +27425,35 @@
     "form": {
      "chamber": {
       "base_pressure": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -24441,11 +27609,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -24601,11 +27793,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -24756,11 +27972,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -24913,11 +28153,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -25075,11 +28339,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -25235,11 +28523,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -25397,11 +28709,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -25557,16 +28893,44 @@
      {
       "message": "Choose samples listed under Samples.",
       "path": "steps.3.samples"
+     },
+     {
+      "message": "Choose one of the samples under Samples.",
+      "path": "in_situ.0.sample"
      }
     ],
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -25715,11 +29079,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -25886,16 +29274,44 @@
      {
       "message": "Choose samples listed under Samples.",
       "path": "steps.3.samples"
+     },
+     {
+      "message": "Choose one of the samples under Samples.",
+      "path": "in_situ.0.sample"
      }
     ],
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -26049,11 +29465,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -26217,11 +29657,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -26372,11 +29836,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -26529,11 +30017,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -26696,11 +30208,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -26863,11 +30399,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -27031,11 +30591,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -27182,15 +30766,44 @@
      "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
     },
     "draft_errors": [],
-    "errors": [],
+    "errors": [
+     {
+      "message": "Choose steps listed under Process steps.",
+      "path": "in_situ.0.steps"
+     }
+    ],
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -27242,11 +30855,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -27395,6 +31032,193 @@
     "draft_errors": [],
     "errors": [
      {
+      "message": "A file was not uploaded: remove it and add it again.",
+      "path": "logfiles.system_logfiles"
+     }
+    ],
+    "form": {
+     "chamber": {
+      "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
+      "mask_used": false,
+      "substrate_carrier": "4\" carrier SPS"
+     },
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "rheed_pattern_export_files": [
+        "pending:a1b2/pattern1.png"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "pending:c3/tsst.txt"
+      ]
+     },
+     "run": {
+      "date": "2026-10-22",
+      "name": "Ta-Ti multilayer",
+      "operator_email": "ada@example.org",
+      "operator_name": "Ada Lovelace",
+      "system": "SPS",
+      "time": "09:15"
+     },
+     "samples": [
+      {
+       "origin": "New sample",
+       "substrate": "../uploads/target_db/archive/substrate_si#/data",
+       "substrate_material": "Si",
+       "uid": "sub1"
+      }
+     ],
+     "steps": [
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "09:30",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "plasma_type": "DC",
+       "power": 100,
+       "pre_sputter_time": 10,
+       "pressure": 0.005,
+       "ramp_up_rate": 10,
+       "start_time": "09:20",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "pre_sputtering",
+       "uid": "step1",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380
+      },
+      {
+       "atmosphere": "Background gas",
+       "end_time": "10:00",
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_output": 20,
+       "pressure": 0.005,
+       "ramp_rate": 10,
+       "start_time": "09:30",
+       "temperature_setpoint": 300,
+       "type": "heating",
+       "uid": "heat",
+       "valve_position": 40,
+       "valve_position_fixed": false
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "end_time": "10:30",
+       "film_thickness": 50,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "plasma_type": "DC",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "type": "sputtering",
+       "uid": "step2",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": 380,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      },
+      {
+       "atmosphere": "Background gas",
+       "current": 260,
+       "dc_bias": 150,
+       "end_time": "10:30",
+       "film_thickness": 10,
+       "gas_Ar": true,
+       "gas_Ar_flow_readout": 19.8,
+       "gas_Ar_flow_setpoint": 20,
+       "heater_rotation": 10,
+       "load_capacitance": 1.2,
+       "plasma_type": "RF",
+       "power": 100,
+       "pressure": 0.005,
+       "ramp_down_rate": 10,
+       "samples": [
+        "new:sub1"
+       ],
+       "shutter": "open",
+       "spin": 0,
+       "sputter_time": 20,
+       "start_time": "10:00",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "type": "sputtering",
+       "uid": "step3",
+       "valve_position": 40,
+       "valve_position_fixed": false,
+       "voltage": null,
+       "x": 0,
+       "y": 0,
+       "z": 100
+      }
+     ],
+     "targets": [
+      {
+       "material": "Ta",
+       "target": "../uploads/target_db/archive/ta#/data",
+       "target_number": "1",
+       "uid": "t1"
+      },
+      {
+       "material": "Ti",
+       "target": "../uploads/target_db/archive/ti#/data",
+       "target_number": "2",
+       "uid": "t2"
+      }
+     ]
+    },
+    "name": "file not uploaded",
+    "warnings": [
+     {
+      "message": "Starts before the previous step ends.",
+      "path": "steps.3.start_time"
+     }
+    ]
+   },
+   {
+    "computed": {
+     "samples.0.name": "Si_Ta-50nm_Ti-10nm",
+     "samples.0.sample_id": "SPS_2026-10-22_09:15_S01"
+    },
+    "draft_errors": [],
+    "errors": [
+     {
       "message": "Step 2 is a copy of another step: remove it and add it again.",
       "path": "steps.1"
      }
@@ -27402,11 +31226,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -27562,11 +31410,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -27721,11 +31593,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -27877,11 +31773,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -28033,11 +31953,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -28193,11 +32137,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -28348,11 +32316,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -28503,11 +32495,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -28660,11 +32676,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -28816,11 +32856,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -28972,11 +33036,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -29128,11 +33216,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -29284,11 +33396,35 @@
     "form": {
      "chamber": {
       "base_pressure": 1e-07,
+      "comments": "Ta and Ti from the 2\" positions.",
       "mask_used": false,
       "substrate_carrier": "4\" carrier SPS"
      },
-     "comments": {
-      "comments": "Ta and Ti from the 2\" positions."
+     "in_situ": [
+      {
+       "oes": true,
+       "oes_files": [
+        "sps_files/run1/in_situ_1/plasma.txt"
+       ],
+       "sample": "new:sub1",
+       "se": true,
+       "se_export_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.dat"
+       ],
+       "se_native_files": [
+        "sps_files/run1/in_situ_1/ellipsometry.SE"
+       ],
+       "steps": [
+        "step2",
+        "step3"
+       ],
+       "uid": "m1"
+      }
+     ],
+     "logfiles": {
+      "system_logfiles": [
+       "sps_files/run1/logfiles/sps.txt"
+      ]
      },
      "run": {
       "date": "2026-10-22",
@@ -29492,6 +33628,7 @@
     "SPS": "differ_pld4e_schemas.schema_packages.schema_package.SPSLogbook"
    },
    "reference_sections": {
+    "in_situ": "differ_pld4e_schemas.schema_packages.schema_package.InSituTechniquesEntry",
     "sample": "differ_pld4e_schemas.schema_packages.schema_package.Sample",
     "substrate": "differ_pld4e_schemas.schema_packages.schema_package.SubstrateType",
     "target": "differ_pld4e_schemas.schema_packages.schema_package.SputterTarget"
@@ -29763,6 +33900,13 @@
        "label": "Main chamber pressure",
        "required": true,
        "unit": "mbar"
+      },
+      {
+       "archive": "description",
+       "key": "comments",
+       "kind": "textarea",
+       "label": "Comments",
+       "required": false
       }
      ],
      "key": "chamber",
@@ -31374,16 +35518,833 @@
     {
      "fields": [
       {
-       "archive": "description",
-       "key": "comments",
+       "archive": null,
+       "group": "Sample and process steps",
+       "key": "sample",
+       "kind": "sample_choice",
+       "label": "Sample",
+       "required": true
+      },
+      {
+       "archive": null,
+       "group": "Sample and process steps",
+       "help": "The steps the measurement was taken during.",
+       "key": "steps",
+       "kind": "step_choice",
+       "label": "Process steps",
+       "required": true
+      },
+      {
+       "archive": null,
+       "group": "RHEED (KSA 400)",
+       "key": "rheed",
+       "kind": "bool",
+       "label": "RHEED (KSA 400) used",
+       "required": false
+      },
+      {
+       "accept": ".img",
+       "archive": "rheed.pattern_native_files",
+       "chart": null,
+       "group": "RHEED (KSA 400)",
+       "key": "rheed_pattern_native_files",
+       "kind": "files",
+       "label": "Pattern captures, native (.img)",
+       "required": false,
+       "technique": "rheed",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "accept": ".png",
+       "archive": "rheed.pattern_export_files",
+       "chart": null,
+       "group": "RHEED (KSA 400)",
+       "key": "rheed_pattern_export_files",
+       "kind": "files",
+       "label": "Pattern captures, exported (.png)",
+       "required": false,
+       "technique": "rheed",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "accept": ".kdt",
+       "archive": "rheed.roi_intensity_native_files",
+       "chart": null,
+       "group": "RHEED (KSA 400)",
+       "key": "rheed_roi_intensity_native_files",
+       "kind": "files",
+       "label": "ROI intensity maps, native (.kdt)",
+       "required": false,
+       "technique": "rheed",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "accept": ".txt",
+       "archive": "rheed.roi_intensity_export_files",
+       "chart": {
+        "delimiter": null,
+        "format": "columns",
+        "plots": [
+         {
+          "columns": null,
+          "name": "ROI {n}",
+          "title": "ROI intensity",
+          "y_title": "Intensity (a.u.)"
+         }
+        ],
+        "x_title": "Time (s)",
+        "x_unit": "s"
+       },
+       "group": "RHEED (KSA 400)",
+       "key": "rheed_roi_intensity_export_files",
+       "kind": "files",
+       "label": "ROI intensity maps, exported (.txt)",
+       "required": false,
+       "technique": "rheed",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.comments",
+       "group": "RHEED (KSA 400)",
+       "key": "rheed_comments",
        "kind": "textarea",
-       "label": "General comments",
+       "label": "Comments",
+       "required": false,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.image_type",
+       "group": "RHEED camera: general",
+       "key": "rheed_image_type",
+       "kind": "select",
+       "label": "Image type",
+       "options": [
+        "Single image",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.exposure_time",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_exposure_time",
+       "kind": "number",
+       "label": "Exposure time",
+       "required": true,
+       "unit": "ms",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.frames_averaged",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_frames_averaged",
+       "kind": "integer",
+       "label": "Average (frames)",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.background_subtraction",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_background_subtraction",
+       "kind": "number",
+       "label": "Background subtraction",
+       "required": true,
+       "unit": null,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.tracking",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_tracking",
+       "kind": "select",
+       "label": "Tracking",
+       "options": [
+        "On",
+        "Off",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.delay",
+       "group": "RHEED camera: acquisition settings",
+       "key": "rheed_delay",
+       "kind": "number",
+       "label": "Delay",
+       "required": true,
+       "unit": "s",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.width",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_width",
+       "kind": "integer",
+       "label": "Width (pixels)",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.height",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_height",
+       "kind": "integer",
+       "label": "Height (pixels)",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.mode",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_mode",
+       "kind": "select",
+       "label": "Mode",
+       "options": [
+        "Grayscale",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.bit_depth",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_bit_depth",
+       "kind": "integer",
+       "label": "Bit depth",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.compression",
+       "group": "RHEED camera: image properties",
+       "key": "rheed_compression",
+       "kind": "select",
+       "label": "Compression",
+       "options": [
+        "None",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.data_recorded",
+       "group": "RHEED camera: time",
+       "help": "As KSA 400 shows it, on the lab clock.",
+       "key": "rheed_data_recorded",
+       "kind": "timestamp",
+       "label": "Data recorded",
+       "placeholder": "Mon Sep 21 11:59:09.213 2026",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.camera_settings.elapsed_time",
+       "group": "RHEED camera: time",
+       "key": "rheed_elapsed_time",
+       "kind": "number",
+       "label": "Elapsed time",
+       "required": true,
+       "unit": "s",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.gun_settings.voltage",
+       "group": "RHEED gun",
+       "key": "rheed_voltage",
+       "kind": "number",
+       "label": "Voltage",
+       "max": 30,
+       "min": 0,
+       "required": true,
+       "unit": "kV",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": "rheed.gun_settings.filament_current",
+       "group": "RHEED gun",
+       "key": "rheed_filament_current",
+       "kind": "number",
+       "label": "Filament current",
+       "max": 1.7,
+       "min": 0,
+       "required": true,
+       "unit": "A",
+       "visible_if": {
+        "equals": true,
+        "key": "rheed"
+       }
+      },
+      {
+       "archive": null,
+       "group": "MIC (EZ-Curve)",
+       "key": "mic",
+       "kind": "bool",
+       "label": "MIC (EZ-Curve) used",
+       "required": false
+      },
+      {
+       "accept": ".ezc",
+       "archive": "mic.native_files",
+       "chart": null,
+       "group": "MIC (EZ-Curve)",
+       "key": "mic_native_files",
+       "kind": "files",
+       "label": "Native files (.ezc)",
+       "required": false,
+       "technique": "mic",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "accept": ".csv",
+       "archive": "mic.export_files",
+       "chart": {
+        "delimiter": ";",
+        "format": "columns",
+        "plots": [
+         {
+          "columns": [
+           "Sagittal Stress x Thickness",
+           "Tangential Stress x Thickness"
+          ],
+          "names": [
+           "Sagittal",
+           "Tangential"
+          ],
+          "title": "Stress x thickness",
+          "y_title": "Stress x thickness (GPa·nm)"
+         },
+         {
+          "columns": [
+           "Sagittal Curvature",
+           "Tangential Curvature"
+          ],
+          "names": [
+           "Sagittal",
+           "Tangential"
+          ],
+          "title": "Curvature",
+          "y_title": "Curvature (1/km)"
+         }
+        ],
+        "x_title": "Time (s)",
+        "x_unit": "s"
+       },
+       "group": "MIC (EZ-Curve)",
+       "key": "mic_export_files",
+       "kind": "files",
+       "label": "Exported files (.csv)",
+       "required": false,
+       "technique": "mic",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.comments",
+       "group": "MIC (EZ-Curve)",
+       "key": "mic_comments",
+       "kind": "textarea",
+       "label": "Comments",
+       "required": false,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.wafer_thickness",
+       "group": "MIC: wafer parameters",
+       "key": "mic_wafer_thickness",
+       "kind": "number",
+       "label": "Thickness",
+       "required": true,
+       "unit": "um",
+       "unit_label": "µm",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.wafer_diameter",
+       "group": "MIC: wafer parameters",
+       "key": "mic_wafer_diameter",
+       "kind": "number",
+       "label": "Diameter",
+       "required": true,
+       "unit": "mm",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.wafer_material",
+       "group": "MIC: wafer parameters",
+       "key": "mic_wafer_material",
+       "kind": "select",
+       "label": "Wafer material",
+       "options": [
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.biaxial_modulus",
+       "group": "MIC: wafer parameters",
+       "key": "mic_biaxial_modulus",
+       "kind": "number",
+       "label": "Biaxial modulus",
+       "required": true,
+       "unit": "GPa",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.initial_bow",
+       "group": "MIC: wafer parameters",
+       "key": "mic_initial_bow",
+       "kind": "number",
+       "label": "Initial bow",
+       "required": true,
+       "unit": "um",
+       "unit_label": "µm",
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.process_noise_variance",
+       "group": "MIC: derivation parameters",
+       "key": "mic_process_noise_variance",
+       "kind": "integer",
+       "label": "Proc. n. variance",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.derivation_method",
+       "group": "MIC: derivation parameters",
+       "key": "mic_derivation_method",
+       "kind": "select",
+       "label": "Method",
+       "options": [
+        "Savitzky-Golay",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.polynomial_order",
+       "group": "MIC: derivation parameters",
+       "key": "mic_polynomial_order",
+       "kind": "integer",
+       "label": "Polynomial order",
+       "min": 1,
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.window_length",
+       "group": "MIC: derivation parameters",
+       "key": "mic_window_length",
+       "kind": "integer",
+       "label": "Window length",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.filter_points",
+       "group": "MIC: measurement filtering",
+       "key": "mic_filter_points",
+       "kind": "integer",
+       "label": "Number of points",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.filter_method",
+       "group": "MIC: measurement filtering",
+       "key": "mic_filter_method",
+       "kind": "select",
+       "label": "Method",
+       "options": [
+        "Simple",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.filter",
+       "group": "MIC: measurement filtering",
+       "key": "mic_filter",
+       "kind": "select",
+       "label": "Filter",
+       "options": [
+        "No filter",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.decimation_points",
+       "group": "MIC: decimation",
+       "key": "mic_decimation_points",
+       "kind": "integer",
+       "label": "Number of points",
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": "mic.settings.decimation_method",
+       "group": "MIC: decimation",
+       "key": "mic_decimation_method",
+       "kind": "select",
+       "label": "Method",
+       "options": [
+        "None",
+        "other"
+       ],
+       "required": true,
+       "visible_if": {
+        "equals": true,
+        "key": "mic"
+       }
+      },
+      {
+       "archive": null,
+       "group": "SE (CompleteEASE)",
+       "key": "se",
+       "kind": "bool",
+       "label": "SE (CompleteEASE) used",
+       "required": false
+      },
+      {
+       "accept": ".SE,.iSE",
+       "archive": "se.native_files",
+       "chart": null,
+       "group": "SE (CompleteEASE)",
+       "key": "se_native_files",
+       "kind": "files",
+       "label": "Native files (.SE, .iSE)",
+       "required": false,
+       "technique": "se",
+       "visible_if": {
+        "equals": true,
+        "key": "se"
+       }
+      },
+      {
+       "accept": ".dat",
+       "archive": "se.export_files",
+       "chart": {
+        "format": "woollam",
+        "plots": [
+         {
+          "name": "Psi",
+          "prefix": "Psi",
+          "title": "SE Psi",
+          "y_title": "Psi (°)"
+         },
+         {
+          "name": "Delta",
+          "prefix": "Delta",
+          "title": "SE Delta",
+          "y_title": "Delta (°)"
+         }
+        ],
+        "x_title": "Wavelength (nm)",
+        "x_unit": "nm"
+       },
+       "group": "SE (CompleteEASE)",
+       "key": "se_export_files",
+       "kind": "files",
+       "label": "Exported data (.dat)",
+       "required": false,
+       "technique": "se",
+       "visible_if": {
+        "equals": true,
+        "key": "se"
+       }
+      },
+      {
+       "archive": "se.comments",
+       "group": "SE (CompleteEASE)",
+       "key": "se_comments",
+       "kind": "textarea",
+       "label": "Comments",
+       "required": false,
+       "visible_if": {
+        "equals": true,
+        "key": "se"
+       }
+      },
+      {
+       "archive": null,
+       "group": "LA-EDS (RSX1000)",
+       "key": "la_eds",
+       "kind": "bool",
+       "label": "LA-EDS (RSX1000) used",
+       "required": false
+      },
+      {
+       "accept": ".sp0",
+       "archive": "la_eds.sp0_files",
+       "chart": {
+        "format": "sp0",
+        "plots": [
+         {
+          "columns": null,
+          "name": "Counts",
+          "title": "LA-EDS spectrum",
+          "y_title": "Intensity (counts)"
+         }
+        ],
+        "x_title": "Energy (keV)",
+        "x_unit": "keV"
+       },
+       "group": "LA-EDS (RSX1000)",
+       "key": "la_eds_sp0_files",
+       "kind": "files",
+       "label": "Spectra (.sp0)",
+       "required": false,
+       "technique": "la_eds",
+       "visible_if": {
+        "equals": true,
+        "key": "la_eds"
+       }
+      },
+      {
+       "archive": "la_eds.energy_offset",
+       "group": "LA-EDS (RSX1000)",
+       "key": "la_eds_energy_offset",
+       "kind": "number",
+       "label": "Energy offset E0",
+       "required": false,
+       "unit": "eV",
+       "visible_if": {
+        "equals": true,
+        "key": "la_eds"
+       }
+      },
+      {
+       "archive": "la_eds.energy_per_channel",
+       "group": "LA-EDS (RSX1000)",
+       "key": "la_eds_energy_per_channel",
+       "kind": "number",
+       "label": "Energy per channel",
+       "required": false,
+       "unit": "eV",
+       "visible_if": {
+        "equals": true,
+        "key": "la_eds"
+       }
+      },
+      {
+       "archive": "la_eds.comments",
+       "group": "LA-EDS (RSX1000)",
+       "key": "la_eds_comments",
+       "kind": "textarea",
+       "label": "Comments",
+       "required": false,
+       "visible_if": {
+        "equals": true,
+        "key": "la_eds"
+       }
+      },
+      {
+       "archive": null,
+       "group": "OES",
+       "key": "oes",
+       "kind": "bool",
+       "label": "OES used",
+       "required": false
+      },
+      {
+       "accept": "",
+       "archive": "oes.files",
+       "chart": null,
+       "group": "OES",
+       "key": "oes_files",
+       "kind": "files",
+       "label": "Data files",
+       "required": false,
+       "technique": "oes",
+       "visible_if": {
+        "equals": true,
+        "key": "oes"
+       }
+      },
+      {
+       "archive": "oes.comments",
+       "group": "OES",
+       "key": "oes_comments",
+       "kind": "textarea",
+       "label": "Comments",
+       "required": false,
+       "visible_if": {
+        "equals": true,
+        "key": "oes"
+       }
+      },
+      {
+       "archive": null,
+       "group": "SHG",
+       "key": "shg",
+       "kind": "bool",
+       "label": "SHG used",
+       "required": false
+      },
+      {
+       "accept": "",
+       "archive": "shg.files",
+       "chart": null,
+       "group": "SHG",
+       "key": "shg_files",
+       "kind": "files",
+       "label": "Data files",
+       "required": false,
+       "technique": "shg",
+       "visible_if": {
+        "equals": true,
+        "key": "shg"
+       }
+      },
+      {
+       "archive": "shg.comments",
+       "group": "SHG",
+       "key": "shg_comments",
+       "kind": "textarea",
+       "label": "Comments",
+       "required": false,
+       "visible_if": {
+        "equals": true,
+        "key": "shg"
+       }
+      }
+     ],
+     "intro": "Add a measurement, choose the sample and the process steps it was taken during, then tick the techniques you used. Their data files can be added now or later, e.g. once they are collected from the other computers: open the saved logbook and add them.",
+     "item_label": "Measurement",
+     "key": "in_situ",
+     "kind": "list",
+     "min_items": 0,
+     "title": "In-situ techniques"
+    },
+    {
+     "fields": [
+      {
+       "accept": ".txt",
+       "archive": "system_logfiles",
+       "key": "system_logfiles",
+       "kind": "files",
+       "label": "SPS logfiles (.txt)",
        "required": false
       }
      ],
-     "key": "comments",
+     "intro": "The logfiles of the run, exported as .txt from the SPS software. Optional, and can be added later.",
+     "key": "logfiles",
      "kind": "object",
-     "title": "General comments"
+     "title": "System logfiles"
     }
    ],
    "systems": [

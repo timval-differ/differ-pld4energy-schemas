@@ -83,6 +83,16 @@ def test_one_schema_file_per_plugin(schemas):
     assert sorted(schemas.files) == sorted([OWN, NMP, EDS, LAEDS])
 
 
+def test_schema_files_are_pure_ascii(schemas):
+    """
+    NOMAD opens archive files with the server's default encoding (cp1252 on
+    Windows): UTF-8 text such as the carrier '1 cm² sub plate' would not read
+    back as the same enum value.
+    """
+    for path, text in schemas.files.items():
+        assert text.isascii(), path
+
+
 def test_schemas_rely_only_on_nomad_and_each_other(schemas):
     for path, text in schemas.files.items():
         # Plugins may be named only in prose and in the schema files' names.

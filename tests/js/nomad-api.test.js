@@ -98,6 +98,18 @@ describe('NOMAD API', () => {
     assert.equal(options.body, '{"data":{}}');
   });
 
+  test('archive files are pure ASCII, so NOMAD reads them in any encoding', async () => {
+    // NOMAD opens archive files with the server's default encoding (cp1252 on
+    // Windows): UTF-8 "²" would arrive as "Â²" and fail the carrier's enum.
+    answer(200, '{"processing": {}}');
+    const archive = {data: {substrate_carrier: '1 cm² sub plate', description: 'Grün, 5 µm 😀'}};
+    await putArchive('u1', 'SPS_2026-12-07_1128.archive.json', archive, false);
+    const [{options}] = requests;
+    assert.match(options.body, /^[\x00-\x7f]*$/);
+    assert.ok(options.body.includes('1 cm\\u00b2 sub plate'));
+    assert.deepEqual(JSON.parse(options.body), archive);
+  });
+
   test('a draft that is not there is null; other errors are thrown', async () => {
     answer(404, '{"detail": "not found"}');
     assert.equal(await readNomadDraft('u1', 'pld_drafts/a.draft.json'), null);

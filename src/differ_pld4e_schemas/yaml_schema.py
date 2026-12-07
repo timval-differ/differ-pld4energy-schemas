@@ -316,8 +316,10 @@ def yaml_schemas(packages: list) -> YamlSchemas:
             f'# Oasis with {_distribution(plugin)}. Entries refer to its sections\n'
             f"# as '../upload/raw/{schema_path(plugin)}#<section>'.\n"
         )
+        # Pure ASCII (escapes): NOMAD opens the file with the server's default
+        # encoding, which is not UTF-8 on Windows.
         files[schema_path(plugin)] = header + yaml.safe_dump(
-            {'definitions': definitions}, sort_keys=False, allow_unicode=True, width=88
+            {'definitions': definitions}, sort_keys=False, width=88
         )
 
     locations = {

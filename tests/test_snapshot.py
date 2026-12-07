@@ -538,10 +538,39 @@ def test_archives_keep_their_format():
         assert data['name'] == long_name and data['text'] == 'Ångström – 10 µm'
         assert data['values'][0] == VALUE and data['values'][2] == float('inf')
         assert data['values'][1] != data['values'][1]  # NaN
+    # Pure ASCII: NOMAD opens archive files with the server's default encoding
+    # (cp1252 on Windows), which would garble UTF-8 text.
+    assert files['a.archive.yaml'].isascii() and files['b.archive.json'].isascii()
     # A YAML archive stays YAML, with long values on one line.
     assert files['a.archive.yaml'].decode().count('\n') == len(
-        yaml.safe_dump(a, width=float('inf'), allow_unicode=True).splitlines()
+        yaml.safe_dump(a, width=float('inf')).splitlines()
     )
+
+
+def test_archives_are_ascii_after_their_references_are_rewritten():
+    """
+    References are matched with the file names as they are, so the archives
+    are made ASCII last: also those without data, which are copied as they are.
+    """
+    target = f'{INTERNAL}Grün.archive.json#/data'
+    uploads = Uploads(
+        {
+            UPLOAD: {
+                'run.archive.json': _archive(target=target),
+                'Grün.archive.json': _archive(name='Grün'),
+                'notes.archive.yaml': '# Ångström\nmetadata:\n  comment: 10 µm\n',
+                'notes.archive.json': '{"metadata": {"comment": "10 µm 😀"}}',
+            }
+        }
+    )
+    files = build_snapshot(UPLOAD, uploads)
+    assert all(files[path].isascii() for path in files if '.archive.' in path)
+    assert _data(files, 'run.archive.json') == {'target': target}
+    assert _data(files, 'Grün.archive.json') == {'name': 'Grün'}
+    notes = yaml.safe_load(files['notes.archive.yaml'])
+    assert notes == {'metadata': {'comment': '10 µm'}}
+    notes = json.loads(files['notes.archive.json'])
+    assert notes == {'metadata': {'comment': '10 µm 😀'}}
 
 
 def test_nomad_sections_named_by_a_plugin_module_get_nomads_name():

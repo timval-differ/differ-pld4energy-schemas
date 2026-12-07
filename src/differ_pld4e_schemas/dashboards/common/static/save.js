@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * The save page and saving a logbook: uploading its files, building the
  * archive files on the server, and the save log.
@@ -92,12 +93,12 @@ export function updateSaveState() {
   }
   const noUpload = !formUpload() && !app.draft && !app.upload;
   const reason = !app.user ? 'Log in to NOMAD first' : (noUpload ? 'Choose an upload' : '');
-  const save = document.getElementById('btn-save');
+  const save = /** @type {HTMLButtonElement | null} */ (document.getElementById('btn-save'));
   if (save) {
     save.disabled = app.saving || Boolean(app.errors.length) || Boolean(reason);
     save.title = reason;
   }
-  const draft = document.getElementById('btn-save-draft');
+  const draft = /** @type {HTMLButtonElement | null} */ (document.getElementById('btn-save-draft'));
   if (draft) {
     const draftErrors = validateDraft(app.form);
     draft.disabled = app.saving || Boolean(reason) || Boolean(draftErrors.length);

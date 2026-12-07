@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * The page's state: the one `app` object every module reads and changes, the
  * rules bound to it (rules.js), and small helpers over it.

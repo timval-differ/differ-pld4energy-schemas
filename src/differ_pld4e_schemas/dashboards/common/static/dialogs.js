@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * The page's own dialogs (the sandboxed frame ignores window.confirm), and
  * starting, opening and adding logbooks, recipes, targets and substrates.

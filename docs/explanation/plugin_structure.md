@@ -207,10 +207,12 @@ Rules for the scripts:
 - The page's modules (`app.js` to `report.js` above) share the state in
   `state.js` and import each other in cycles. That is safe because nothing but
   declarations runs when they load; keep it so (no top-level code that calls
-  into another page module). The other modules have no state of their own; they get
-  what they need as arguments (see `renderFileCharts`).
-- A file is type-checked once it starts with `// @ts-check` (all but the
-  page's modules so far), using JSDoc types.
+  into another page module; `tests/js/modules.test.js` loads each one first to
+  check). The other modules have no state of their own; they get what they
+  need as arguments (see `renderFileCharts`).
+- A file is type-checked once it starts with `// @ts-check` (all of them now),
+  using JSDoc types; where the type of a DOM element is not known, a JSDoc
+  cast names it, e.g. `/** @type {HTMLButtonElement} */ (el)`.
 - NOMAD shows the dashboard in a sandboxed frame without `allow-modals`:
   `window.confirm/alert/prompt/print` do nothing, so the page has its own
   dialogs and makes PDFs itself (a test enforces this).

@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * The logbook as a PDF report (pdf.js). Only the fields that apply and are
  * filled in are listed, like in the saved logbook.

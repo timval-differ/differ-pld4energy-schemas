@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * The page around the fields: problems and navigation, the start page, and the
  * sections, lists and steps of the form.
@@ -88,7 +89,7 @@ export function refresh() {
   for (const grid of grids) {
     if (grid.fieldset) grid.fieldset.hidden = [...grid.children].every((c) => c.hidden);
   }
-  for (const box of document.querySelectorAll('[data-list-errors]')) {
+  for (const box of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-list-errors]'))) {
     const key = box.getAttribute('data-list-errors');
     const messages = app.errors.filter((e) => e.path === key).map((e) => e.message);
     box.hidden = !messages.length || !sectionShown(key);
@@ -179,7 +180,7 @@ function renderNav() {
   nav.replaceChildren(...items);
   const keys = navSections().map((s) => s.key);
   const position = keys.indexOf(app.current);
-  document.getElementById('btn-prev').disabled = position <= 0;
+  /** @type {HTMLButtonElement} */ (document.getElementById('btn-prev')).disabled = position <= 0;
   const next = document.getElementById('btn-next');
   next.hidden = position >= keys.length - 1;
 }
@@ -198,9 +199,12 @@ export function go(key, focusPath) {
     const target = document.querySelector(`[data-path="${focusPath}"]`);
     if (target) {
       const item = target.closest('.item-card');
-      if (item && item.classList.contains('collapsed')) item.querySelector('.item-header').click();
+      if (item && item.classList.contains('collapsed')) {
+        const header = /** @type {HTMLElement} */ (item.querySelector('.item-header'));
+        header.click();
+      }
       target.scrollIntoView({block: 'center'});
-      const input = target.querySelector('input, select, textarea');
+      const input = /** @type {HTMLElement | null} */ (target.querySelector('input, select, textarea'));
       if (input) input.focus();
     }
   }

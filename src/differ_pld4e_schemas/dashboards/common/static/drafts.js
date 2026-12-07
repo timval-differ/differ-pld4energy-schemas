@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * Drafts: the form kept in this browser as a safeguard, and drafts kept as
  * plain files in NOMAD.

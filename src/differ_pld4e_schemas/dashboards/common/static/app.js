@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * Logbook dashboard (PLD logbook, sputter logbook).
  *
@@ -45,7 +46,7 @@ async function init() {
   document.getElementById('btn-next').addEventListener('click', () => step(1));
   document.getElementById('dialog-cancel').addEventListener('click', closeDialog);
   document.getElementById('dialog').addEventListener('click', (e) => {
-    if (e.target.id === 'dialog') closeDialog();
+    if (/** @type {HTMLElement} */ (e.target).id === 'dialog') closeDialog();
   });
 
   try {

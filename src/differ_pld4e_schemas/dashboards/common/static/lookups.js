@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * What the page looks up in NOMAD: the user, entries, the target and substrate
  * database, references and uploads.
@@ -53,7 +54,7 @@ export async function searchEntries(qualifiedNames, required, {owner = 'visible'
  * against an old form definition.
  */
 export function checkServerVersion() {
-  const meta = document.querySelector('meta[name="script-version"]');
+  const meta = /** @type {HTMLMetaElement | null} */ (document.querySelector('meta[name="script-version"]'));
   const page = meta && meta.content;
   if (!page || page.startsWith('{{') || page === app.spec.script_version) return true;
   showBanner('The dashboard was updated, but NOMAD still runs the previous version of it. '

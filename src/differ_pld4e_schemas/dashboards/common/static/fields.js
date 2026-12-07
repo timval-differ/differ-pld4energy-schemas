@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * The controls of the form's fields: inputs, choices, repeating rows, files
  * with thumbnails, step choices and sample masks.

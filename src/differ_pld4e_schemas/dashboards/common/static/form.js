@@ -1,3 +1,4 @@
+// @ts-check
 /*
  * The form being filled in: new and upgraded forms, list items, sample masks,
  * and what happens on every change.

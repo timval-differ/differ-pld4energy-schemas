@@ -41,8 +41,8 @@ describe('reading LA-EDS .sp0 spectra (as laeds_tools.parsers.sp0_reader)', () =
     assert.equal(Math.max(...counts), 32441);
     assert.equal(counts.indexOf(32441), 351);
     assert.equal(energy[0], 0);
-    assert.equal(energy[351], 1.755);
-    assert.equal(energy[4095], 20.475);
+    assert.ok(Math.abs(energy[351] - 1.755) < 1e-12);
+    assert.ok(Math.abs(energy[4095] - 20.475) < 1e-12);
   });
 
   test('a calibration offset, or the gain as eV per Channel', () => {

@@ -7,8 +7,13 @@ from nomad.datamodel import EntryArchive, EntryMetadata
 from structlog.testing import CapturingLogger
 
 import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
-from differ_pld4e_schemas.pld_deposition import SAPLDHeatingStep, SAPLDStep
-from differ_pld4e_schemas.sample import Layer, SampleInRun, SubstrateType
+from differ_pld4e_schemas.pld_deposition import (
+    SAPLDHeatingStep,
+    SAPLDLogbook,
+    SAPLDStep,
+)
+from differ_pld4e_schemas.recipes import RecipeLoader
+from differ_pld4e_schemas.sample import Layer, Sample, SampleInRun, SubstrateType
 from differ_pld4e_schemas.sps_deposition import (
     CARRIERS,
     FIXED_STAGE,
@@ -27,6 +32,7 @@ INCH = 0.0254
 TA = SputterTarget(material='Ta', diameter=2 * INCH)
 TI = SputterTarget(material='Ti', diameter=2 * INCH)
 SI = SubstrateType(material='Si', size='4"')
+START = '2026-10-22T09:20:00+02:00'
 SPS_STEPS = (SPSPreSputteringStep, SPSHeatingStep, SPSSputteringStep, SPSCoolDownStep)
 
 
@@ -192,6 +198,57 @@ def test_new_samples_get_sps_ids_and_names():
     sample = logbook.samples[0]
     assert sample.sample_id == 'SPS_2026-10-22_09:15_S01'
     assert sample.name == 'Si_Ta-50nm_Ti-10nm'
+
+
+# Load recipe
+
+
+def test_recipe_is_copied_onto_the_samples_of_the_run():
+    old_sample, new_sample = Sample(sample_id='old'), Sample(sample_id='new')
+    recipe = SPSLogbook(
+        name='Ta-Ti multilayer',
+        targets=[SelectedSputterTarget(target_number=1, target=TA)],
+        steps=[
+            SPSPreSputteringStep(target=TA, start_time=START, end_time=START),
+            SPSSputteringStep(samples=[old_sample], target=TA, comment='run 1'),
+        ],
+    )
+    logbook = SPSLogbook(
+        samples=[SampleInRun(reference=new_sample)],
+        load_recipe=RecipeLoader(recipe=recipe, apply_recipe=True),
+    )
+    _normalize(logbook)
+    assert [type(step) for step in logbook.steps] == [
+        SPSPreSputteringStep,
+        SPSSputteringStep,
+    ]
+    assert logbook.steps[1].samples == [new_sample]
+    assert recipe.steps[1].samples == [old_sample]
+    # What happened in that run is not copied.
+    assert logbook.steps[0].start_time is None
+    assert logbook.steps[1].comment is None
+    assert logbook.targets[0].target_number == 1
+    assert logbook.steps[1].target_number == 1
+    assert logbook.load_recipe.apply_recipe is False
+    assert logbook.load_recipe.applied_recipe == 'Ta-Ti multilayer'
+
+
+def test_recipe_loader_keeps_its_qualified_name():
+    # Moved from pld_deposition to recipes: saved logbooks name it like this.
+    assert RecipeLoader.m_def.qualified_name() == (
+        'differ_pld4e_schemas.schema_packages.schema_package.RecipeLoader'
+    )
+
+
+def test_pld_recipe_is_rejected():
+    logbook = SPSLogbook(
+        load_recipe=RecipeLoader(
+            recipe=SAPLDLogbook(steps=[SAPLDHeatingStep()]), apply_recipe=True
+        )
+    )
+    _, records = _normalize(logbook)
+    assert not logbook.steps
+    assert any(level == 'error' for level, _ in records)
 
 
 # Example entry

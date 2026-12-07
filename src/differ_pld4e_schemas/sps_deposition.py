@@ -2,7 +2,8 @@
 Logbook of a run in the SPS sputter system. Like the PLD logbooks, a run starts
 from its samples (`SampleRun`), takes its targets from the target database
 (`SputterTarget`) and lists its process steps: pre-sputtering, heating,
-sputtering and cool-down, repeated as needed for multilayers.
+sputtering and cool-down, repeated as needed for multilayers. The SPS shares
+its chamber with the PLDs, so its in-situ measurements are the same.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from typing import TYPE_CHECKING
 from nomad.datamodel.data import ArchiveSection, EntryData
 from nomad.datamodel.metainfo.annotations import ELNAnnotation, ELNComponentEnum
 from nomad.datamodel.metainfo.basesections import SystemComponent
+from nomad.datamodel.metainfo.plot import PlotSection
 from nomad.metainfo import MEnum, Quantity, Reference, Section, SubSection
 from nomad_material_processing.vapor_deposition.pvd.general import (
     PVDEvaporationSource,
@@ -24,20 +26,16 @@ from nomad_material_processing.vapor_deposition.pvd.sputtering import (
 
 from differ_pld4e_schemas import m_package
 from differ_pld4e_schemas.base_sections import RunDetails
-from differ_pld4e_schemas.database import check_database_reference
+from differ_pld4e_schemas.logbook import Logbook, display_order
 from differ_pld4e_schemas.process_steps import (
     CoolDownStep,
     GasProcessStep,
     HeatingStep,
 )
-from differ_pld4e_schemas.references import reference_key
-from differ_pld4e_schemas.references import reference_text as _reference_text
-from differ_pld4e_schemas.references import upload_id_of as _upload_id
 from differ_pld4e_schemas.sample import (
     Sample,
     SampleInRun,
     SampleRun,
-    _resolvable,
     resolved,
 )
 from differ_pld4e_schemas.stages import HeaterStagePosition
@@ -284,14 +282,30 @@ class SPSCoolDownStep(CoolDownStep, SPSStep):
     m_def = Section(label='Cool-down step')
 
 
-class SPSLogbook(SampleRun, RunDetails, SputterDeposition, EntryData):
+class SPSLogbook(
+    Logbook, SampleRun, RunDetails, SputterDeposition, PlotSection, EntryData
+):
     """
     Electronic lab notebook of one run in the SPS sputter system. A run starts
     with the samples it makes or processes (`samples`). Use `description` for
-    general comments.
+    comments.
     """
 
-    m_def = Section(label='SPS Logbook')
+    m_def = Section(
+        label='SPS Logbook',
+        a_display=display_order(
+            [
+                'substrate_carrier',
+                'mask_used',
+                'mask_type',
+                'base_pressure',
+                'system_logfiles',
+            ],
+            ['targets', 'load_recipe', 'in_situ_measurements'],
+        ),
+    )
+    target_positions = TARGET_POSITIONS
+    target_copies = ('material', 'diameter')
     pvd_system = Quantity(
         type=str,
         default=SPS,
@@ -311,100 +325,32 @@ class SPSLogbook(SampleRun, RunDetails, SputterDeposition, EntryData):
         description='The mask used on the fixed stage.',
         a_eln=ELNAnnotation(component=ELNComponentEnum.StringEditQuantity),
     )
-    base_pressure = Quantity(
-        type=float,
-        unit='Pa',
-        description='Pressure of the main chamber before the run.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mbar'
-        ),
-    )
     # Declared here: the native `samples` of the process would win over
     # those of `SampleRun`.
     samples = SubSection(section_def=SampleInRun, repeats=True)
     targets = SubSection(section_def=SelectedSputterTarget, repeats=True)
     steps = SubSection(section_def=SPSStep, repeats=True)
 
+    def film_step(self) -> type[SputteringStep]:
+        return SputteringStep
+
+    def targeted_step(self) -> type[SputterTargetedStep]:
+        return SputterTargetedStep
+
     def normalize(self, archive: EntryArchive, logger: BoundLogger) -> None:
-        self.default_datetime(archive, logger)
-        # Store the system: NOMAD does not show a default as a value.
-        if not self.m_is_set(self.m_def.all_quantities['pvd_system']):
-            self.pvd_system = SPS
-        self.default_name(self.pvd_system)
         if self.mask_used and self.substrate_carrier != FIXED_STAGE:
             logger.warning('A mask is only used with the fixed stage.')
-        self._normalize_targets(archive, logger)
-        self._normalize_samples(archive, logger, self.pvd_system, self.datetime)
-        self._normalize_step_targets(logger, _upload_id(archive))
         super().normalize(archive, logger)
 
-    def _normalize_targets(self, archive: EntryArchive, logger: BoundLogger) -> None:
-        seen_targets, seen_numbers = set(), set()
-        upload_id = _upload_id(archive)
-        for selected in self.targets or []:
-            target = selected.target
-            if target is None:
-                # Nothing is copied from a target that is no longer selected.
-                selected.material = selected.diameter = None
-            else:
-                check_database_reference(target, archive, logger, 'target')
-                key = reference_key(target, upload_id)
-                name, material, diameter = resolved(
-                    target, 'name', 'material', 'diameter'
-                )
-                if key in seen_targets:
-                    label = name or material or _reference_text(target)
-                    logger.error(f'Target {label} is selected more than once.')
-                seen_targets.add(key)
-                if _resolvable(target):
-                    selected.material, selected.diameter = material, diameter
-                else:
-                    # The copies made before are kept, so the record is not lost.
-                    logger.error(
-                        f'The target {_reference_text(target)} cannot be read: '
-                        'check that its entry exists and that you can see it.'
-                    )
-            number = selected.target_number
-            if number is None:
-                continue
-            if number not in TARGET_POSITIONS:
-                logger.warning(
-                    f'Target number {number} is not a position in the system '
-                    f'({min(TARGET_POSITIONS)} to {max(TARGET_POSITIONS)}).'
-                )
-            elif (
-                selected.diameter is not None
-                and abs(selected.diameter.to('m').magnitude - TARGET_POSITIONS[number])
-                > DIAMETER_TOLERANCE
-            ):
-                logger.warning(
-                    f'Target {number} takes {TARGET_POSITIONS[number] / INCH:g}" '
-                    f'targets, but {selected.material or "the target"} is '
-                    f'{_diameter_text(selected.diameter)}.'
-                )
-            if number in seen_numbers:
-                logger.warning(f'Target number {number} is used twice.')
-            seen_numbers.add(number)
-
-    def _normalize_step_targets(self, logger: BoundLogger, upload_id=None) -> None:
-        selected = [t for t in self.targets or [] if t.target is not None]
-        for step in self.steps or []:
-            if not isinstance(step, SputterTargetedStep):
-                continue
-            if step.target is None and len(selected) == 1:
-                step.target = selected[0].target
-            if step.target is None:
-                step.target_number = None
-                continue
-            key = reference_key(step.target, upload_id)
-            match = next(
-                (t for t in selected if reference_key(t.target, upload_id) == key),
-                None,
+    def check_target_position(self, selected, logger: BoundLogger) -> None:
+        number, diameter = selected.target_number, selected.diameter
+        if (
+            diameter is not None
+            and abs(diameter.to('m').magnitude - TARGET_POSITIONS[number])
+            > DIAMETER_TOLERANCE
+        ):
+            logger.warning(
+                f'Target {number} takes {TARGET_POSITIONS[number] / INCH:g}" '
+                f'targets, but {selected.material or "the target"} is '
+                f'{_diameter_text(diameter)}.'
             )
-            if match is None:
-                logger.warning(
-                    f'Step "{step.name or step.m_def.label}" uses a target that is '
-                    'not selected in the target details.'
-                )
-            step.target_number = match.target_number if match else None
-            step.fill_sources()

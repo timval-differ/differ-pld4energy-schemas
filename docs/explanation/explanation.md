@@ -202,6 +202,18 @@ in its own `SputterPlasma` sub-section. Every sputtering step grows a film on
 the samples ticked in its sample mask (all by default), like an SA-PLD
 deposition.
 
+The SPS shares its chamber with the PLDs, so its logbook has the same in-situ
+measurements (`in_situ_measurements`, one form section defined once in
+`dashboards/common/in_situ.py`), the same system logfiles field and the same
+recipe loader (`recipes.py`). The logfiles are only stored for now; reading
+process data from them is planned. What the two logbooks share is in
+`Logbook` (`logbook.py`), which both list first among their bases: those
+fields and the save logic of the run and its targets. Each logbook only says
+which of its steps use a target and grow a film, its target positions, and what
+is copied from a target entry (manufacturer and purchase date for a PLD
+target; the diameter for a sputter target, which is also checked against its
+position).
+
 The power ramps are noted in the lab per 5 minutes. pint, which converts the
 units, cannot express "per 5 minutes", so they are stored as rates (W/s, shown
 in W/min) and the dashboard converts from W/5 min with a `scale` on the form
@@ -441,7 +453,7 @@ browser ──► NOMAD API (with the user's session)
   logbooks back into a form.
 
 The sputter logbook dashboard (`dashboards/sputter_logbook/`) has its own
-`spec.py`, `rules.py` and `convert.py`, and shares everything else with the PLD
+`spec.py` and `rules.py` (and a `convert.py` with no sections of its own), and shares everything else with the PLD
 logbook in `dashboards/common/`: the same page (`static/`) and FastAPI app
 (`app.py`), the rules (`LogbookRules` in `rules.py`), the conversion of the
 parts every logbook has (`LogbookConverter` in `convert.py`) and the field

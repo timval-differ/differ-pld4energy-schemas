@@ -41,6 +41,7 @@ from differ_pld4e_schemas.dashboards.common.archive import (
     quantity_of,
     to_form_value,
 )
+from differ_pld4e_schemas.dashboards.common.in_situ import in_situ_fields
 from differ_pld4e_schemas.dashboards.common.rules import (
     SKIPPED_TIME,
     step_time_warnings,
@@ -130,7 +131,7 @@ def test_spec_section_archive_paths_exist_in_schema(section_key, section_cls):
 
 
 def test_exported_data_files_have_charts():
-    fields = {f['key']: f for f in spec_module.in_situ_fields()}
+    fields = {f['key']: f for f in in_situ_fields()}
     rheed = fields['rheed_roi_intensity_export_files']['chart']
     assert rheed['delimiter'] is None
     assert rheed['plots'][0]['columns'] is None

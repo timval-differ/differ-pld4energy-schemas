@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING
 
 from nomad.datamodel.data import ArchiveSection, EntryData
 from nomad.datamodel.metainfo.annotations import ELNAnnotation, ELNComponentEnum
-from nomad.datamodel.metainfo.basesections import Process
 from nomad.datamodel.metainfo.plot import PlotSection
 from nomad.metainfo import Datetime, MEnum, Quantity, Reference, Section, SubSection
 from nomad_material_processing.vapor_deposition.pvd.pld import (
@@ -24,12 +23,10 @@ from nomad_material_processing.vapor_deposition.pvd.pld import (
 
 from differ_pld4e_schemas import m_package
 from differ_pld4e_schemas.base_sections import RunDetails
-from differ_pld4e_schemas.database import check_database_reference
 from differ_pld4e_schemas.gas import UHV
-from differ_pld4e_schemas.in_situ import InSituTechniques
 from differ_pld4e_schemas.laser import LaserCalibration, LaserParameters
+from differ_pld4e_schemas.logbook import Logbook, display_order
 from differ_pld4e_schemas.process_steps import (
-    RUN_SPECIFIC,
     CoolDownStep,
     GasProcessStep,
     HeatingStep,
@@ -46,15 +43,12 @@ from differ_pld4e_schemas.process_steps import (
 from differ_pld4e_schemas.process_steps import (
     temperature_quantity as _temperature,
 )
-from differ_pld4e_schemas.references import copy_section as _copy
 from differ_pld4e_schemas.references import reference_key as _reference_key
-from differ_pld4e_schemas.references import reference_text as _reference_text
 from differ_pld4e_schemas.references import upload_id_of as _upload_id
 from differ_pld4e_schemas.sample import (
     Sample,
     SampleInRun,
     SampleRun,
-    _resolvable,
     resolved,
 )
 from differ_pld4e_schemas.stages import (
@@ -127,47 +121,6 @@ class SelectedTarget(ArchiveSection):
     )
     purchase_date = Quantity(
         type=Datetime, description='Read-only: copied from the target entry on save.'
-    )
-
-
-class RecipeLoader(ArchiveSection):
-    """
-    Reproduce the process steps of an earlier run on the samples of this run.
-    Select the recipe (and optionally one sample), tick `apply_recipe` and save:
-    the steps of the recipe are appended to the steps of this logbook and its
-    deposition steps are linked to the samples. Laser details, samples and
-    in-situ data of the recipe are not copied.
-    """
-
-    m_def = Section(label='Load recipe')
-    recipe = Quantity(
-        type=Reference(Process.m_def),
-        description="""
-        An earlier logbook of the same PLD system (an SA-PLD recipe can only be
-        applied to an SA-PLD logbook, an LA-PLD recipe to an LA-PLD logbook).
-        """,
-        a_eln=ELNAnnotation(component=ELNComponentEnum.ReferenceEditQuantity),
-    )
-    sample = Quantity(
-        type=Reference(Sample.m_def),
-        description="""
-        Sample the copied deposition steps are linked to. If empty, all samples
-        of this logbook are used.
-        """,
-        a_eln=ELNAnnotation(component=ELNComponentEnum.ReferenceEditQuantity),
-    )
-    apply_recipe = Quantity(
-        type=bool,
-        default=False,
-        description="""
-        Tick and save to copy the recipe steps. It is unticked again after the
-        copy, so a later save does not copy the steps a second time.
-        """,
-        a_eln=ELNAnnotation(component=ELNComponentEnum.BoolEditQuantity),
-    )
-    applied_recipe = Quantity(
-        type=str,
-        description='Read-only: name of the last recipe that was applied.',
     )
 
 
@@ -505,44 +458,26 @@ class DepositionSummary(ArchiveSection):
         )
 
 
-class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, EntryData):
+class PLDLogbook(
+    Logbook, SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, EntryData
+):
     """
     Electronic lab notebook of one PLD run. Use SA-PLD or LA-PLD logbook. A run
     starts with the samples it makes or processes (`samples`).
     """
 
     m_def = Section()
+    target_positions = TARGET_NUMBERS
+    target_copies = ('material', 'manufacturer', 'purchase_date')
     pvd_system = Quantity(
         type=str,
         description='Read-only: fixed by the logbook type (SA-PLD or LA-PLD).',
-    )
-    base_pressure = Quantity(
-        type=float,
-        unit='Pa',
-        description='System base pressure.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mbar'
-        ),
     )
     # Declared here: the native `samples` of the process would win over
     # those of `SampleRun`.
     samples = SubSection(section_def=SampleInRun, repeats=True)
     laser_details = SubSection(section_def=LaserCalibration)
     targets = SubSection(section_def=SelectedTarget, repeats=True)
-    load_recipe = SubSection(section_def=RecipeLoader)
-    in_situ_measurements = SubSection(
-        section_def=InSituTechniques,
-        repeats=True,
-        description='In-situ measurements of the run, each on one sample during '
-        'one or more process steps.',
-    )
-    system_logfiles = Quantity(
-        type=str,
-        shape=['*'],
-        description='Logfiles of the run exported from the TSST software (.txt).',
-        a_browser={'adaptor': 'RawFileAdaptor'},
-        a_eln=ELNAnnotation(component=ELNComponentEnum.FileEditQuantity),
-    )
     deposition_summary = SubSection(
         section_def=DepositionSummary,
         repeats=True,
@@ -550,134 +485,17 @@ class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, Entr
         'remade on save, for the PLD runs search app.',
     )
 
+    def film_step(self) -> type[PLDDepositionStep]:
+        return PLDDepositionStep
+
+    def targeted_step(self) -> type[TargetedStep]:
+        return TargetedStep
+
     def normalize(self, archive: EntryArchive, logger: BoundLogger) -> None:
-        self.default_datetime(archive, logger)
-        # Store the system: NOMAD does not show a default as a value.
-        pvd_system = self.m_def.all_quantities['pvd_system']
-        if not self.m_is_set(pvd_system) and pvd_system.default is not None:
-            self.pvd_system = pvd_system.default
         if self.laser_details is None:
             self.laser_details = LaserCalibration()
-        self.default_name(self.pvd_system)
-        self._normalize_targets(archive, logger)
-        self._normalize_samples(archive, logger, self.pvd_system, self.datetime)
-        self._apply_recipe(logger)
-        self._normalize_step_targets(logger, _upload_id(archive))
         super().normalize(archive, logger)
         self._summarize_depositions(_upload_id(archive))
-        # The figures of the in-situ measurements (normalized before the
-        # logbook), so that they show on the entry's overview.
-        measurements = self.in_situ_measurements or []
-        self.figures = [
-            figure
-            for number, measurement in enumerate(measurements, 1)
-            for figure in measurement.technique_figures(
-                f'Measurement {number}: ' if len(measurements) > 1 else ''
-            )
-        ]
-
-    def _normalize_targets(self, archive: EntryArchive, logger: BoundLogger) -> None:
-        seen_targets, seen_numbers = set(), set()
-        upload_id = _upload_id(archive)
-        for selected in self.targets or []:
-            target = selected.target
-            if target is None:
-                # Nothing is copied from a target that is no longer selected.
-                selected.material = selected.manufacturer = None
-                selected.purchase_date = None
-            else:
-                check_database_reference(target, archive, logger, 'target')
-                key = _reference_key(target, upload_id)
-                name, material, manufacturer, purchase_date = resolved(
-                    target, 'name', 'material', 'manufacturer', 'purchase_date'
-                )
-                if key in seen_targets:
-                    label = name or material or _reference_text(target)
-                    logger.error(f'Target {label} is selected more than once.')
-                seen_targets.add(key)
-                if _resolvable(target):
-                    selected.material = material
-                    selected.manufacturer = manufacturer
-                    selected.purchase_date = purchase_date
-                else:
-                    # The copies made before are kept, so the record is not lost.
-                    logger.error(
-                        f'The target {_reference_text(target)} cannot be read: '
-                        'check that its entry exists and that you can see it.'
-                    )
-            if selected.target_number is not None:
-                if selected.target_number not in TARGET_NUMBERS:
-                    logger.warning(
-                        f'Target number {selected.target_number} is not a position '
-                        f'in the system ({TARGET_NUMBERS[0]} to {TARGET_NUMBERS[-1]}).'
-                    )
-                if selected.target_number in seen_numbers:
-                    logger.warning(
-                        f'Target number {selected.target_number} is used twice.'
-                    )
-                seen_numbers.add(selected.target_number)
-
-    def _apply_recipe(self, logger: BoundLogger) -> None:
-        loader = self.load_recipe
-        if loader is None or not loader.apply_recipe:
-            return
-        loader.apply_recipe = False
-        if 'steps' not in self.m_def.all_sub_sections:
-            return
-        recipe = loader.recipe
-        if recipe is None:
-            logger.error('Select a recipe before applying it.')
-            return
-        if not _resolvable(recipe):
-            logger.error('The recipe cannot be read: check that its entry exists.')
-            return
-        if not isinstance(recipe, type(self)):
-            logger.error(
-                f'The recipe is from {recipe.m_def.name}, not from {self.m_def.name}.'
-            )
-            return
-        if loader.sample is not None:
-            samples = [loader.sample]
-        else:
-            samples = [item.reference for item in self.samples or [] if item.reference]
-        sub_sections = self.m_def.all_sub_sections
-        if not self.targets:
-            for selected in recipe.targets or []:
-                self.m_add_sub_section(sub_sections['targets'], _copy(selected))
-        for step in recipe.steps or []:
-            # Not what happened in that run: its times, comments and read-outs.
-            copied = _copy(step, RUN_SPECIFIC)
-            # A duration from the run's start and end time goes with them; one
-            # entered without times (a planned duration) is part of the recipe.
-            if step.start_time is not None and step.end_time is not None:
-                copied.duration = None
-            if isinstance(copied, PLDDepositionStep):
-                copied.samples = samples or None
-            self.m_add_sub_section(sub_sections['steps'], copied)
-        loader.applied_recipe = recipe.name or recipe.lab_id or 'unnamed recipe'
-
-    def _normalize_step_targets(self, logger: BoundLogger, upload_id=None) -> None:
-        selected = [t for t in self.targets or [] if t.target is not None]
-        for step in getattr(self, 'steps', None) or []:
-            if not isinstance(step, TargetedStep):
-                continue
-            if step.target is None and len(selected) == 1:
-                step.target = selected[0].target
-            if step.target is None:
-                step.target_number = None
-                continue
-            key = _reference_key(step.target, upload_id)
-            match = next(
-                (t for t in selected if _reference_key(t.target, upload_id) == key),
-                None,
-            )
-            if match is None:
-                logger.warning(
-                    f'Step "{step.name or step.m_def.label}" uses a target that is '
-                    'not selected in the target details.'
-                )
-            step.target_number = match.target_number if match else None
-            step.fill_sources()
 
     def _summarize_depositions(self, upload_id=None) -> None:
         """Remakes `deposition_summary` from the deposition steps."""
@@ -698,10 +516,24 @@ class PLDLogbook(SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, Entr
         ]
 
 
+_PLD_SUB_SECTIONS = [
+    'laser_details',
+    'targets',
+    'load_recipe',
+    'in_situ_measurements',
+    'deposition_summary',
+]
+
+
 class SAPLDLogbook(PLDLogbook):
     """Electronic lab notebook of an SA-PLD run."""
 
-    m_def = Section(label='SA-PLD Logbook')
+    m_def = Section(
+        label='SA-PLD Logbook',
+        a_display=display_order(
+            ['base_pressure', 'system_logfiles', 'substrate_carrier'], _PLD_SUB_SECTIONS
+        ),
+    )
     pvd_system = Quantity(
         type=str,
         default='SA-PLD',
@@ -717,7 +549,18 @@ class SAPLDLogbook(PLDLogbook):
 class LAPLDLogbook(PLDLogbook):
     """Electronic lab notebook of an LA-PLD run."""
 
-    m_def = Section(label='LA-PLD Logbook')
+    m_def = Section(
+        label='LA-PLD Logbook',
+        a_display=display_order(
+            [
+                'base_pressure',
+                'system_logfiles',
+                'substrate_carrier',
+                'particle_reduction_plate',
+            ],
+            _PLD_SUB_SECTIONS,
+        ),
+    )
     pvd_system = Quantity(
         type=str,
         default='LA-PLD',

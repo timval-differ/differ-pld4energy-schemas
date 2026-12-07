@@ -17,13 +17,14 @@ from structlog.testing import CapturingLogger
 
 from differ_pld4e_schemas.gas import BackgroundGas
 from differ_pld4e_schemas.pld_deposition import (
-    RecipeLoader,
+    LAPLDLogbook,
     SAPLDDepositionStep,
     SAPLDHeatingStep,
     SAPLDLogbook,
     SelectedTarget,
 )
 from differ_pld4e_schemas.process_steps import RUN_SPECIFIC
+from differ_pld4e_schemas.recipes import RecipeLoader
 from differ_pld4e_schemas.references import copy_section, reference_key
 from differ_pld4e_schemas.sps_deposition import SelectedSputterTarget, SPSLogbook
 from differ_pld4e_schemas.target import PLDTarget
@@ -222,10 +223,12 @@ def test_dashboard_recipe_drops_the_same_values():
     assert recipe['steps'][0]['gas_O2_flow_setpoint'] == pytest.approx(5)
 
 
-def test_sputter_logbook_says_it_does_not_record_the_recipe():
-    data = {**sputter.FORM, 'recipe': '../uploads/u/archive/r#/data'}
-    result = sputter.form_to_files(data, sputter.SPEC)
-    assert [w['path'] for w in result['warnings']] == ['recipe']
+def test_sputter_logbook_records_the_recipe():
+    recipe = '../uploads/u/archive/r#/data'
+    result = sputter.form_to_files({**sputter.FORM, 'recipe': recipe}, sputter.SPEC)
+    assert result['warnings'] == []
+    logbook = result['files'][-1]['archive']['data']
+    assert logbook['load_recipe'] == {'recipe': recipe}
 
 
 def test_recipe_does_not_copy_heater_read_outs():
@@ -269,3 +272,16 @@ def test_file_names_in_references_may_be_encoded():
         Proxy('../uploads/U/archive/mainfile/a%20b.archive.json#data')
     )
     assert plain == encoded
+
+
+@pytest.mark.parametrize('logbook', [SAPLDLogbook, LAPLDLogbook, SPSLogbook])
+def test_eln_shows_the_run_first(logbook):
+    # `Logbook`, the first base, would otherwise put its fields before the run.
+    section = logbook.m_def
+    order = section.m_annotations['display'].order
+    names = [*section.all_quantities, *section.all_sub_sections]
+    assert [name for name in order if name not in names] == []
+    assert set(names) <= set(order)
+    assert order[0] == 'operator_name'
+    assert order.index('base_pressure') > order.index('pvd_system')
+    assert order.index('in_situ_measurements') > order.index('samples')

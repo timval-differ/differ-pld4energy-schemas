@@ -1,9 +1,10 @@
 """
 What the PLD and SPS logbooks share besides their samples (`SampleRun`) and
 operator (`RunDetails`): the base pressure, the recipe loader, the in-situ
-measurements and system logfiles, and the save logic around them and around
-the targets. Each logbook names its own steps (`film_step`, `targeted_step`)
-and target details (the class attributes below).
+measurements and system logfiles, and the save logic around them, around the
+targets and around the deposition summary. Each logbook names its own steps
+(`film_step`, `targeted_step`), summary (`summary_section`) and target details
+(the class attributes below).
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ if TYPE_CHECKING:
     from nomad.datamodel.datamodel import EntryArchive
     from structlog.stdlib import BoundLogger
 
-__all__ = ['Logbook', 'display_order', 'm_package']
+__all__ = ['Logbook', 'display_order', 'm_package', 'summary_quantity']
 
 # What NOMAD shows first of every logbook: the run (from `RunDetails` and the
 # native process).
@@ -61,6 +62,16 @@ def display_order(details: list[str], sub_sections: list[str]) -> dict:
             *sub_sections,
         ]
     }
+
+
+def summary_quantity(type_, description, unit=None, display_unit=None) -> Quantity:
+    """A read-only quantity of a deposition summary, filled on save."""
+    return Quantity(
+        type=type_,
+        unit=unit,
+        description=f'Read-only: {description}',
+        a_display={'unit': display_unit} if display_unit else None,
+    )
 
 
 class Logbook(ArchiveSection):
@@ -117,9 +128,17 @@ class Logbook(ArchiveSection):
         # The figures of the in-situ measurements (normalized before the
         # logbook), so that they show on the entry's overview.
         self.figures = in_situ_figures(self.in_situ_measurements)
+        self._summarize_film_steps(upload_id)
 
     def film_step(self) -> type[Any]:
         """The steps that grow a film on their samples (linked by a recipe)."""
+        raise NotImplementedError
+
+    def summary_section(self) -> type[Any]:
+        """
+        The section of `deposition_summary`, which each logbook declares: its
+        `of(step, target_material)` copies the main parameters of one film step.
+        """
         raise NotImplementedError
 
     def targeted_step(self) -> type[Any]:
@@ -171,6 +190,29 @@ class Logbook(ArchiveSection):
             if number in seen_numbers:
                 logger.warning(f'Target number {number} is used twice.')
             seen_numbers.add(number)
+
+    def _summarize_film_steps(self, upload_id=None) -> None:
+        """
+        Remakes `deposition_summary` from the film steps. NOMAD's search only
+        finds quantities of the declared step type, not those of the film step,
+        so the search apps filter on this copy.
+        """
+        # The copy in the target details is kept when a target cannot be read.
+        copied = {
+            reference_key(t.target, upload_id): t.material
+            for t in self.targets or []
+            if t.target is not None
+        }
+        summary = self.summary_section()
+        self.deposition_summary = [
+            summary.of(
+                step,
+                resolved(step.target, 'material')[0]
+                or copied.get(reference_key(step.target, upload_id)),
+            )
+            for step in getattr(self, 'steps', None) or []
+            if isinstance(step, self.film_step())
+        ]
 
     def _normalize_step_targets(self, logger: BoundLogger, upload_id=None) -> None:
         selected = [t for t in self.targets or [] if t.target is not None]

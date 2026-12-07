@@ -1,10 +1,14 @@
-"""Search apps of the PLD lab: runs, samples, targets and substrate types."""
+"""
+Search apps of the PLD lab: PLD and SPS runs, samples, targets and substrate
+types.
+"""
 
 from nomad.config.models.plugins import AppEntryPoint
 
 from differ_pld4e_schemas.apps.inventory import substrates, targets
 from differ_pld4e_schemas.apps.pld_runs import pld_runs
 from differ_pld4e_schemas.apps.samples import samples
+from differ_pld4e_schemas.apps.sps_runs import sps_runs
 
 pld_runs_app = AppEntryPoint(
     name='PLD runs',
@@ -25,4 +29,9 @@ pld_substrates_app = AppEntryPoint(
     name='Substrate types',
     description='Search the substrate types of the PLD lab.',
     app=substrates,
+)
+sps_runs_app = AppEntryPoint(
+    name='SPS runs',
+    description='Search the SPS sputter logbooks.',
+    app=sps_runs,
 )

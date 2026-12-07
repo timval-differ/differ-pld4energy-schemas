@@ -111,9 +111,18 @@ def test_steps_the_form_cannot_hold_stop_the_overwrite():
 def test_sputter_logbook_keeps_values_too():
     stem = sputter.LOGBOOK_FILE
     saved = sputter.form_to_files(sputter.FORM, sputter.SPEC)['files'][-1]
-    existing = {'logbook': {**saved['archive']['data'], 'lab_id': 'kept'}}
+    existing = {
+        'logbook': {
+            **saved['archive']['data'],
+            'lab_id': 'kept',
+            'deposition_summary': [{'step_name': 'old step'}],
+        }
+    }
     files = sputter.form_to_files(sputter.FORM, sputter.SPEC, stem, existing)['files']
-    assert files[-1]['archive']['data']['lab_id'] == 'kept'
+    logbook = files[-1]['archive']['data']
+    assert logbook['lab_id'] == 'kept'
+    # Remade when NOMAD processes the logbook, as for the PLD.
+    assert 'deposition_summary' not in logbook
 
 
 def test_the_api_takes_the_existing_files():

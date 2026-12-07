@@ -26,7 +26,7 @@ from nomad_material_processing.vapor_deposition.pvd.sputtering import (
 
 from differ_pld4e_schemas import m_package
 from differ_pld4e_schemas.base_sections import RunDetails
-from differ_pld4e_schemas.logbook import Logbook, display_order
+from differ_pld4e_schemas.logbook import Logbook, display_order, summary_quantity
 from differ_pld4e_schemas.process_steps import (
     CoolDownStep,
     GasProcessStep,
@@ -282,6 +282,49 @@ class SPSCoolDownStep(CoolDownStep, SPSStep):
     m_def = Section(label='Cool-down step')
 
 
+class SputterSummary(ArchiveSection):
+    """
+    Read-only copy of the main parameters of one sputtering step, made on save
+    for the SPS runs search app (see `Logbook._summarize_film_steps`).
+    """
+
+    m_def = Section(label_quantity='step_name')
+    step_name = summary_quantity(str, 'name of the sputtering step.')
+    target_material = summary_quantity(str, 'material of the target of the step.')
+    target_number = summary_quantity(int, 'target position of the step.')
+    plasma_type = summary_quantity(str, 'DC, RF or DC+RF.')
+    power = summary_quantity(float, 'plasma power.', 'W')
+    voltage = summary_quantity(float, 'plasma voltage (DC).', 'V')
+    current = summary_quantity(float, 'plasma current.', 'A', 'mA')
+    dc_bias = summary_quantity(float, 'DC bias.', 'V')
+    pressure = summary_quantity(float, 'chamber pressure of the step.', 'Pa', 'mbar')
+    atmosphere = summary_quantity(str, 'background gas or UHV.')
+    gases = summary_quantity(str, 'background gases of the step, e.g. Ar+O2.')
+    sputter_time = summary_quantity(float, 'sputter time.', 's', 'minute')
+    heater_rotation = summary_quantity(float, 'rotation of the heater.', 'rpm')
+    film_thickness = summary_quantity(float, 'intended film thickness.', 'm', 'nm')
+
+    @classmethod
+    def of(cls, step: SputteringStep, target_material: str | None):
+        plasma = step.plasma
+        return cls(
+            step_name=step.name or step.m_def.label,
+            target_material=target_material,
+            target_number=step.target_number,
+            plasma_type=plasma.plasma_type if plasma else None,
+            power=plasma.power if plasma else None,
+            voltage=plasma.voltage if plasma else None,
+            current=plasma.current if plasma else None,
+            dc_bias=plasma.dc_bias if plasma else None,
+            pressure=step.pressure,
+            atmosphere=step.atmosphere,
+            gases=step.gas_mixture(),
+            sputter_time=step.sputter_time,
+            heater_rotation=step.heater_rotation,
+            film_thickness=step.film_thickness,
+        )
+
+
 class SPSLogbook(
     Logbook, SampleRun, RunDetails, SputterDeposition, PlotSection, EntryData
 ):
@@ -301,7 +344,7 @@ class SPSLogbook(
                 'base_pressure',
                 'system_logfiles',
             ],
-            ['targets', 'load_recipe', 'in_situ_measurements'],
+            ['targets', 'load_recipe', 'in_situ_measurements', 'deposition_summary'],
         ),
     )
     target_positions = TARGET_POSITIONS
@@ -330,9 +373,18 @@ class SPSLogbook(
     samples = SubSection(section_def=SampleInRun, repeats=True)
     targets = SubSection(section_def=SelectedSputterTarget, repeats=True)
     steps = SubSection(section_def=SPSStep, repeats=True)
+    deposition_summary = SubSection(
+        section_def=SputterSummary,
+        repeats=True,
+        description='Read-only: the main parameters of each sputtering step, '
+        'remade on save, for the SPS runs search app.',
+    )
 
     def film_step(self) -> type[SputteringStep]:
         return SputteringStep
+
+    def summary_section(self) -> type[SputterSummary]:
+        return SputterSummary
 
     def targeted_step(self) -> type[SputterTargetedStep]:
         return SputterTargetedStep

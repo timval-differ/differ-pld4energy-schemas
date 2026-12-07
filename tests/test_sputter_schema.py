@@ -7,6 +7,7 @@ from nomad.datamodel import EntryArchive, EntryMetadata
 from structlog.testing import CapturingLogger
 
 import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
+from differ_pld4e_schemas.gas import BackgroundGas
 from differ_pld4e_schemas.pld_deposition import (
     SAPLDHeatingStep,
     SAPLDLogbook,
@@ -175,6 +176,66 @@ def test_sputtering_step_times_are_in_minutes():
     ):
         quantity = step.m_def.all_quantities[name]
         assert quantity.m_annotations['eln'].defaultDisplayUnit == 'minute'
+
+
+# Deposition summary (for the SPS runs search app)
+
+
+def test_deposition_summary_has_one_entry_per_sputtering_step():
+    logbook = SPSLogbook(
+        targets=[
+            SelectedSputterTarget(target_number=1, target=TA),
+            SelectedSputterTarget(target_number=2, target=TI),
+        ],
+        steps=[
+            SPSPreSputteringStep(target=TA, plasma=SputterPlasma(power=50.0)),
+            SPSHeatingStep(),
+            SPSSputteringStep(
+                name='buffer',
+                target=TA,
+                plasma=SputterPlasma(
+                    plasma_type='DC', power=100.0, voltage=350.0, current=0.3
+                ),
+                pressure=0.5,
+                background_gases=[BackgroundGas(gas='O2'), BackgroundGas(gas='Ar')],
+                sputter_time=600.0,
+                heater_rotation=10.0,
+                film_thickness=2e-8,
+            ),
+            SPSSputteringStep(target=TI, atmosphere='UHV'),
+        ],
+    )
+    _normalize(logbook)
+    first, second = logbook.deposition_summary
+    assert first.step_name == 'buffer'
+    assert first.target_material == 'Ta'
+    assert first.target_number == 1
+    assert first.plasma_type == 'DC'
+    assert first.power.to('W').magnitude == pytest.approx(100)
+    assert first.voltage.to('V').magnitude == pytest.approx(350)
+    assert first.current.to('mA').magnitude == pytest.approx(300)
+    assert first.pressure.to('Pa').magnitude == pytest.approx(0.5)
+    assert first.gases == 'Ar+O2'
+    assert first.sputter_time.to('minute').magnitude == pytest.approx(10)
+    assert first.heater_rotation.to('rpm').magnitude == pytest.approx(10)
+    assert first.film_thickness.to('nm').magnitude == pytest.approx(20)
+    # A step without a name is named by its type; UHV has no background gas.
+    assert second.step_name == 'Sputtering step'
+    assert second.target_material == 'Ti'
+    assert second.target_number == logbook.targets[1].target_number
+    assert second.atmosphere == 'UHV'
+    assert second.gases is None
+    assert second.power is None
+
+
+def test_deposition_summary_is_remade_on_every_save():
+    logbook = SPSLogbook(steps=[SPSSputteringStep(name='film')])
+    _normalize(logbook)
+    _normalize(logbook)
+    assert [s.step_name for s in logbook.deposition_summary] == ['film']
+    logbook.steps = [SPSPreSputteringStep()]
+    _normalize(logbook)
+    assert not logbook.deposition_summary
 
 
 # Samples

@@ -62,8 +62,8 @@ differ-pld4energy-schemas/
 │   │   references.py            comparing and copying references
 │   ├── snapshot.py              self-contained copy of an upload for publication
 │   ├── yaml_schema.py           the plugins' schemas as YAML schemas, for the copy
-│   ├── apps/                    NOMAD search apps: PLD runs, samples, targets,
-│   │                            substrate types
+│   ├── apps/                    NOMAD search apps: PLD and SPS runs, samples,
+│   │                            targets, substrate types
 │   └── dashboards/
 │       ├── __init__.py          the three dashboard entry points
 │       ├── pld_logbook/         PLD dashboard: spec.py, rules.py, convert.py, app.py

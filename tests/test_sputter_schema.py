@@ -323,6 +323,7 @@ def test_example_logbook(tmp_path):
     assert upload.created == ['SPS_2026-10-22_09_00_S01.archive.json']
     logbook = archive.data
     assert isinstance(logbook, SPSLogbook)
+    assert logbook.name == 'Ta-Ti multilayer on Si'
     assert logbook.pvd_system == 'SPS'
     assert [type(step) for step in logbook.steps] == [
         SPSPreSputteringStep,
@@ -334,5 +335,6 @@ def test_example_logbook(tmp_path):
     sputtering = logbook.steps[2]
     assert sputtering.plasma.current.to('mA').magnitude == pytest.approx(260)
     assert sputtering.sputter_time.to('minute').magnitude == pytest.approx(20)
+    assert sputtering.film_thickness.to('nm').magnitude == pytest.approx(50)
     assert sputtering.heater_rotation.to('rpm').magnitude == pytest.approx(10)
     assert logbook.samples[0].name == 'Si_Ta-50nm_Ti-10nm'

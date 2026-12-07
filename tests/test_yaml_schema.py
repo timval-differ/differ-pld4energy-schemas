@@ -46,9 +46,11 @@ def _write(files, directory):
 def _read(directory, path):
     """An archive of `directory`, read as NOMAD reads a file of an upload."""
     with warnings.catch_warnings():
-        # NOMAD 2.0 warns about every sub-section of a YAML section that holds a
-        # section derived from the one it is defined with.
-        warnings.filterwarnings('ignore', 'is not derived from its definition')
+        # NOMAD 2.0 warns about every sub-section of a section defined in YAML,
+        # even in a schema of one section with one sub-section: its check
+        # compares two copies of the definition. The message starts with the
+        # section, and the filter matches from the start.
+        warnings.filterwarnings('ignore', '.*is not derived from its definition')
         return EntryArchive.m_from_dict(
             yaml.safe_load((directory / path).read_text(encoding='utf-8')),
             m_context=ClientContext(local_dir=str(directory), auth=object()),

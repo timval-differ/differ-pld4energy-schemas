@@ -10,7 +10,8 @@ import {askChoice, closeDialog, ensureUpload} from './dialogs.js';
 import {changed, formAt, upgradeForm} from './form.js';
 import {loadUploads} from './lookups.js';
 import {checkSession, logLine, renderLog, updateSaveState, uploadPendingFiles} from './save.js';
-import {app, checkedEdit, client, showBanner, UNVERIFIED_EDIT, validateDraft} from './state.js';
+import {showBanner} from './banner.js';
+import {app, checkedEdit, client, UNVERIFIED_EDIT, validateDraft} from './state.js';
 import {confirmReplace, go, refresh} from './view.js';
 
 const DRAFT_VERSION = 1;

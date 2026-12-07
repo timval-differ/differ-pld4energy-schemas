@@ -102,6 +102,15 @@ def sample_id(system, start, number):
     return f'{system}_{start:%Y-%m-%d_%H:%M}_S{int(number):02d}'
 
 
+def is_sample_id(value, systems) -> bool:
+    """Whether `value` has the form `sample_id` gives, for one of `systems`."""
+    if not isinstance(value, str) or not systems:
+        return False
+    alternatives = '|'.join(re.escape(system) for system in systems)
+    date, time = r'\d{4}-\d{2}-\d{2}', r'\d{2}:\d{2}'
+    return bool(re.fullmatch(rf'(?:{alternatives})_{date}_{time}_S\d{{2,}}', value))
+
+
 def number_of(sample_id_) -> int | None:
     """The nn of a sample ID ending in `_S{nn}`."""
     if not isinstance(sample_id_, str):

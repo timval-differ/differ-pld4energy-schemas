@@ -194,26 +194,29 @@ SERIES_COLORS = (
 )
 
 
-def line_figure(label, time, series, y_title) -> PlotlyFigure:
-    """One line per (name, values) of `series` against the time in s."""
+def line_figure(label, lines, x_title, y_title, **layout) -> PlotlyFigure:
+    """
+    One line per (name, x, y) of `lines`, each in the next series colour.
+    `layout` overrides the default legend and hover mode; None leaves one unset.
+    """
     import plotly.graph_objects as go
 
     figure = go.Figure()
-    for index, (name, values) in enumerate(series):
+    for index, (name, x, y) in enumerate(lines):
         figure.add_trace(
             go.Scatter(
-                x=time,
-                y=values,
+                x=x,
+                y=y,
                 name=name,
                 mode='lines',
                 line={'width': 2, 'color': SERIES_COLORS[index % len(SERIES_COLORS)]},
             )
         )
+    layout = {'hovermode': 'x unified', 'showlegend': True, **layout}
     figure.update_layout(
-        xaxis_title='Time (s)',
+        xaxis_title=x_title,
         yaxis_title=y_title,
-        hovermode='x unified',
-        showlegend=True,
+        **{key: value for key, value in layout.items() if value is not None},
     )
     return PlotlyFigure(label=label, figure=figure.to_plotly_json())
 
@@ -277,12 +280,13 @@ class ROIIntensityMap(ExportedData):
         )
 
     def figures(self) -> list[PlotlyFigure]:
-        series = [(f'ROI {roi.roi}', roi.intensity) for roi in self.rois or []]
+        time = self.time.to('s').magnitude
+        lines = [(f'ROI {roi.roi}', time, roi.intensity) for roi in self.rois or []]
         return [
             line_figure(
                 f'RHEED ROI intensity: {_file_name(self.file)}',
-                self.time.to('s').magnitude,
-                series,
+                lines,
+                'Time (s)',
                 'Intensity (a.u.)',
             )
         ]
@@ -566,15 +570,21 @@ class CurvatureData(ExportedData):
             ('Stress x thickness', 'stress_thickness', 'GPa*nm'),
             ('Curvature', 'curvature', '1/km'),
         ):
-            series = [
-                (side.capitalize(), getattr(self, f'{side}_{key}').to(unit).magnitude)
+            lines = [
+                (
+                    side.capitalize(),
+                    time,
+                    getattr(self, f'{side}_{key}').to(unit).magnitude,
+                )
                 for side in ('sagittal', 'tangential')
                 if getattr(self, f'{side}_{key}') is not None
             ]
-            if series:
+            if lines:
                 y_title = f'{title} ({unit.replace("*", "·")})'
                 figures.append(
-                    line_figure(f'MIC {title.lower()}: {name}', time, series, y_title)
+                    line_figure(
+                        f'MIC {title.lower()}: {name}', lines, 'Time (s)', y_title
+                    )
                 )
         return figures
 
@@ -689,24 +699,16 @@ class LAEDSSpectrum(ArchiveSection):
         )
 
 
-def _spectra_figure(spectra) -> PlotlyFigure:
-    import plotly.graph_objects as go
-
-    figure = go.Figure()
-    for index, spectrum in enumerate(spectra):
-        figure.add_trace(
-            go.Scatter(
-                x=spectrum.energy.to('keV').magnitude,
-                y=spectrum.intensity,
-                name=_file_name(spectrum.file),
-                mode='lines',
-                line={'width': 2, 'color': SERIES_COLORS[index % len(SERIES_COLORS)]},
-            )
-        )
-    figure.update_layout(
-        xaxis_title='Energy (keV)', yaxis_title='Intensity (counts)', showlegend=True
+def _spectra_figure(label, lines, showlegend=True) -> PlotlyFigure:
+    """LA-EDS spectra: one line per (name, energy, intensity) of `lines`."""
+    return line_figure(
+        label,
+        [(name, energy.to('keV').magnitude, y) for name, energy, y in lines],
+        'Energy (keV)',
+        'Intensity (counts)',
+        showlegend=showlegend,
+        hovermode=None,
     )
-    return PlotlyFigure(label='LA-EDS spectra', figure=figure.to_plotly_json())
 
 
 class LAEDS(InSituTechnique, PlotSection):
@@ -764,7 +766,11 @@ class LAEDS(InSituTechnique, PlotSection):
                     )
                 self._check_calibration(spectrum, logger)
         if self.spectra:
-            self.figures = [_spectra_figure(self.spectra)]
+            lines = [
+                (_file_name(spectrum.file), spectrum.energy, spectrum.intensity)
+                for spectrum in self.spectra
+            ]
+            self.figures = [_spectra_figure('LA-EDS spectra', lines)]
             return
         if self.intensity is None:
             if archive.m_context is not None:
@@ -788,15 +794,14 @@ class LAEDS(InSituTechnique, PlotSection):
             offset,
             self.energy_per_channel.to('eV').magnitude,
         )
-        import plotly.graph_objects as go
-
-        figure = go.Figure(
-            go.Scatter(x=self.energy.to('eV').magnitude, y=self.intensity)
-        )
-        figure.update_layout(
-            xaxis_title='Energy (eV)', yaxis_title='Intensity (counts)'
-        )
-        self.figures = [PlotlyFigure(label='Spectrum', figure=figure.to_plotly_json())]
+        # The same axes as the spectra read from files (keV).
+        self.figures = [
+            _spectra_figure(
+                'Spectrum',
+                [('Spectrum', self.energy, self.intensity)],
+                showlegend=False,
+            )
+        ]
 
     def _check_calibration(self, spectrum: LAEDSSpectrum, logger: BoundLogger) -> None:
         """Warn when E0 or the energy per channel entered by hand is not the
@@ -1062,38 +1067,19 @@ class SEData(ArchiveSection):
         return section
 
     def figures(self) -> list[PlotlyFigure]:
-        import plotly.graph_objects as go
-
         angles = self.angle_of_incidence.to('degree').magnitude
         wavelength = self.wavelength_spectrum.to('nm').magnitude
         data = self.measured_data.to('degree').magnitude
         figures = []
         for index, name in enumerate(('Psi', 'Delta')):
-            figure = go.Figure()
             series = _angle_series(name, data[:, index, :], angles)
-            for number, (label, values) in enumerate(series):
-                figure.add_trace(
-                    go.Scatter(
-                        x=wavelength,
-                        y=values,
-                        name=label,
-                        mode='lines',
-                        line={
-                            'width': 2,
-                            'color': SERIES_COLORS[number % len(SERIES_COLORS)],
-                        },
-                    )
-                )
-            figure.update_layout(
-                xaxis_title='Wavelength (nm)',
-                yaxis_title=f'{name} (°)',
-                hovermode='x unified',
-                showlegend=len(series) > 1,
-            )
             figures.append(
-                PlotlyFigure(
-                    label=f'SE {name}: {_file_name(self.file)}',
-                    figure=figure.to_plotly_json(),
+                line_figure(
+                    f'SE {name}: {_file_name(self.file)}',
+                    [(label, wavelength, values) for label, values in series],
+                    'Wavelength (nm)',
+                    f'{name} (°)',
+                    showlegend=len(series) > 1,
                 )
             )
         return figures

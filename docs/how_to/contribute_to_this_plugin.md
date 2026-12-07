@@ -134,16 +134,16 @@ form definition, rules and converter.
 | File | Contents |
 | --- | --- |
 | `pld_logbook/`, `sputter_logbook/` | One dashboard each: |
-| `.../__init__.py` | Dashboard entry point |
+| `.../__init__.py` | Dashboard entry point: a `LogbookDashboardEntryPoint` that loads the three modules below |
 | `.../spec.py` | Form definition, including `client`: the page's texts and settings (title, draft folder, film steps, ...) |
 | `.../rules.py` | The dashboard's `LogbookRules` (film steps, systems whose steps have a sample mask, extra computed values) |
 | `.../convert.py` | The dashboard's `LogbookConverter`, with the sections only it has (PLD: laser details; the SPS has none) |
-| `.../app.py` | Creates the app with `common.app.create_app` |
+| `common/entry_point.py` | `LogbookDashboardEntryPoint`: creates a dashboard's app from its `spec`, `rules` and `convert` modules |
 | `common/app.py` | FastAPI app: serves the page, `api/spec`, `api/validate`, `api/archive`, `api/draft-name`, `api/form-from-archive` |
 | `common/rules.py` | `LogbookRules`: computed values, section requirements, validation, draft checks |
 | `common/convert.py` | `LogbookConverter`: form ⇄ archive for run, samples, system details, targets, steps, in-situ measurements and system logfiles; file and draft names |
 | `common/sections.py` | The *Run* and *Targets* sections and the frame of the form definition (`logbook_spec`), with what differs per system passed in |
-| `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the entry point) and the page's modules `state.js`, `form.js`, `drafts.js`, `lookups.js`, `fields.js`, `view.js`, `dialogs.js`, `save.js`, `report.js` (see [the module table](../explanation/plugin_structure.md#the-page-es-modules-without-a-build-step)), `rules.js` (computed values and validation, mirroring `rules.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `config.js` (URLs), `util.js`, `constants.js` |
+| `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the entry point) and the page's modules `state.js`, `form.js`, `drafts.js`, `lookups.js`, `fields.js`, `view.js`, `dialogs.js`, `save.js`, `report.js` (see [the module table](../explanation/plugin_structure.md#the-page-es-modules-without-a-build-step)), `rules.js` (computed values and validation, mirroring `rules.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `banner.js` (the message banner), `config.js` (URLs), `util.js`, `constants.js` |
 | `common/fields.py` | `field()`, `number()`, `comments()` |
 | `common/in_situ.py` | The in-situ techniques (`IN_SITU_TECHNIQUES`, settings, `FILE_CHARTS`) and system logfiles sections, shared by the PLD and sputter logbooks, and the conversion of the measurements |
 | `common/steps.py` | Field groups of every system: gases, pressure, temperature, heating and cool-down |

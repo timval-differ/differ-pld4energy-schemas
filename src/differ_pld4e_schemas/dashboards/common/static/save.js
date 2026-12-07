@@ -15,7 +15,9 @@ import {awaitingTechniques} from './fields.js';
 import {section} from './form.js';
 import {databaseUpload} from './lookups.js';
 import {exportPdf} from './report.js';
-import {app, checkedEdit, client, formUpload, showBanner, validate, validateDraft} from './state.js';
+import {showBanner} from './banner.js';
+import {NEW_UPLOAD} from './constants.js';
+import {app, checkedEdit, client, formUpload, validate, validateDraft} from './state.js';
 import {go, itemTitle, refresh, render} from './view.js';
 
 function describeError(error) {
@@ -55,9 +57,9 @@ export function renderSave(container) {
       el('div', {class: 'input-wrap'}, el('input', {type: 'text', value: app.newUploadName,
         oninput: (e) => { app.newUploadName = e.target.value; }})));
     where.append(el('div', {class: 'field'}, el('label', {class: 'required'}, 'Upload'),
-      el('div', {class: 'input-wrap'}, uploadSelect(() => { nameField.hidden = app.upload !== '__new__'; updateSaveState(); }))),
+      el('div', {class: 'input-wrap'}, uploadSelect(() => { nameField.hidden = app.upload !== NEW_UPLOAD; updateSaveState(); }))),
     nameField);
-    nameField.hidden = app.upload !== '__new__';
+    nameField.hidden = app.upload !== NEW_UPLOAD;
   }
   card.append(where);
 

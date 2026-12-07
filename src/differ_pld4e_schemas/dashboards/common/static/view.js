@@ -23,8 +23,9 @@ import {displayValue} from './report.js';
 import {renderSave, updateSaveState} from './save.js';
 import {
   app, client, compute, evaluate, fileSources, madeHere, sampleId, sampleName, sectionRequirement,
-  showBanner, stepTimeWarnings,
+  stepTimeWarnings,
 } from './state.js';
+import {showBanner} from './banner.js';
 
 function sectionShown(path) {
   return app.shown.has(path.split('.')[0]);

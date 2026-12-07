@@ -34,9 +34,11 @@ from differ_pld4e_schemas.laser import (
 from differ_pld4e_schemas.pld_deposition import (
     CARRIERS,
     CARTESIAN_SCAN,
+    LA_PLD,
     LASER_OUTPUT_LIMITATION,
     NO_SCAN,
     POLAR_SCAN,
+    SA_PLD,
     TARGET_NUMBERS,
     THICKNESS_IN_NM,
     THICKNESS_IN_PULSES,
@@ -71,12 +73,12 @@ from ..common.steps import (
 from .rules import FILM_STEPS, MASK_SYSTEMS
 
 DRAFT_DIR = 'pld_drafts'
-SYSTEMS = ('SA-PLD', 'LA-PLD')
-LOGBOOK_SECTIONS = {'SA-PLD': SAPLDLogbook, 'LA-PLD': LAPLDLogbook}
+SYSTEMS = (SA_PLD, LA_PLD)
+LOGBOOK_SECTIONS = {SA_PLD: SAPLDLogbook, LA_PLD: LAPLDLogbook}
 LASER_LEVELS = ('none', 'optional', 'required')
 
-SA = {'key': '/run/system', 'equals': 'SA-PLD'}
-LA = {'key': '/run/system', 'equals': 'LA-PLD'}
+SA = {'key': '/run/system', 'equals': SA_PLD}
+LA = {'key': '/run/system', 'equals': LA_PLD}
 LASER_STEPS = {'from_steps': 'laser'}
 
 
@@ -260,7 +262,7 @@ def heater_scan_fields():
             'select',
             options_by={
                 'key': '/run/system',
-                'map': {'SA-PLD': [NO_SCAN, *scans], 'LA-PLD': scans},
+                'map': {SA_PLD: [NO_SCAN, *scans], LA_PLD: scans},
                 'empty_text': 'Choose the PVD system first',
             },
             default=POLAR_SCAN,
@@ -376,7 +378,7 @@ def variant(label, sections, fields, laser='none', laser_keys=(), **kwargs):
 
 
 def _sections(name):
-    return {'SA-PLD': f'SAPLD{name}', 'LA-PLD': f'LAPLD{name}'}
+    return {SA_PLD: f'SAPLD{name}', LA_PLD: f'LAPLD{name}'}
 
 
 RAMP_SWITCH = 'switch'
@@ -612,7 +614,7 @@ def client_settings() -> dict:
         'film_steps': list(FILM_STEPS),
         'mask_systems': list(MASK_SYSTEMS),
         'system_notes': {
-            'SA-PLD': 'In the SA-PLD a deposition covers the samples ticked under '
+            SA_PLD: 'In the SA-PLD a deposition covers the samples ticked under '
             'Samples covered: untick those shielded by a sample mask.',
         },
         'requirement_note': (

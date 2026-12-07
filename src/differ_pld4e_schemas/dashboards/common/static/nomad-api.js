@@ -8,6 +8,21 @@ import {API, DASHBOARD} from './config.js';
 import {uploadPath} from './util.js';
 
 /**
+ * The Error of an error answer: its `detail` (or the HTTP status) as the
+ * message, and the HTTP `status`.
+ * @param {Response} response
+ * @param {any} body the parsed answer, if any
+ */
+export function responseError(response, body) {
+  const detail = body && body.detail;
+  const error = /** @type {Error & {status?: number}} */ (new Error(detail
+    ? (typeof detail === 'string' ? detail : JSON.stringify(detail))
+    : `HTTP ${response.status}`));
+  error.status = response.status;
+  return error;
+}
+
+/**
  * A request to the NOMAD API: the parsed JSON (or text) of the answer. An
  * error answer throws an Error with its `detail` and HTTP `status`.
  * @param {string} path e.g. '/uploads/<id>/raw/<path>'
@@ -25,14 +40,7 @@ export async function api(path, options = {}) {
   } catch (e) {
     body = text;
   }
-  if (!response.ok) {
-    const detail = body && body.detail
-      ? (typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail))
-      : `HTTP ${response.status}`;
-    const error = /** @type {Error & {status?: number}} */ (new Error(detail));
-    error.status = response.status;
-    throw error;
-  }
+  if (!response.ok) throw responseError(response, body);
   return body;
 }
 
@@ -64,14 +72,7 @@ export async function dashboard(path, body) {
   } catch (e) {
     // E.g. an error page of a proxy.
   }
-  if (!response.ok) {
-    const detail = json && json.detail;
-    const error = /** @type {Error & {status?: number}} */ (new Error(detail
-      ? (typeof detail === 'string' ? detail : JSON.stringify(detail))
-      : `HTTP ${response.status}`));
-    error.status = response.status;
-    throw error;
-  }
+  if (!response.ok) throw responseError(response, json);
   if (json === null) throw new Error(`The dashboard sent no data (HTTP ${response.status}).`);
   return json;
 }

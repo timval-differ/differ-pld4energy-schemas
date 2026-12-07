@@ -7,17 +7,10 @@ saves a logbook once every required field is filled in. Incomplete runs can be
 kept as drafts in the upload, which are not entries.
 """
 
-from nomad.config.models.plugins import DashboardEntryPoint
+from ..common.entry_point import LogbookDashboardEntryPoint
 
-
-class PLDLogbookDashboardEntryPoint(DashboardEntryPoint):
-    def load(self):
-        from differ_pld4e_schemas.dashboards.pld_logbook.app import create_app
-
-        return create_app()
-
-
-pld_logbook_dashboard_entry_point = PLDLogbookDashboardEntryPoint(
+pld_logbook_dashboard_entry_point = LogbookDashboardEntryPoint(
+    package=__name__,
     name='PLD logbook',
     id_url_safe='differ_pld4e_schemas-pld-logbook',
     description=(

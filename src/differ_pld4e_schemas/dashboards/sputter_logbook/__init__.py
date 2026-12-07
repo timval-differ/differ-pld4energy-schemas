@@ -3,17 +3,10 @@ Sputter logbook dashboard: a guided form for runs in the SPS sputter system,
 built like the PLD logbook dashboard (see `dashboards.pld_logbook`).
 """
 
-from nomad.config.models.plugins import DashboardEntryPoint
+from ..common.entry_point import LogbookDashboardEntryPoint
 
-
-class SputterLogbookDashboardEntryPoint(DashboardEntryPoint):
-    def load(self):
-        from differ_pld4e_schemas.dashboards.sputter_logbook.app import create_app
-
-        return create_app()
-
-
-sputter_logbook_dashboard_entry_point = SputterLogbookDashboardEntryPoint(
+sputter_logbook_dashboard_entry_point = LogbookDashboardEntryPoint(
+    package=__name__,
     name='Sputter logbook',
     id_url_safe='differ_pld4e_schemas-sputter-logbook',
     description=(

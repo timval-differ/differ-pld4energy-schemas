@@ -66,13 +66,14 @@ differ-pld4energy-schemas/
 │   │                            targets, substrate types
 │   └── dashboards/
 │       ├── __init__.py          the three dashboard entry points
-│       ├── pld_logbook/         PLD dashboard: spec.py, rules.py, convert.py, app.py
-│       ├── sputter_logbook/     sputter dashboard: the same four files
+│       ├── pld_logbook/         PLD dashboard: spec.py, rules.py, convert.py
+│       ├── sputter_logbook/     sputter dashboard: the same three files
 │       ├── publication/         export for publication: app.py, jobs.py
 │       │                        (background exports), source.py (reads uploads
 │       │                        as the user), static/
 │       └── common/              everything the dashboards share
 │           ├── app.py           the FastAPI app (create_app) and its endpoints
+│           ├── entry_point.py   LogbookDashboardEntryPoint: loads a dashboard's parts
 │           ├── fields.py        building blocks of a form definition (field(), …)
 │           ├── values.py        conditions, numbers, dates, step times
 │           ├── rules.py         LogbookRules: computed values and validation
@@ -130,8 +131,10 @@ method, elements and lab ID; see [Search](explanation.md#search).
 
 ### The server: one FastAPI app per dashboard
 
-`dashboards/<name>/app.py` calls `common.app.create_app(form_spec, rules,
-converter)` with the dashboard's own three parts:
+The dashboard's entry point (`dashboards/<name>/__init__.py`) is a
+`common.entry_point.LogbookDashboardEntryPoint` naming its package. On load it
+calls `common.app.create_app(form_spec, rules, converter)` with the
+dashboard's own three parts:
 
 | Part | File | What it is |
 | --- | --- | --- |
@@ -188,7 +191,7 @@ transpiler; Node is only used to type-check and test them.
 | Module | What | Uses |
 | --- | --- | --- |
 | `app.js` | The entry point: wires the page's buttons and starts it (loads the spec, the login, a kept draft). | the page's modules below |
-| `state.js` | The page's state in one `app` object, the rules bound to it (`createRules(app)`), and helpers over it (`client()`, `showBanner`). | `rules.js`, `dom.js`, `nomad-api.js` |
+| `state.js` | The page's state in one `app` object, the rules bound to it (`createRules(app)`), and helpers over it (`client()`, `formUpload()`). | `rules.js`, `nomad-api.js` |
 | `form.js` | The form being filled in: new and upgraded forms, list items, sample masks, `changed()` on every edit. | `util.js`, the page's modules |
 | `drafts.js` | Drafts kept in this browser and as plain files in NOMAD. | `nomad-api.js`, `files.js`, `util.js`, the page's modules |
 | `lookups.js` | Lookups in NOMAD: the user, entries, the target and substrate database, references, uploads. | `nomad-api.js`, `dom.js`, `util.js`, the page's modules |
@@ -204,7 +207,8 @@ transpiler; Node is only used to type-check and test them.
 | `pdf.js` | A small PDF writer for the report, with the plots of its data files (the sandboxed frame ignores `window.print()`). | `charts.js`, `util.js` |
 | `config.js` | URLs from the page's location: `API`, `GUI`, `DASHBOARD`. | – |
 | `dom.js` | `el()`: elements built in code, never from HTML strings. | – |
-| `util.js`, `constants.js` | Stateless helpers (dates, file names, upload paths), and values mirrored from Python (`NEW_SAMPLE`, `MADE_HERE`, `LEVELS`; `test_page_constants_match_python` checks them). | – |
+| `banner.js` | The message banner at the top of the page (`showBanner`, `hideBanner`); the publication page uses it too. | `dom.js` |
+| `util.js`, `constants.js` | Stateless helpers (dates, file names, upload paths), and values mirrored from Python (`NEW_SAMPLE`, `MADE_HERE`, `LEVELS`, `INCH`; `test_page_constants_match_python` checks them) or used by several modules (`NEW_UPLOAD`). | – |
 
 Rules for the scripts:
 

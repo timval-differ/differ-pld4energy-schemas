@@ -25,7 +25,8 @@ import {
   applyDatabaseChoice, checkServerVersion, loadDatabaseAccess, loadReferences, loadUploads, loadUser,
 } from './lookups.js';
 import {exportPdf} from './report.js';
-import {app, checkedEdit, client, showBanner, validate} from './state.js';
+import {showBanner} from './banner.js';
+import {app, checkedEdit, client, validate} from './state.js';
 import {go, navSections, render} from './view.js';
 
 function step(offset) {

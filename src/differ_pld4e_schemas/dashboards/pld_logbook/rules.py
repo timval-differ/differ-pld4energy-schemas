@@ -8,6 +8,8 @@ Besides the common sections, the form data has `'laser': {...}` and
 
 from __future__ import annotations
 
+from differ_pld4e_schemas.pld_deposition import SA_PLD
+
 from ..common.rules import LogbookRules, section_requirement
 from ..common.values import (
     evaluate,
@@ -35,7 +37,7 @@ __all__ = [
 FILM_STEPS = ('deposition',)
 # SA-PLD deposits on the samples its sample mask leaves open, LA-PLD on the
 # chosen one.
-MASK_SYSTEMS = ('SA-PLD',)
+MASK_SYSTEMS = (SA_PLD,)
 
 
 def transmission_window_1(local: dict, root: dict):

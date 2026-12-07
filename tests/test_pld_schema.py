@@ -30,6 +30,9 @@ from differ_pld4e_schemas.in_situ import (
 )
 from differ_pld4e_schemas.laser import LaserCalibration, LaserParameters
 from differ_pld4e_schemas.pld_deposition import (
+    CARTESIAN_SCAN,
+    NO_SCAN,
+    POLAR_SCAN,
     LAPLDAnnealingStep,
     LAPLDCoolDownStep,
     LAPLDDepositionStep,
@@ -639,25 +642,25 @@ def test_la_cartesian_scan():
     'scan_type, scans, warning',
     [
         pytest.param(
-            'None',
+            NO_SCAN,
             {'polar_scan': PolarHeaterScan()},
             'Scan parameters are ignored without a heater scan.',
             id='polar-without-scan',
         ),
         pytest.param(
-            'None',
+            NO_SCAN,
             {'cartesian_scan': CartesianHeaterScan()},
             'Scan parameters are ignored without a heater scan.',
             id='cartesian-without-scan',
         ),
         pytest.param(
-            'Polar scan',
+            POLAR_SCAN,
             {'cartesian_scan': CartesianHeaterScan()},
             'Cartesian scan parameters are ignored for a polar scan.',
             id='cartesian-in-polar',
         ),
         pytest.param(
-            'Cartesian scan',
+            CARTESIAN_SCAN,
             {'polar_scan': PolarHeaterScan()},
             'Polar scan parameters are ignored for a cartesian scan.',
             id='polar-in-cartesian',
@@ -670,10 +673,10 @@ def test_scan_parameters_of_another_scan_type_are_reported(scan_type, scans, war
     assert ('warning', warning) in records
 
 
-@pytest.mark.parametrize('scan_type', ['None', 'Polar scan', 'Cartesian scan'])
+@pytest.mark.parametrize('scan_type', [NO_SCAN, POLAR_SCAN, CARTESIAN_SCAN])
 def test_scan_matching_the_scan_type_gives_no_warning(scan_type):
     records = _normalize_section(LAPLDDepositionStep(heater_scan_type=scan_type))
-    assert not [message for level, message in records if 'ignored' in message]
+    assert [record for record in records if record[0] == 'warning'] == []
 
 
 def test_la_has_extra_carriers_and_particle_reduction_plate():

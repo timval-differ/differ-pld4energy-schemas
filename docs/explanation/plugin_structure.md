@@ -47,6 +47,8 @@ differ-pld4energy-schemas/
 │   ├── sps_deposition.py        the SPS (sputter) logbook and its steps
 │   ├── process_steps.py         steps shared by all systems (gases, heating, cool-down)
 │   ├── base_sections.py         what every logbook adds to the native process (operator)
+│   ├── logbook.py               what the PLD and SPS logbooks share (Logbook):
+│   │                            in-situ, logfiles, targets and save logic
 │   ├── recipes.py               the recipe loader of the PLD and SPS logbooks
 │   ├── sample.py                Sample and Substrate type entries, SampleInRun, Layer,
 │   │                            sample IDs and names
@@ -79,6 +81,7 @@ differ-pld4energy-schemas/
 │           ├── convert.py       LogbookConverter: form ⇄ archive files
 │           ├── steps.py         field groups every system has
 │           ├── in_situ.py       in-situ and logfiles sections, shared by PLD and SPS
+│           ├── sections.py      run and targets sections, frame of the form definition
 │           └── static/          the page (HTML, CSS, ES modules), no build step
 ├── tests/
 │   ├── test_*.py                the schemas (Python)
@@ -134,7 +137,7 @@ converter)` with the dashboard's own three parts:
 | --- | --- | --- |
 | Form definition (spec) | `<name>/spec.py` | Every section and field of the form: kind, unit, schema path (`archive`), choices, when it is shown (`visible_if`) and required. Its `client` part holds the page's texts and settings. |
 | Rules | `<name>/rules.py` | A `LogbookRules`: which steps grow films, on which samples, extra computed values. |
-| Converter | `<name>/convert.py` | A `LogbookConverter`, plus the sections only this dashboard has (PLD: laser, in-situ). |
+| Converter | `<name>/convert.py` | A `LogbookConverter`, plus the sections only this dashboard has (PLD: laser). |
 
 The app serves:
 

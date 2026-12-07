@@ -3,7 +3,8 @@ The in-situ measurements and system logfiles of a logbook, shared by the PLD
 and sputter logbooks: the SPS shares its chamber, and so its in-situ
 diagnostics, with the PLDs. Their form sections (`in_situ_section`,
 `logfiles_section`) and the conversion of the measurements between the form
-and the archive (`in_situ_to_archive`, `in_situ_to_form`).
+and the archive (`in_situ_to_archive`, `in_situ_to_form`), which
+`LogbookConverter` uses for every dashboard whose form has these sections.
 
 An in-situ measurement refers to its process steps by their position in the
 logbook, e.g. `#/data/steps/2`; in the form it names them by their uid.
@@ -30,7 +31,6 @@ from differ_pld4e_schemas.in_situ import (
 )
 
 from .archive import fill, get_path, normalize_reference, quantity_of, to_form_value
-from .convert import new_uid
 from .fields import field, number
 from .values import TIMESTAMP_EXAMPLE
 
@@ -511,7 +511,7 @@ def _techniques_to_form(entry: dict, fields: list) -> dict:
     return item
 
 
-def _measurement_to_form(entry: dict, fields: list, form: dict, by_reference):
+def _measurement_to_form(entry: dict, fields: list, form: dict, by_reference, new_uid):
     item = {'uid': new_uid(), **_techniques_to_form(entry, fields)}
     samples = entry.get('samples') or [{}]
     sample = normalize_reference(samples[0].get('reference'))
@@ -535,9 +535,11 @@ def in_situ_to_archive(data: dict, sections: dict, references: dict) -> list:
     ]
 
 
-def in_situ_to_form(data: dict, sections: dict, form: dict, by_reference) -> list:
+def in_situ_to_form(
+    data: dict, sections: dict, form: dict, by_reference, new_uid
+) -> list:
     fields = sections['in_situ']['fields']
     return [
-        _measurement_to_form(entry, fields, form, by_reference)
+        _measurement_to_form(entry, fields, form, by_reference, new_uid)
         for entry in data.get('in_situ_measurements') or []
     ]

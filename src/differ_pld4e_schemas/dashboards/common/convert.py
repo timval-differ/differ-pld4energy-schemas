@@ -1,6 +1,7 @@
 """
 Conversion between a logbook form and NOMAD archive files, for the parts every
-logbook has: run, samples, system details, targets and process steps. A
+logbook has: run, samples, system details, targets and process steps, and
+the in-situ measurements and system logfiles when the form has them. A
 dashboard subclasses `LogbookConverter` for sections of its own (e.g. the
 laser of the PLD logbook).
 
@@ -28,6 +29,7 @@ from .archive import (
     to_archive_value,
     to_form_value,
 )
+from .in_situ import in_situ_to_archive, in_situ_to_form
 from .rules import section_requirement
 from .samples import SAMPLE_KEYS, samples_to_archive, samples_to_form
 from .values import (
@@ -240,6 +242,36 @@ class LogbookConverter:
         `by_reference` maps Sample references to the form's sample choices.
         """
 
+    # The in-situ measurements and system logfiles, if the form has them.
+
+    @staticmethod
+    def records_to_archive(
+        data: dict, sections: dict, logbook_cls, logbook: dict, references: dict
+    ) -> None:
+        if 'in_situ' in sections:
+            in_situ = in_situ_to_archive(data, sections, references)
+            if in_situ:
+                logbook['in_situ_measurements'] = in_situ
+        if 'logfiles' in sections:
+            fill(
+                logbook,
+                logbook_cls,
+                sections['logfiles']['fields'],
+                data.get('logfiles') or {},
+                data,
+            )
+
+    @staticmethod
+    def records_to_form(
+        data: dict, sections: dict, logbook_cls, form: dict, by_reference: dict
+    ) -> None:
+        if 'in_situ' in sections:
+            form['in_situ'] = in_situ_to_form(
+                data, sections, form, by_reference, new_uid
+            )
+        if 'logfiles' in sections:
+            form['logfiles'] = read(data, logbook_cls, sections['logfiles']['fields'])
+
     # Files and drafts.
 
     def draft_path(self, data: dict) -> str:
@@ -282,6 +314,10 @@ class LogbookConverter:
     def owned_logbook_keys(self, spec: dict) -> frozenset:
         """The keys of a logbook archive that come from the form only."""
         keys = set(LOGBOOK_KEYS) | set(self.extra_logbook_keys)
+        # The in-situ measurements come from a list section, which the loop below
+        # (object sections only) does not see.
+        if 'in_situ' in sections_of(spec):
+            keys.add('in_situ_measurements')
         for section in spec['sections']:
             if section['kind'] != 'object':
                 continue
@@ -422,6 +458,7 @@ class LogbookConverter:
                 logbook['targets'] = targets
         logbook['steps'] = self.steps_to_archive(data, spec, system, references)
         self.extra_to_archive(data, spec, logbook, references)
+        self.records_to_archive(data, sections, logbook_cls, logbook, references)
         self.add_recipe(logbook, logbook_cls, data, warnings)
 
         if existing_logbook is not None:
@@ -536,6 +573,9 @@ class LogbookConverter:
             'steps': steps,
         }
         self.extra_to_form(data, spec, form, by_reference)
+        self.records_to_form(
+            data, sections, self.logbook_sections[system], form, by_reference
+        )
         for step in steps:
             del step['archive_index']
         recipe = (data.get('load_recipe') or {}).get('recipe')

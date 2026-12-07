@@ -37,7 +37,6 @@ from differ_pld4e_schemas.pld_deposition import (
     LAPLDLogbook,
     LAPLDPreAblationStep,
     LAPLDStep,
-    RecipeLoader,
     SAPLDAnnealingStep,
     SAPLDCoolDownStep,
     SAPLDDepositionStep,
@@ -47,6 +46,7 @@ from differ_pld4e_schemas.pld_deposition import (
     SAPLDStep,
     SelectedTarget,
 )
+from differ_pld4e_schemas.recipes import RecipeLoader
 from differ_pld4e_schemas.sample import (
     Layer,
     Sample,

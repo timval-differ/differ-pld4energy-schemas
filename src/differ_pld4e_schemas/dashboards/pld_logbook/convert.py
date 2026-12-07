@@ -1,8 +1,7 @@
 """
 Conversion between the PLD logbook form data and NOMAD archive files. The
 parts every logbook has are in `dashboards.common.convert`; this adds the
-laser details, the in-situ measurements and the system logfiles (the last two
-shared with the sputter logbook, see `dashboards.common.in_situ`).
+laser details.
 """
 
 from __future__ import annotations
@@ -18,7 +17,6 @@ from ..common.archive import (
     read,
 )
 from ..common.convert import LogbookConverter, run_file_stem, sections_of
-from ..common.in_situ import in_situ_to_archive, in_situ_to_form
 from ..common.rules import section_requirement
 from .rules import RULES
 from .spec import DRAFT_DIR, LOGBOOK_SECTIONS
@@ -34,7 +32,7 @@ __all__ = [
 
 
 class PLDConverter(LogbookConverter):
-    extra_logbook_keys = frozenset({'laser_details', 'in_situ_measurements'})
+    extra_logbook_keys = frozenset({'laser_details'})
 
     def extra_to_archive(
         self, data: dict, spec: dict, logbook: dict, references: dict
@@ -51,16 +49,6 @@ class PLDConverter(LogbookConverter):
             )
             if laser_details:
                 logbook['laser_details'] = laser_details
-        in_situ = in_situ_to_archive(data, sections, references)
-        if in_situ:
-            logbook['in_situ_measurements'] = in_situ
-        fill(
-            logbook,
-            self.logbook_sections[data['run']['system']],
-            sections['logfiles']['fields'],
-            data.get('logfiles') or {},
-            data,
-        )
 
     def extra_to_form(
         self, data: dict, spec: dict, form: dict, by_reference: dict
@@ -75,12 +63,6 @@ class PLDConverter(LogbookConverter):
             laser.get('transmission_window_1_manual')
         )
         form['laser'] = laser
-        form['in_situ'] = in_situ_to_form(data, sections, form, by_reference)
-        form['logfiles'] = read(
-            data,
-            self.logbook_sections[form['run']['system']],
-            sections['logfiles']['fields'],
-        )
 
 
 CONVERTER = PLDConverter(LOGBOOK_SECTIONS, pld_deposition, RULES, DRAFT_DIR)

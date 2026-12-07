@@ -10,6 +10,7 @@ tests, and where to make a change. This page has the recipes for common changes.
 | --- | --- |
 | `pld_deposition.py` | PLD logbooks (`PLDLogbook`, `SAPLDLogbook`, `LAPLDLogbook`), process steps, target selection, and the save logic (`normalize`) |
 | `sps_deposition.py` | The SPS logbook (`SPSLogbook`), its process steps, plasma and target selection, and its save logic |
+| `logbook.py` | `Logbook`, the first base of the PLD and SPS logbooks: base pressure, recipe loader, in-situ measurements, system logfiles, and the save logic of the run and its targets. Each logbook sets its film and target steps, target positions and the values copied from a target entry |
 | `recipes.py` | The recipe loader (`RecipeLoader`, `apply_recipe`) of the PLD and SPS logbooks |
 | `process_steps.py` | Steps shared by all systems: `GasProcessStep` (pressure, gases, valve), `HeatingStep`, `CoolDownStep` |
 | `base_sections.py` | What every logbook adds to the native NOMAD process: the operator, and a name when none is given |
@@ -136,11 +137,12 @@ form definition, rules and converter.
 | `.../__init__.py` | Dashboard entry point |
 | `.../spec.py` | Form definition, including `client`: the page's texts and settings (title, draft folder, film steps, ...) |
 | `.../rules.py` | The dashboard's `LogbookRules` (film steps, systems whose steps have a sample mask, extra computed values) |
-| `.../convert.py` | The dashboard's `LogbookConverter`, with the sections only it has (PLD: laser details; both: in-situ measurements and system logfiles, see `common/in_situ.py`) |
+| `.../convert.py` | The dashboard's `LogbookConverter`, with the sections only it has (PLD: laser details; the SPS has none) |
 | `.../app.py` | Creates the app with `common.app.create_app` |
 | `common/app.py` | FastAPI app: serves the page, `api/spec`, `api/validate`, `api/archive`, `api/draft-name`, `api/form-from-archive` |
 | `common/rules.py` | `LogbookRules`: computed values, section requirements, validation, draft checks |
-| `common/convert.py` | `LogbookConverter`: form ⇄ archive for run, samples, system details, targets and steps; file and draft names |
+| `common/convert.py` | `LogbookConverter`: form ⇄ archive for run, samples, system details, targets, steps, in-situ measurements and system logfiles; file and draft names |
+| `common/sections.py` | The *Run* and *Targets* sections and the frame of the form definition (`logbook_spec`), with what differs per system passed in |
 | `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the entry point) and the page's modules `state.js`, `form.js`, `drafts.js`, `lookups.js`, `fields.js`, `view.js`, `dialogs.js`, `save.js`, `report.js` (see [the module table](../explanation/plugin_structure.md#the-page-es-modules-without-a-build-step)), `rules.js` (computed values and validation, mirroring `rules.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `config.js` (URLs), `util.js`, `constants.js` |
 | `common/fields.py` | `field()`, `number()`, `comments()` |
 | `common/in_situ.py` | The in-situ techniques (`IN_SITU_TECHNIQUES`, settings, `FILE_CHARTS`) and system logfiles sections, shared by the PLD and sputter logbooks, and the conversion of the measurements |

@@ -25,10 +25,6 @@ from __future__ import annotations
 # Importing the schema package fixes the package name that qualified section
 # names (the m_def written into archive files) are built from.
 import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
-from differ_pld4e_schemas.database import database_upload_id
-from differ_pld4e_schemas.in_situ import (
-    InSituTechniquesEntry,
-)
 from differ_pld4e_schemas.laser import (
     LASER_CALIBRATION_INSTRUCTIONS,
     LASER_MODES,
@@ -53,7 +49,6 @@ from differ_pld4e_schemas.process_steps import (
     LASER_HEATING_PID,
     LASER_HEATING_POWER,
 )
-from differ_pld4e_schemas.sample import Sample, SubstrateType
 from differ_pld4e_schemas.stages import (
     HEATER_SIZES,
     SCAN_AREAS,
@@ -61,11 +56,11 @@ from differ_pld4e_schemas.stages import (
     TARGET_SIZES,
 )
 from differ_pld4e_schemas.target import PLDTarget
-from differ_pld4e_schemas.time_zone import lab_time_zone_name
 
 from ..common.fields import comments, field, number, sample_mask, step_comments
 from ..common.in_situ import in_situ_section, logfiles_section
 from ..common.samples import sample_section
+from ..common.sections import logbook_spec, run_section, targets_section
 from ..common.steps import (
     gas_fields,
     heater_output,
@@ -632,52 +627,19 @@ def client_settings() -> dict:
 
 def form_spec() -> dict:
     """The complete form definition, as sent to the browser."""
-    return {
-        'client': client_settings(),
-        'systems': list(SYSTEMS),
-        'logbook_sections': {
-            system: section.m_def.qualified_name()
-            for system, section in LOGBOOK_SECTIONS.items()
-        },
-        # Targets and substrates are chosen from this upload only.
-        'database_upload_id': database_upload_id(),
-        # The lab's clock, on which run and step times are entered.
-        'lab_time_zone': lab_time_zone_name(),
-        'reference_sections': {
-            'target': PLDTarget.m_def.qualified_name(),
-            'sample': Sample.m_def.qualified_name(),
-            'substrate': SubstrateType.m_def.qualified_name(),
-            'in_situ': InSituTechniquesEntry.m_def.qualified_name(),
-        },
-        'sections': [
-            {
-                'key': 'run',
-                'title': 'Run',
-                'kind': 'object',
-                'intro': (
+    return logbook_spec(
+        client_settings(),
+        LOGBOOK_SECTIONS,
+        PLDTarget,
+        [
+            run_section(
+                (
                     'Who does the run, in which system and when. The system, date '
                     'and time make up the sample IDs.'
                 ),
-                'fields': [
-                    field('operator_name', 'Name'),
-                    field('operator_email', 'Email'),
-                    field(
-                        'system',
-                        'PVD system',
-                        'select',
-                        options=list(SYSTEMS),
-                        archive=None,
-                    ),
-                    field('date', 'Date', 'date', archive=None),
-                    field('time', 'Start time', 'time', archive=None),
-                    field(
-                        'name',
-                        'Run name',
-                        placeholder='optional, e.g. SrTiO3 on Si',
-                        required=False,
-                    ),
-                ],
-            },
+                SYSTEMS,
+                'SrTiO3 on Si',
+            ),
             sample_section(),
             {
                 'key': 'chamber',
@@ -705,38 +667,15 @@ def form_spec() -> dict:
                     comments(),
                 ],
             },
-            {
-                'key': 'targets',
-                'title': 'Targets',
-                'kind': 'list',
-                'item_label': 'Target',
-                'min_items': 1,
-                'requirement': LASER_STEPS,
-                'intro': (
+            targets_section(
+                (
                     'Select the targets that are in the system and enter their '
                     'target number for this run. Is a target missing? Targets '
                     'are added to the target database by a maintainer.'
                 ),
-                'unique': ['target', 'target_number'],
-                'fields': [
-                    field(
-                        'target',
-                        'Target',
-                        'reference',
-                        reference='target',
-                        # The material names the films of the samples.
-                        ref_copy={'material': 'material'},
-                        database=True,
-                        archive=None,
-                    ),
-                    field(
-                        'target_number',
-                        'Target number',
-                        'select',
-                        options=[str(number) for number in TARGET_NUMBERS],
-                    ),
-                ],
-            },
+                TARGET_NUMBERS,
+                LASER_STEPS,
+            ),
             {
                 'key': 'laser',
                 'title': 'Laser details',
@@ -803,4 +742,4 @@ def form_spec() -> dict:
             in_situ_section(),
             logfiles_section('TSST'),
         ],
-    }
+    )

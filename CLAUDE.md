@@ -20,8 +20,10 @@ stop that from happening again.
 - **File size:** if a Python module is over about 400 lines, or a JS module over about
   300, and your change makes it bigger, say so and suggest where to split it before
   you go on. Don't add another technique, system or job to a file that already holds
-  several. When you split a module, keep every public name importable from the old
-  path (the `pyproject.toml` entry points and the NOMAD schema paths depend on them).
+  several. When you split a module that defines sections or is named in the
+  `pyproject.toml` entry points, keep every public name importable from the old path:
+  archives store section paths such as `differ_pld4e_schemas.in_situ.<Section>`. Other
+  modules (e.g. the dashboard internals) need no re-exports: update their importers.
 - **Complexity:** don't raise `max-complexity` in `pyproject.toml`, and don't add
   `# noqa: C901`. Split the function instead.
 

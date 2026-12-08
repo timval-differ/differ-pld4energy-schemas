@@ -11,7 +11,9 @@ from pathlib import Path
 
 import pytest
 
+from differ_pld4e_schemas.dashboards.common import archive
 from differ_pld4e_schemas.dashboards.common import fields as fields_module
+from differ_pld4e_schemas.dashboards.common import rules as common_rules
 from differ_pld4e_schemas.dashboards.common.rules import LEVELS
 from differ_pld4e_schemas.dashboards.pld_logbook import rules as pld_rules
 from differ_pld4e_schemas.dashboards.pld_logbook.spec import form_spec as pld_spec
@@ -372,3 +374,27 @@ def test_where_drafts_and_files_are_kept_does_not_change(spec, storage):
     client = spec['client']
     keys = ('draft_key', 'draft_dir', 'file_dir', 'upload_name')
     assert tuple(client[key] for key in keys) == storage
+
+
+@pytest.mark.parametrize(
+    'table',
+    [
+        pytest.param(archive.TO_ARCHIVE, id='to_archive'),
+        pytest.param(archive.TO_FORM, id='to_form'),
+        pytest.param(common_rules.TYPE_ERRORS, id='type_errors'),
+        pytest.param(common_rules.VALUE_ERRORS, id='value_errors'),
+        pytest.param(common_rules.CHOICE_CHECKS, id='choice_checks'),
+    ],
+)
+def test_tables_by_kind_name_only_known_kinds(table):
+    # A misspelt kind would leave its fields to the default silently.
+    assert set(table) <= fields_module.KNOWN_KINDS
+
+
+@pytest.mark.parametrize('table', ['VALUE_ERRORS', 'CHOICE_CHECKS'])
+def test_js_tables_by_kind_have_the_kinds_of_rules_py(table):
+    # rules.js mirrors these tables of rules.py, under the same names.
+    source = (STATIC / 'rules.js').read_text(encoding='utf-8')
+    body = re.search(rf'const {table} = \{{\n(.*?)\n  \}};', source, re.S).group(1)
+    js_kinds = set(re.findall(r'^    (\w+):', body, re.M))
+    assert js_kinds == set(getattr(common_rules, table))

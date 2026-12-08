@@ -26,7 +26,7 @@ from .common import (
     decode_export,
     read_columns,
 )
-from .plotting import line_figure
+from .plotting import AXES, axis_title, line_figure
 from .settings import (
     MIC_DECIMATION_METHODS,
     MIC_DERIVATION_METHODS,
@@ -41,18 +41,20 @@ if TYPE_CHECKING:
     from structlog.stdlib import BoundLogger
 
 
-# Columns of an EZ-Curve export, by their name without the unit.
+# Columns of an EZ-Curve export, by their name without the unit (as EZ-Curve
+# writes it; read regardless of case).
 MIC_COLUMNS = {
-    'time': 'time',
-    'sagittal curvature': 'sagittal_curvature',
-    'tangential curvature': 'tangential_curvature',
-    'sagittal stress x thickness': 'sagittal_stress_thickness',
-    'tangential stress x thickness': 'tangential_stress_thickness',
-    'sagittal derivative': 'sagittal_stress_thickness_rate',
-    'tangential derivative': 'tangential_stress_thickness_rate',
-    'sagittal bow': 'sagittal_bow',
-    'tangential bow': 'tangential_bow',
+    'Time': 'time',
+    'Sagittal Curvature': 'sagittal_curvature',
+    'Tangential Curvature': 'tangential_curvature',
+    'Sagittal Stress x Thickness': 'sagittal_stress_thickness',
+    'Tangential Stress x Thickness': 'tangential_stress_thickness',
+    'Sagittal Derivative': 'sagittal_stress_thickness_rate',
+    'Tangential Derivative': 'tangential_stress_thickness_rate',
+    'Sagittal Bow': 'sagittal_bow',
+    'Tangential Bow': 'tangential_bow',
 }
+_COLUMN_KEYS = {name.lower(): key for name, key in MIC_COLUMNS.items()}
 
 
 def split_header(name: str) -> tuple[str, str | None]:
@@ -118,7 +120,7 @@ class CurvatureData(ExportedData):
         data = cls(file=path, averaged_samples=size)
         for name, values in zip(header, columns, strict=True):
             column, unit = split_header(name)
-            key = MIC_COLUMNS.get(column.lower())
+            key = _COLUMN_KEYS.get(column.lower())
             if key is None:
                 continue
             target = data.m_def.all_quantities[key].unit
@@ -133,13 +135,11 @@ class CurvatureData(ExportedData):
         return data
 
     def figures(self) -> list[PlotlyFigure]:
-        time = self.time.to('s').magnitude
+        time = self.time.to(AXES['time'][1]).magnitude
         name = _file_name(self.file)
         figures = []
-        for title, key, unit in (
-            ('Stress x thickness', 'stress_thickness', 'GPa*nm'),
-            ('Curvature', 'curvature', '1/km'),
-        ):
+        for key in ('stress_thickness', 'curvature'):
+            title, unit = AXES[key]
             lines = [
                 (
                     side.capitalize(),
@@ -150,10 +150,12 @@ class CurvatureData(ExportedData):
                 if getattr(self, f'{side}_{key}') is not None
             ]
             if lines:
-                y_title = f'{title} ({unit.replace("*", "·")})'
                 figures.append(
                     line_figure(
-                        f'MIC {title.lower()}: {name}', lines, 'Time (s)', y_title
+                        f'MIC {title.lower()}: {name}',
+                        lines,
+                        axis_title('time'),
+                        axis_title(key),
                     )
                 )
         return figures

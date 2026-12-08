@@ -14,25 +14,24 @@ import {el} from './dom.js';
 import {render} from './view.js';
 import {requirementNote} from './nav.js';
 
+/* The name an item of a list section shows after its label and number. */
+const ITEM_NAMES = {
+  targets: (item) => (item.target ? refName('target', item.target) : ''),
+  samples: (item) => sampleId(item, app.form) || sampleName(item, app.form),
+  in_situ: (item, s) => {
+    const field = s.fields.find((f) => f.kind === 'sample_choice');
+    return field && displayValue(field, item);
+  },
+};
+
 export function itemTitle(path) {
   const [key, index] = path.split('.');
   const item = app.form[key][Number(index)];
   const s = section(key);
   if (!item) return '';
   if (key === 'steps') return `${Number(index) + 1}. ${s.variants[item.type].label}`;
-  if (key === 'targets') {
-    return `${s.item_label} ${Number(index) + 1}` + (item.target ? `: ${refName('target', item.target)}` : '');
-  }
-  if (key === 'samples') {
-    const name = sampleId(item, app.form) || sampleName(item, app.form);
-    return `${s.item_label} ${Number(index) + 1}` + (name ? `: ${name}` : '');
-  }
-  if (key === 'in_situ') {
-    const field = s.fields.find((f) => f.kind === 'sample_choice');
-    const sample = field && displayValue(field, item);
-    return `${s.item_label} ${Number(index) + 1}` + (sample ? `: ${sample}` : '');
-  }
-  return `${s.item_label} ${Number(index) + 1}`;
+  const name = Object.hasOwn(ITEM_NAMES, key) ? ITEM_NAMES[key](item, s) : '';
+  return `${s.item_label} ${Number(index) + 1}` + (name ? `: ${name}` : '');
 }
 
 function sectionHeader(s, intro) {

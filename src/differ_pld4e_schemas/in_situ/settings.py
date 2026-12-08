@@ -38,6 +38,11 @@ RHEED_COMPRESSIONS = ('None', OTHER)
 # The limits of the RHEED gun's supply.
 RHEED_GUN_MAX_VOLTAGE_KV = 30
 RHEED_GUN_MAX_FILAMENT_CURRENT_A = 1.7
+# Maximum and its unit, by gun setting; the minimum is 0.
+RHEED_GUN_LIMITS = {
+    'voltage': (RHEED_GUN_MAX_VOLTAGE_KV, 'kV'),
+    'filament_current': (RHEED_GUN_MAX_FILAMENT_CURRENT_A, 'A'),
+}
 MIC_WAFER_MATERIALS = (OTHER,)
 MIC_DERIVATION_METHODS = ('Savitzky-Golay', OTHER)
 MIC_FILTER_METHODS = ('Simple', OTHER)

@@ -21,7 +21,7 @@ from .common import (
     _technique_exports,
     decode_export,
 )
-from .plotting import line_figure
+from .plotting import AXES, axis_title, line_figure
 
 if TYPE_CHECKING:
     from nomad.datamodel.datamodel import EntryArchive
@@ -37,14 +37,22 @@ def _angle_series(name, values, angles):
     ]
 
 
+# The quantity and type of each key of the VASEmethod[...] line, as
+# `_se_setting` defines them in SESettings.
+_SETTING_OF_KEY: dict[str, tuple[Quantity, type]] = {}
+
+
 def _se_setting(type_, key, meaning=None, unit=None):
+    """The SESettings quantity the VASEmethod key `key` is read into."""
     meaning = meaning or 'its meaning is not documented in the export'
     unit_note = ' The export gives no unit.' if unit is None and type_ is float else ''
-    return Quantity(
+    quantity = Quantity(
         type=type_,
         unit=unit,
         description=f'{key} in the VASEmethod line: {meaning}.{unit_note}',
     )
+    _SETTING_OF_KEY[key] = (quantity, type_)
+    return quantity
 
 
 def setting_number(text: str, type_: type) -> float | int:
@@ -65,28 +73,22 @@ def setting_number(text: str, type_: type) -> float | int:
     return number
 
 
-# The keys of the VASEmethod[...] line and the SESettings quantity each is
-# read into, as that type. CompleteEASE and AcqTime go to
-# data_software_version and count_time of SEData, named after NXellipsometry.
-SE_METHOD_KEYS = {
-    'EllipsometerType': ('ellipsometer_type', int),
-    'FixedPol': ('fixed_polarizer_angle', float),
-    'ZoneAve': ('zone_averaging', int),
-    'OffsetMode': ('offset_mode', int),
-    'Offset1': ('offset_1', float),
-    'Offset2': ('offset_2', float),
-    'Offset3': ('offset_3', float),
-    'WinRet1': ('window_retardance_1', float),
-    'WinRet2': ('window_retardance_2', float),
-    'WinDisp1': ('window_dispersion_1', float),
-    'WinDisp2': ('window_dispersion_2', float),
-    'WinDisp1_2': ('window_dispersion_1_2', float),
-    'WinDisp2_2': ('window_dispersion_2_2', float),
-    'RotDisp1': ('rotator_dispersion_1', float),
-    'RotDisp2': ('rotator_dispersion_2', float),
-    'RotDisp1_2': ('rotator_dispersion_1_2', float),
-    'RotDisp2_2': ('rotator_dispersion_2_2', float),
-}
+def _read_number(key: str, text: str, type_: type, warn, other: list):
+    """
+    `text` of the key `key` as a number of `type_`; else None, with a warning,
+    and `key=text` added to `other` (kept as text).
+    """
+    try:
+        return setting_number(text, type_)
+    except ValueError as why:
+        if warn is not None:
+            warn(f'{key} {text!r} {why}; kept as text')
+        other.append(f'{key}={text}')
+        return None
+
+
+# CompleteEASE and AcqTime go to data_software_version and count_time of
+# SEData, named after NXellipsometry; the other keys to SESettings.
 _SE_DATA_KEYS = ('CompleteEASE', 'AcqTime')
 _ENABLED = {'': True, '1': True, 'true': True, '0': False, 'false': False}
 
@@ -156,15 +158,20 @@ class SESettings(ArchiveSection):
                 other.append(f'{key}={value}' if value else key)
                 continue
             name, type_ = known
-            try:
-                setattr(settings, name, setting_number(value, type_))
-            except ValueError as why:
-                if warn is not None:
-                    warn(f'{key} {value!r} {why}; kept as text')
-                other.append(f'{key}={value}')
+            number = _read_number(key, value, type_, warn, other)
+            if number is not None:
+                setattr(settings, name, number)
         if other:
             settings.other_settings = other
         return settings if settings.m_to_dict() else None
+
+
+# The keys of the VASEmethod[...] line and the SESettings quantity each is
+# read into, as that type. Built after SESettings: a quantity is named when
+# its section is.
+SE_METHOD_KEYS = {
+    key: (quantity.name, type_) for key, (quantity, type_) in _SETTING_OF_KEY.items()
+}
 
 
 class SEData(ArchiveSection):
@@ -234,18 +241,13 @@ class SEData(ArchiveSection):
         count_time = None
         if 'AcqTime' in method:
             text = method['AcqTime']
-            try:
-                count_time = setting_number(text, float)
-                if count_time <= 0 and warn is not None:
-                    warn(f'AcqTime {text!r} is not positive; kept as exported')
-            except ValueError as why:
-                if warn is not None:
-                    warn(f'AcqTime {text!r} {why}; kept as text')
+            other: list[str] = []
+            count_time = _read_number('AcqTime', text, float, warn, other)
+            if count_time is not None and count_time <= 0 and warn is not None:
+                warn(f'AcqTime {text!r} is not positive; kept as exported')
+            if other:
                 settings = settings or SESettings()
-                settings.other_settings = [
-                    *(settings.other_settings or []),
-                    f'AcqTime={text}',
-                ]
+                settings.other_settings = [*(settings.other_settings or []), *other]
         if warn is not None:
             if export.other_rows:
                 warn(f'rows of kind {", ".join(export.other_rows)} are not read')
@@ -274,17 +276,18 @@ class SEData(ArchiveSection):
 
     def figures(self) -> list[PlotlyFigure]:
         angles = self.angle_of_incidence.to('degree').magnitude
-        wavelength = self.wavelength_spectrum.to('nm').magnitude
-        data = self.measured_data.to('degree').magnitude
+        wavelength = self.wavelength_spectrum.to(AXES['wavelength'][1]).magnitude
         figures = []
-        for index, name in enumerate(('Psi', 'Delta')):
+        for index, axis in enumerate(('psi', 'delta')):
+            name, unit = AXES[axis]
+            data = self.measured_data.to(unit).magnitude
             series = _angle_series(name, data[:, index, :], angles)
             figures.append(
                 line_figure(
                     f'SE {name}: {_file_name(self.file)}',
                     [(label, wavelength, values) for label, values in series],
-                    'Wavelength (nm)',
-                    f'{name} (°)',
+                    axis_title('wavelength'),
+                    axis_title(axis),
                     showlegend=len(series) > 1,
                 )
             )

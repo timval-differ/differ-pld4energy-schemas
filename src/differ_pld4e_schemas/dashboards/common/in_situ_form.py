@@ -16,19 +16,20 @@ import re
 from typing import Any
 
 from differ_pld4e_schemas.in_situ import (
+    MIC_COLUMNS,
     MIC_DECIMATION_METHODS,
     MIC_DERIVATION_METHODS,
     MIC_FILTER_METHODS,
     MIC_FILTERS,
     MIC_WAFER_MATERIALS,
     RHEED_COMPRESSIONS,
-    RHEED_GUN_MAX_FILAMENT_CURRENT_A,
-    RHEED_GUN_MAX_VOLTAGE_KV,
+    RHEED_GUN_LIMITS,
     RHEED_IMAGE_MODES,
     RHEED_IMAGE_TYPES,
     RHEED_TRACKING,
     InSituTechniques,
 )
+from differ_pld4e_schemas.in_situ.plotting import AXES, axis_title, axis_unit
 
 from .archive import fill, get_path, normalize_reference, quantity_of, to_form_value
 from .fields import field, number
@@ -68,12 +69,20 @@ IN_SITU_TECHNIQUES = {
 }
 
 
-def _mic_plot(title, column, unit):
+def _x_axis(axis: str) -> dict:
+    """The x axis of a chart (see `AXES`)."""
+    return {'x_title': axis_title(axis), 'x_unit': axis_unit(axis)}
+
+
+def _mic_plot(axis: str) -> dict:
+    """The sagittal and tangential columns of a MIC quantity, e.g. curvature."""
+    column_of = {key: name for name, key in MIC_COLUMNS.items()}
+    sides = ('Sagittal', 'Tangential')
     return {
-        'title': title,
-        'y_title': f'{title} ({unit})',
-        'columns': [f'Sagittal {column}', f'Tangential {column}'],
-        'names': ['Sagittal', 'Tangential'],
+        'title': AXES[axis][0],
+        'y_title': axis_title(axis),
+        'columns': [column_of[f'{side.lower()}_{axis}'] for side in sides],
+        'names': list(sides),
     }
 
 
@@ -86,16 +95,15 @@ def _mic_plot(title, column, unit):
 # `x_title` and `x_unit` describe the x axis. A plot shows the `columns` named
 # in the file's header, or all others if None, or those whose name starts with
 # `prefix` (named after the rest of their name, e.g. the angle).
-_TIME_AXIS = {'x_title': 'Time (s)', 'x_unit': 's'}
 FILE_CHARTS = {
     'rheed_roi_intensity_export_files': {
         'format': 'columns',
-        **_TIME_AXIS,
+        **_x_axis('time'),
         'delimiter': None,
         'plots': [
             {
                 'title': 'ROI intensity',
-                'y_title': 'Intensity (a.u.)',
+                'y_title': axis_title('roi_intensity'),
                 'columns': None,
                 'name': 'ROI {n}',
             }
@@ -103,35 +111,31 @@ FILE_CHARTS = {
     },
     'mic_export_files': {
         'format': 'columns',
-        **_TIME_AXIS,
+        **_x_axis('time'),
         'delimiter': ';',
-        'plots': [
-            _mic_plot('Stress x thickness', 'Stress x Thickness', 'GPa·nm'),
-            _mic_plot('Curvature', 'Curvature', '1/km'),
-        ],
+        'plots': [_mic_plot('stress_thickness'), _mic_plot('curvature')],
     },
     'se_export_files': {
         'format': 'woollam',
-        'x_title': 'Wavelength (nm)',
-        'x_unit': 'nm',
+        **_x_axis('wavelength'),
         'plots': [
-            {'title': 'SE Psi', 'y_title': 'Psi (°)', 'prefix': 'Psi', 'name': 'Psi'},
+            # One series per angle of incidence: columns 'Psi 65°', ...
             {
-                'title': 'SE Delta',
-                'y_title': 'Delta (°)',
-                'prefix': 'Delta',
-                'name': 'Delta',
-            },
+                'title': f'SE {name}',
+                'y_title': axis_title(axis),
+                'prefix': name,
+                'name': name,
+            }
+            for axis, name in (('psi', AXES['psi'][0]), ('delta', AXES['delta'][0]))
         ],
     },
     'la_eds_sp0_files': {
         'format': 'sp0',
-        'x_title': 'Energy (keV)',
-        'x_unit': 'keV',
+        **_x_axis('energy'),
         'plots': [
             {
                 'title': 'LA-EDS spectrum',
-                'y_title': 'Intensity (counts)',
+                'y_title': axis_title('counts'),
                 'columns': None,
                 'name': 'Counts',
             }
@@ -140,183 +144,186 @@ FILE_CHARTS = {
 }
 
 
-def _settings(technique, section, settings):
+def _dashboard_unit(quantity) -> dict:
     """
-    Settings fields of a technique, stored in its `section` sub-section: each
-    (name, label, kind, options or unit[, dict of other field keys]).
+    The unit a setting is entered in: its display unit in NOMAD, else its
+    unit. A unit written with µ is entered as 'u' and labelled with µ.
     """
-    fields = []
-    for name, label, kind, choices_or_unit, *rest in settings:
-        other_keys = rest[0] if rest else {}
-        kwargs = {'archive': f'{technique}.{section}.{name}', **other_keys}
-        if kind == 'select':
-            kwargs['options'] = list(choices_or_unit)
-        elif kind == 'number':
-            kwargs['unit'] = choices_or_unit
-        fields.append(field(f'{technique}_{name}', label, kind, **kwargs))
-    return fields
+    eln = quantity.m_annotations.get('eln')
+    # Read from the dump: the attribute is deprecated (in favour of NOMAD's
+    # `display` annotation, which these settings do not use yet).
+    shown = eln.model_dump(exclude_none=True).get('defaultDisplayUnit') if eln else None
+    unit = shown or f'{quantity.unit:~}'
+    if 'µ' in unit:
+        return {'unit': unit.replace('µ', 'u'), 'unit_label': unit}
+    return {'unit': unit}
 
 
-# The settings of a technique, entered by hand: (group, fields) per heading
-# they are shown under, after the technique's data files and comments.
-TECHNIQUE_SETTINGS = {
+def _setting_field(technique: str, section: str, name: str, label: str, **keys):
+    """
+    The field of the setting `name` of a technique's `section`: its kind and
+    unit come from the schema quantity, `keys` add what only the dashboard has
+    (e.g. min and max, a placeholder). A dropdown's `options` are given in
+    `keys`, in the order shown (the schema keeps them sorted), and must be the
+    choices of the schema.
+    """
+    sub_section = _technique_class(technique).m_def.all_sub_sections[section]
+    quantity = sub_section.sub_section.all_quantities[name]
+    kwargs: dict[str, Any] = {'archive': f'{technique}.{section}.{name}', **keys}
+    kind = _setting_kind(quantity.type.standard_type())
+    if (kind == 'select') != ('options' in kwargs):
+        raise ValueError(f'{name}: only a dropdown has options, and it needs them')
+    if kind == 'select':
+        choices = quantity.type.serialize_self()['type_data']
+        if sorted(kwargs['options']) != sorted(choices):
+            raise ValueError(f'{name}: the options are not those of the schema')
+    if quantity.unit is not None and kind != 'number':
+        raise ValueError(f'{name}: only a number setting can have a unit')
+    if kind == 'number':
+        kwargs.update(
+            _dashboard_unit(quantity) if quantity.unit is not None else {'unit': None}
+        )
+    return field(f'{technique}_{name}', label, kind, **kwargs)
+
+
+def _setting_kind(type_: str) -> str:
+    """The field kind of a setting of the schema type `type_` (standard_type())."""
+    if type_ == 'enum':
+        return 'select'
+    if type_ == 'datetime':
+        return 'timestamp'
+    if type_.startswith('int'):
+        return 'integer'
+    if type_.startswith('float'):
+        return 'number'
+    raise ValueError(f'No setting field for the type {type_}')
+
+
+def _options(choices) -> dict:
+    return {'options': list(choices)}
+
+
+def _gun_limits(name: str) -> dict:
+    return {'min': 0, 'max': RHEED_GUN_LIMITS[name][0]}
+
+
+# The settings of a technique, entered by hand: per technique the headings
+# they are shown under (after its data files and comments), each with the
+# sub-section the settings are stored in and (name, label[, other field keys]).
+SETTINGS_LAYOUT: dict[str, list[tuple[str, str, list[tuple]]]] = {
     'rheed': [
         (
             'RHEED camera: general',
-            _settings(
-                'rheed',
-                'camera_settings',
-                [('image_type', 'Image type', 'select', RHEED_IMAGE_TYPES)],
-            ),
+            'camera_settings',
+            [('image_type', 'Image type', _options(RHEED_IMAGE_TYPES))],
         ),
         (
             'RHEED camera: acquisition settings',
-            _settings(
-                'rheed',
-                'camera_settings',
-                [
-                    ('exposure_time', 'Exposure time', 'number', 'ms'),
-                    ('frames_averaged', 'Average (frames)', 'integer', None),
-                    (
-                        'background_subtraction',
-                        'Background subtraction',
-                        'number',
-                        None,
-                    ),
-                    ('tracking', 'Tracking', 'select', RHEED_TRACKING),
-                    ('delay', 'Delay', 'number', 's'),
-                ],
-            ),
+            'camera_settings',
+            [
+                ('exposure_time', 'Exposure time'),
+                ('frames_averaged', 'Average (frames)'),
+                ('background_subtraction', 'Background subtraction'),
+                ('tracking', 'Tracking', _options(RHEED_TRACKING)),
+                ('delay', 'Delay'),
+            ],
         ),
         (
             'RHEED camera: image properties',
-            _settings(
-                'rheed',
-                'camera_settings',
-                [
-                    ('width', 'Width (pixels)', 'integer', None),
-                    ('height', 'Height (pixels)', 'integer', None),
-                    ('mode', 'Mode', 'select', RHEED_IMAGE_MODES),
-                    ('bit_depth', 'Bit depth', 'integer', None),
-                    ('compression', 'Compression', 'select', RHEED_COMPRESSIONS),
-                ],
-            ),
+            'camera_settings',
+            [
+                ('width', 'Width (pixels)'),
+                ('height', 'Height (pixels)'),
+                ('mode', 'Mode', _options(RHEED_IMAGE_MODES)),
+                ('bit_depth', 'Bit depth'),
+                ('compression', 'Compression', _options(RHEED_COMPRESSIONS)),
+            ],
         ),
         (
             'RHEED camera: time',
-            _settings(
-                'rheed',
-                'camera_settings',
-                [
-                    (
-                        'data_recorded',
-                        'Data recorded',
-                        'timestamp',
-                        None,
-                        {
-                            'placeholder': TIMESTAMP_EXAMPLE,
-                            'help': 'As KSA 400 shows it, on the lab clock.',
-                        },
-                    ),
-                    ('elapsed_time', 'Elapsed time', 'number', 's'),
-                ],
-            ),
+            'camera_settings',
+            [
+                (
+                    'data_recorded',
+                    'Data recorded',
+                    {
+                        'placeholder': TIMESTAMP_EXAMPLE,
+                        'help': 'As KSA 400 shows it, on the lab clock.',
+                    },
+                ),
+                ('elapsed_time', 'Elapsed time'),
+            ],
         ),
         (
             'RHEED gun',
-            _settings(
-                'rheed',
-                'gun_settings',
-                [
-                    (
-                        'voltage',
-                        'Voltage',
-                        'number',
-                        'kV',
-                        {'min': 0, 'max': RHEED_GUN_MAX_VOLTAGE_KV},
-                    ),
-                    (
-                        'filament_current',
-                        'Filament current',
-                        'number',
-                        'A',
-                        {'min': 0, 'max': RHEED_GUN_MAX_FILAMENT_CURRENT_A},
-                    ),
-                ],
-            ),
+            'gun_settings',
+            [
+                ('voltage', 'Voltage', _gun_limits('voltage')),
+                (
+                    'filament_current',
+                    'Filament current',
+                    _gun_limits('filament_current'),
+                ),
+            ],
         ),
     ],
     'mic': [
         (
             'MIC: wafer parameters',
-            _settings(
-                'mic',
-                'settings',
-                [
-                    (
-                        'wafer_thickness',
-                        'Thickness',
-                        'number',
-                        'um',
-                        {'unit_label': 'µm'},
-                    ),
-                    ('wafer_diameter', 'Diameter', 'number', 'mm'),
-                    ('wafer_material', 'Wafer material', 'select', MIC_WAFER_MATERIALS),
-                    ('biaxial_modulus', 'Biaxial modulus', 'number', 'GPa'),
-                    (
-                        'initial_bow',
-                        'Initial bow',
-                        'number',
-                        'um',
-                        {'unit_label': 'µm'},
-                    ),
-                ],
-            ),
+            'settings',
+            [
+                ('wafer_thickness', 'Thickness'),
+                ('wafer_diameter', 'Diameter'),
+                ('wafer_material', 'Wafer material', _options(MIC_WAFER_MATERIALS)),
+                ('biaxial_modulus', 'Biaxial modulus'),
+                ('initial_bow', 'Initial bow'),
+            ],
         ),
         (
             'MIC: derivation parameters',
-            _settings(
-                'mic',
-                'settings',
-                [
-                    ('process_noise_variance', 'Proc. n. variance', 'integer', None),
-                    ('derivation_method', 'Method', 'select', MIC_DERIVATION_METHODS),
-                    (
-                        'polynomial_order',
-                        'Polynomial order',
-                        'integer',
-                        None,
-                        {'min': 1},
-                    ),
-                    ('window_length', 'Window length', 'integer', None),
-                ],
-            ),
+            'settings',
+            [
+                ('process_noise_variance', 'Proc. n. variance'),
+                ('derivation_method', 'Method', _options(MIC_DERIVATION_METHODS)),
+                ('polynomial_order', 'Polynomial order', {'min': 1}),
+                ('window_length', 'Window length'),
+            ],
         ),
         (
             'MIC: measurement filtering',
-            _settings(
-                'mic',
-                'settings',
-                [
-                    ('filter_points', 'Number of points', 'integer', None),
-                    ('filter_method', 'Method', 'select', MIC_FILTER_METHODS),
-                    ('filter', 'Filter', 'select', MIC_FILTERS),
-                ],
-            ),
+            'settings',
+            [
+                ('filter_points', 'Number of points'),
+                ('filter_method', 'Method', _options(MIC_FILTER_METHODS)),
+                ('filter', 'Filter', _options(MIC_FILTERS)),
+            ],
         ),
         (
             'MIC: decimation',
-            _settings(
-                'mic',
-                'settings',
-                [
-                    ('decimation_points', 'Number of points', 'integer', None),
-                    ('decimation_method', 'Method', 'select', MIC_DECIMATION_METHODS),
-                ],
-            ),
+            'settings',
+            [
+                ('decimation_points', 'Number of points'),
+                ('decimation_method', 'Method', _options(MIC_DECIMATION_METHODS)),
+            ],
         ),
     ],
 }
+
+
+def _row_field(technique: str, section: str, row: tuple) -> dict:
+    name, label, *keys = row
+    return _setting_field(technique, section, name, label, **(keys[0] if keys else {}))
+
+
+def technique_settings() -> dict:
+    """The settings fields of each technique, as (group, fields) per heading."""
+    return {
+        technique: [
+            (group, [_row_field(technique, section, row) for row in rows])
+            for group, section, rows in layout
+        ]
+        for technique, layout in SETTINGS_LAYOUT.items()
+    }
 
 
 def in_situ_fields():
@@ -339,6 +346,7 @@ def in_situ_fields():
             group=group,
         ),
     ]
+    settings_of = technique_settings()
     for technique, (label, files) in IN_SITU_TECHNIQUES.items():
         on = {'key': technique, 'equals': True}
         fields.append(
@@ -389,7 +397,7 @@ def in_situ_fields():
                 group=label,
             )
         )
-        for group, settings in TECHNIQUE_SETTINGS.get(technique, ()):
+        for group, settings in settings_of.get(technique, ()):
             fields += [
                 dict(setting, visible_if=on, group=group) for setting in settings
             ]

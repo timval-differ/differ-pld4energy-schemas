@@ -4,18 +4,15 @@
  * and steps of the form in sections.js.
  */
 
-import {CHOICE_KINDS, awaitingData, choiceOptions, fileThumbnail, fillSelect, releaseImages, removeFile, renderSampleMask, renderStepChoices} from './fields.js';
-import {app, client, compute, evaluate, fileSources, stepTimeWarnings} from './state.js';
+import {CHOICE_KINDS, UPDATERS, awaitingData, choiceOptions, fillSelect, releaseImages} from './fields.js';
+import {app, client, evaluate, stepTimeWarnings} from './state.js';
 import {askConfirm, logbookItem, newLogbook, openLogbook, openLogbookDialog} from './dialogs.js';
 import {databaseCard, searchEntries} from './lookups.js';
-import {displayName, parsePending} from './files.js';
 import {el} from './dom.js';
 import {errorsFor, section, syncMasks} from './form.js';
 import {findDrafts, openNomadDraft} from './drafts.js';
-import {formatNumber} from './util.js';
 import {go, renderChips, renderNav} from './nav.js';
 import {itemTitle, renderList, renderObject, renderSteps} from './sections.js';
-import {renderFileCharts} from './charts.js';
 import {renderSave, updateSaveState} from './save.js';
 import {showBanner} from './banner.js';
 
@@ -40,25 +37,7 @@ export function refresh() {
     if (CHOICE_KINDS.includes(kind) && document.activeElement !== r.input) {
       fillSelect(r.input, choiceOptions(r.field, r.local), value, r.field);
     }
-    if (kind === 'computed') {
-      const computed = compute(r.field.compute, r.local, root);
-      r.input.textContent = computed === null ? '–'
-        : (typeof computed === 'number' ? `${formatNumber(computed)} ${r.field.unit_label || ''}` : computed);
-    }
-    if (kind === 'files') {
-      r.fileList.replaceChildren(...(value || []).map((name, index) => el('div', {class: 'file-row'},
-        fileThumbnail(name),
-        el('span', {class: 'file-name'}, displayName(name)),
-        el('span', {class: 'file-pending'}, parsePending(name) ? 'uploaded on save' : ''),
-        el('button', {
-          type: 'button', class: 'btn btn-text btn-icon btn-danger', title: 'Remove file',
-          onclick: () => removeFile(r.local, r.field.key, r.path, index),
-        }, '✕'))));
-      if (!(value || []).length) r.fileList.append(el('span', {class: 'muted'}, 'No files added'));
-      if (r.charts && visible) renderFileCharts(r, value, fileSources());
-    }
-    if (kind === 'step_choice') renderStepChoices(r);
-    if (kind === 'sample_mask') renderSampleMask(r);
+    if (Object.hasOwn(UPDATERS, kind)) UPDATERS[kind](r, value, visible);
     if (r.field.required && r.field.required_if) {
       const label = r.wrap.querySelector('label');
       if (label) label.classList.toggle('required', evaluate(r.field.required_if, r.local, root));

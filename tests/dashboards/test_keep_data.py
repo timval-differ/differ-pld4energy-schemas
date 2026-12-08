@@ -12,7 +12,7 @@ from helpers import pld_forms as pld
 from helpers import sputter_forms as sputter
 
 from differ_pld4e_schemas.dashboards import pld_logbook_dashboard_entry_point
-from differ_pld4e_schemas.dashboards.common.convert import UnsafeLogbookFile
+from differ_pld4e_schemas.dashboards.common.logbook_files import UnsafeLogbookFile
 
 LOGBOOK = 'LA-PLD_2026-10-22_0915_STO_on_Si.archive.json'
 SAMPLE = 'LA-PLD_2026-10-22_09_15_S01.archive.json'

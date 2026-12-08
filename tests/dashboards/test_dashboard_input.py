@@ -14,11 +14,11 @@ from differ_pld4e_schemas.dashboards import (
     pld_logbook_dashboard_entry_point,
     sputter_logbook_dashboard_entry_point,
 )
-from differ_pld4e_schemas.dashboards.common.convert import (
+from differ_pld4e_schemas.dashboards.common.logbook_files import (
     UnsafeLogbookFile,
     is_logbook_file,
 )
-from differ_pld4e_schemas.dashboards.common.samples import own_sample_file
+from differ_pld4e_schemas.dashboards.common.sample_files import own_sample_file
 from differ_pld4e_schemas.dashboards.pld_logbook.convert import (
     form_to_files as pld_form_to_files,
 )

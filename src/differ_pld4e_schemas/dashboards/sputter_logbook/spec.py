@@ -29,8 +29,8 @@ from differ_pld4e_schemas.sps_deposition import (
 from differ_pld4e_schemas.target import SputterTarget
 
 from ..common.fields import comments, field, number, sample_mask, step_comments
-from ..common.in_situ import in_situ_section, logfiles_section
-from ..common.samples import sample_section
+from ..common.in_situ_form import in_situ_section, logfiles_section
+from ..common.sample_spec import sample_section
 from ..common.sections import logbook_spec, run_section, targets_section
 from ..common.steps import (
     gas_fields,

@@ -14,7 +14,8 @@ import {changed, newForm, newItem, section} from './form.js';
 import {copyFromRef, databaseUpload, loadReferences, loadUploads, searchEntries} from './lookups.js';
 import {logLine} from './save.js';
 import {app, checkedEdit, client, formUpload, madeHere, toNumber} from './state.js';
-import {confirmReplace, go, render} from './view.js';
+import {confirmReplace, render} from './view.js';
+import {go} from './nav.js';
 
 export function openDialog(title, content) {
   document.getElementById('dialog-title').textContent = title;

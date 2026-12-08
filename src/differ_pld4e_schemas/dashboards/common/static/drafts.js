@@ -12,7 +12,8 @@ import {loadUploads} from './lookups.js';
 import {checkSession, logLine, renderLog, updateSaveState, uploadPendingFiles} from './save.js';
 import {showBanner} from './banner.js';
 import {app, checkedEdit, client, UNVERIFIED_EDIT, validateDraft} from './state.js';
-import {confirmReplace, go, refresh} from './view.js';
+import {confirmReplace, refresh} from './view.js';
+import {go} from './nav.js';
 
 const DRAFT_VERSION = 1;
 

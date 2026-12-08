@@ -34,7 +34,7 @@ Field keys:
     help         short explanation shown under the field
     min, max     limits of a number
     chart        for `files` of exported data: how the page reads and plots
-                 them, see FILE_CHARTS in common/in_situ.py
+                 them, see FILE_CHARTS in common/in_situ_form.py
     accept       for `files`: the file types offered, as for <input accept>
     technique    for `files`: the in-situ technique the files belong to
     placeholder  example text shown in an empty input
@@ -145,3 +145,14 @@ def sample_mask(**kwargs):
 def step_comments():
     """Comments of a process step: `comment` of the native step."""
     return comments(archive='comment')
+
+
+def select(key, label, options, default=None, **kwargs):
+    return field(
+        key,
+        label,
+        'select',
+        options=list(options),
+        default=default or options[0],
+        **kwargs,
+    )

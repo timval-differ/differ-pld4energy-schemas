@@ -55,7 +55,10 @@ differ-pld4energy-schemas/
 │   ├── target.py                PLD and sputter target database entries
 │   ├── laser.py, gas.py,        laser calibration, background gases,
 │   │   stages.py                heater and target stages
-│   ├── in_situ.py               in-situ techniques; reads and plots exported data files
+│   ├── in_situ/                 in-situ techniques; reads and plots exported data files:
+│   │                            one module per technique (rheed, mic, laeds, se), the
+│   │                            parts they share (common, plotting, settings) and the
+│   │                            measurement holding them (container)
 │   ├── woollam.py               reads CompleteEASE ellipsometry exports (no NOMAD code)
 │   ├── composition.py,          chemical formulas → elements (native search),
 │   │   database.py,             the target and substrate database upload,
@@ -66,8 +69,10 @@ differ-pld4energy-schemas/
 │   │                            targets, substrate types
 │   └── dashboards/
 │       ├── __init__.py          the three dashboard entry points
-│       ├── pld_logbook/         PLD dashboard: spec.py, rules.py, convert.py
-│       ├── sputter_logbook/     sputter dashboard: the same three files
+│       ├── pld_logbook/         PLD dashboard: spec.py, rules.py, convert.py; the
+│       │                        form's fields in systems.py, laser_fields.py,
+│       │                        stage_fields.py and step_fields.py
+│       ├── sputter_logbook/     sputter dashboard: spec.py, rules.py, convert.py
 │       ├── publication/         export for publication: app.py, jobs.py
 │       │                        (background exports), source.py (reads uploads
 │       │                        as the user), static/
@@ -75,13 +80,16 @@ differ-pld4energy-schemas/
 │           ├── app.py           the FastAPI app (create_app) and its endpoints
 │           ├── entry_point.py   LogbookDashboardEntryPoint: loads a dashboard's parts
 │           ├── fields.py        building blocks of a form definition (field(), …)
-│           ├── values.py        conditions, numbers, dates, step times
+│           ├── values.py        conditions, numbers, dates and times, step times
 │           ├── rules.py         LogbookRules: computed values and validation
-│           ├── samples.py       the Samples section and the Sample files
+│           ├── sample_spec.py   the Samples section of the form
+│           ├── samples.py       sample IDs and names, the samples a step can choose
+│           ├── sample_files.py  the Sample files: made, overwritten, read back
 │           ├── archive.py       form values ⇄ archive quantities (units)
 │           ├── convert.py       LogbookConverter: form ⇄ archive files
+│           ├── logbook_files.py logbook and draft file names, which a save may overwrite
 │           ├── steps.py         field groups every system has
-│           ├── in_situ.py       in-situ and logfiles sections, shared by PLD and SPS
+│           ├── in_situ_form.py  in-situ and logfiles sections, shared by PLD and SPS
 │           ├── sections.py      run and targets sections, frame of the form definition
 │           └── static/          the page (HTML, CSS, ES modules), no build step
 ├── tests/
@@ -121,11 +129,11 @@ method, elements and lab ID; see [Search](explanation.md#search).
 - **Systems** are kept apart by class hierarchy: a step must inherit from its
   system's step class (`SAPLDStep`, `LAPLDStep`, `SPSStep`) to be offered in
   that logbook; shared content lives in base classes and `process_steps.py`.
-- **Exported data files** (RHEED, MIC) are read in `in_situ.py`. Instrument
+- **Exported data files** (RHEED, MIC) are read in `in_situ/`. Instrument
   exports come in several encodings (the MIC export has a Latin-1 header), so
   they are read as bytes and decoded as a whole (`decode_export`). The
   dashboard's `charts.js` reads the same files in the browser to plot them on
-  the page and in the PDF report (`FILE_CHARTS` in `common/in_situ.py`).
+  the page and in the PDF report (`FILE_CHARTS` in `common/in_situ_form.py`).
 
 ## Part 2: the dashboards
 
@@ -196,12 +204,15 @@ transpiler; Node is only used to type-check and test them.
 | `drafts.js` | Drafts kept in this browser and as plain files in NOMAD. | `nomad-api.js`, `files.js`, `util.js`, the page's modules |
 | `lookups.js` | Lookups in NOMAD: the user, entries, the target and substrate database, references, uploads. | `nomad-api.js`, `dom.js`, `util.js`, the page's modules |
 | `fields.js` | The controls of the fields: inputs, choices, repeating rows, files with thumbnails, step choices, sample masks. | `dom.js`, `nomad-api.js`, `files.js`, `util.js`, the page's modules |
-| `view.js` | Problems and navigation (`refresh`, `go`, `render`), the start page, and the sections, lists and steps. | `config.js`, `dom.js`, `charts.js`, `files.js`, `util.js`, the page's modules |
+| `view.js` | Problems shown on the page (`refresh`), rendering the current section (`render`) and the start page. | `dom.js`, `banner.js`, `charts.js`, `files.js`, `util.js`, the page's modules |
+| `nav.js` | The side navigation and the problem chips (`navSections`, `go`). | `dom.js`, the page's modules |
+| `sections.js` | The sections of the form: object sections, lists of items and the process steps (`itemTitle`). | `config.js`, `dom.js`, the page's modules |
 | `dialogs.js` | The page's own dialogs, and starting, opening and adding logbooks, recipes, targets and substrates. | `dom.js`, `nomad-api.js`, `util.js`, the page's modules |
 | `save.js` | The save page and saving: uploading files, building the archive files, the save log. | `config.js`, `dom.js`, `nomad-api.js`, `files.js`, the page's modules |
 | `report.js` | The PDF report of the logbook. | `pdf.js`, `charts.js`, `dom.js`, `files.js`, `util.js`, the page's modules |
-| `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js` |
-| `charts.js` | Reading and plotting exported data files (text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ.py` reads them). | `dom.js`, `files.js`, `util.js` |
+| `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js`, `values.js` |
+| `values.js` | Reading form values without state: conditions, numbers, dates, times and timestamps, the counterpart of `values.py`. | – |
+| `charts.js` | Reading and plotting exported data files (text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ/` reads them). | `dom.js`, `files.js`, `util.js` |
 | `files.js` | Data files chosen but not uploaded yet: the `pending:<id>/<name>` tokens in the form, and the folders and unique names a save uploads them to. | – |
 | `nomad-api.js` | Requests to NOMAD (with the session cookie) and to the dashboard's API. | `config.js`, `util.js` |
 | `pdf.js` | A small PDF writer for the report, with the plots of its data files (the sandboxed frame ignores `window.print()`). | `charts.js`, `util.js` |
@@ -306,9 +317,9 @@ to, so both sides check:
 | Risk | Checked by |
 | --- | --- |
 | A draft that sends the save into another upload | The page: `checkedEdit` keeps a draft's logbook only if it is in the draft's own upload and has a name the dashboard makes; checked again before every save. |
-| Overwriting a file that is not the opened logbook | The server: `is_logbook_file` (`common/convert.py`) allows only `{system}_{date}_{hhmm}[_{name}].archive.json`; anything else is saved as a new logbook. |
+| Overwriting a file that is not the opened logbook | The server: `is_logbook_file` (`common/logbook_files.py`) allows only `{system}_{date}_{hhmm}[_{name}].archive.json`; anything else is saved as a new logbook. |
 | A target or substrate from outside the database | The page and the server (`database_reference_error`), against the database the page sends. That is a check of the logbook's content, not of rights: a user may name any upload as their database, and NOMAD's permissions decide what they can read and write. |
-| Overwriting another sample's file | The server: `own_sample_file` (`common/samples.py`) allows a Sample file only if it is the file of that sample's ID; else the link is kept and a warning shown. |
+| Overwriting another sample's file | The server: `own_sample_file` (`common/sample_files.py`) allows a Sample file only if it is the file of that sample's ID; else the link is kept and a warning shown. |
 | Paths that leave the upload or change the request | The page: `uploadPath` (`util.js`) checks the upload id and encodes every part. |
 | Forms of the wrong shape | The server: 400 or 422 instead of 500 (`malformed_request` in `common/app.py`). |
 | Injected HTML | The page builds every element with `el()` and text nodes; there is no `innerHTML`. |
@@ -449,15 +460,15 @@ dependencies weekly.
 | --- | --- | --- |
 | add a field to an entry type | the section in its module; `docs/reference` | [Adding or changing a section](../how_to/contribute_to_this_plugin.md#adding-or-changing-a-section) |
 | show a schema field in a dashboard | `<name>/spec.py` | [Add or change a dashboard field](../how_to/contribute_to_this_plugin.md#add-or-change-a-dashboard-field) |
-| add a process step type | the schema module (step class of its system) and `spec.py` (a variant) | [Steps and sections](../how_to/contribute_to_this_plugin.md#steps-and-sections) |
+| add a process step type | the schema module (step class of its system) and a variant in `step_variants` (`pld_logbook/step_fields.py`, `sputter_logbook/spec.py`) | [Steps and sections](../how_to/contribute_to_this_plugin.md#steps-and-sections) |
 | add a computed value | the dashboard's `rules.py` (`extra_computed`) and `COMPUTED` in `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |
 | add a field kind or a field key | `common/fields.py` (`KNOWN_KINDS`, `FIELD_KEYS`, docstring), `values.py`/`rules.py`, `static/rules.js` and `fields.js` (rendering) | [The form definition is the contract](#the-form-definition-is-the-contract) |
 | add a section or step variant key | `pld_logbook/spec.py` (docstring), `SECTION_KEYS`/`VARIANT_KEYS` in `tests/dashboards/test_spec_contract.py`, and the code that reads it | [The form definition is the contract](#the-form-definition-is-the-contract) |
 | set up the database upload, or turn dashboards off | `nomad.yaml` at the distribution root | [Configuration](#configuration) |
 | change validation | `common/rules.py` and `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |
-| change what is saved | `common/convert.py` (or the dashboard's `convert.py`), `common/samples.py` | [What happens when a logbook is saved](#what-happens-when-a-logbook-is-saved) |
+| change what is saved | `common/convert.py` (or the dashboard's `convert.py`), `common/sample_files.py` | [What happens when a logbook is saved](#what-happens-when-a-logbook-is-saved) |
 | change the page | `static/app.js`, or the module the code belongs to | [The page](#the-page-es-modules-without-a-build-step) |
-| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ.py` and `static/charts.js` | `FILE_CHARTS` in `common/in_situ.py` |
+| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ/` and `static/charts.js` | `FILE_CHARTS` in `common/in_situ_form.py` |
 | add a dashboard for another system | a new folder like `sputter_logbook/` (spec, rules, convert, app, `__init__.py` with the entry point), export the entry point from `dashboards/__init__.py`, and register it under `[project.entry-points."nomad.plugin"]` in `pyproject.toml` | `dashboards/__init__.py` |
 | change what an export for publication holds, or how it rewrites references | `snapshot.py` | [Part 3: the publication dashboard](#part-3-the-publication-dashboard) |
 | change the docs | `docs/`, `mkdocs.yml` | [Contribute to the documentation](../how_to/contribute_to_the_documentation.md) |

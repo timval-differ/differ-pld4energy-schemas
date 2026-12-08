@@ -13,14 +13,13 @@ import pytest
 
 from differ_pld4e_schemas.dashboards.common import fields as fields_module
 from differ_pld4e_schemas.dashboards.common.rules import LEVELS
-from differ_pld4e_schemas.dashboards.common.samples import MADE_HERE
 from differ_pld4e_schemas.dashboards.pld_logbook import rules as pld_rules
 from differ_pld4e_schemas.dashboards.pld_logbook.spec import form_spec as pld_spec
 from differ_pld4e_schemas.dashboards.sputter_logbook import rules as sputter_rules
 from differ_pld4e_schemas.dashboards.sputter_logbook.spec import (
     form_spec as sputter_spec,
 )
-from differ_pld4e_schemas.sample import NEW_SAMPLE
+from differ_pld4e_schemas.sample import MADE_HERE, NEW_SAMPLE
 from differ_pld4e_schemas.sps_deposition import INCH
 
 STATIC = Path(fields_module.__file__).parent / 'static'
@@ -150,29 +149,38 @@ def test_computed_values_are_known(spec, rules):
     assert names <= in_script
 
 
+def _section_problems(section: dict, systems: list) -> list[str]:
+    """What is wrong with one section of a form definition, but its fields."""
+    key = section.get('key')
+    problems = []
+    if section.get('kind') not in SECTION_KINDS:
+        problems.append(f'{key}: unknown kind {section.get("kind")!r}')
+    if set(section) - SECTION_KEYS:
+        problems.append(f'{key}: unknown keys {sorted(set(section) - SECTION_KEYS)}')
+    field_keys = {f['key'] for f in section.get('fields') or []}
+    for unique in section.get('unique') or []:
+        if unique not in field_keys:
+            problems.append(f'{key}: unique key {unique!r} is not a field')
+    if section.get('kind') == 'variant_list':
+        for name, variant in section['variants'].items():
+            if set(variant) - VARIANT_KEYS:
+                problems.append(f'{key}[{name}]: unknown keys')
+            if set(variant['sections']) != set(systems):
+                problems.append(f'{key}[{name}]: needs a section for every system')
+    return problems
+
+
 @pytest.mark.parametrize('spec, rules', DASHBOARDS)
 def test_sections_are_well_formed(spec, rules):
-    problems = []
-    variants = {}
-    for section in spec['sections']:
-        key = section.get('key')
-        if section.get('kind') not in SECTION_KINDS:
-            problems.append(f'{key}: unknown kind {section.get("kind")!r}')
-        if set(section) - SECTION_KEYS:
-            problems.append(
-                f'{key}: unknown keys {sorted(set(section) - SECTION_KEYS)}'
-            )
-        field_keys = {f['key'] for f in section.get('fields') or []}
-        for unique in section.get('unique') or []:
-            if unique not in field_keys:
-                problems.append(f'{key}: unique key {unique!r} is not a field')
-        if section.get('kind') == 'variant_list':
-            variants = section['variants']
-            for name, variant in variants.items():
-                if set(variant) - VARIANT_KEYS:
-                    problems.append(f'{key}[{name}]: unknown keys')
-                if set(variant['sections']) != set(spec['systems']):
-                    problems.append(f'{key}[{name}]: needs a section for every system')
+    problems = [
+        problem
+        for section in spec['sections']
+        for problem in _section_problems(section, spec['systems'])
+    ]
+    variant_lists = [
+        s['variants'] for s in spec['sections'] if s.get('kind') == 'variant_list'
+    ]
+    variants = variant_lists[-1] if variant_lists else {}
     for section in spec['sections']:
         aspect = (section.get('requirement') or {}).get('from_steps')
         if aspect is None:

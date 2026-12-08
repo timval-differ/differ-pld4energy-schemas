@@ -16,10 +16,12 @@ from ..common.archive import (
     fill,
     read,
 )
-from ..common.convert import LogbookConverter, run_file_stem, sections_of
+from ..common.convert import LogbookConverter, sections_of
+from ..common.logbook_files import run_file_stem
 from ..common.rules import section_requirement
 from .rules import RULES
-from .spec import DRAFT_DIR, LOGBOOK_SECTIONS
+from .spec import DRAFT_DIR
+from .systems import LOGBOOK_SECTIONS
 
 __all__ = [
     'SKIPPED_KINDS',

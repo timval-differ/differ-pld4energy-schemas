@@ -73,7 +73,7 @@ function escapeRegExp(text) {
 
 /*
  * Whether `name` is a logbook file this dashboard makes, mirroring
- * is_logbook_file in common/convert.py. Only such a file may be overwritten
+ * is_logbook_file in common/logbook_files.py. Only such a file may be overwritten
  * when an opened logbook is saved; the server checks it again.
  */
 function isLogbookFile(name) {

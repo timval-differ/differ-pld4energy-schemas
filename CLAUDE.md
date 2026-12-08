@@ -20,15 +20,17 @@ stop that from happening again.
 - **File size:** if a Python module is over about 400 lines, or a JS module over about
   300, and your change makes it bigger, say so and suggest where to split it before
   you go on. Don't add another technique, system or job to a file that already holds
-  several. When you split a module, keep every public name importable from the old
-  path (the `pyproject.toml` entry points and the NOMAD schema paths depend on them).
+  several. When you split a module that defines sections or is named in the
+  `pyproject.toml` entry points, keep every public name importable from the old path:
+  archives store section paths such as `differ_pld4e_schemas.in_situ.<Section>`. Other
+  modules (e.g. the dashboard internals) need no re-exports: update their importers.
 - **Complexity:** don't raise `max-complexity` in `pyproject.toml`, and don't add
   `# noqa: C901`. Split the function instead.
 
 ## One source of truth
 
 - **Settings, units and axis titles are defined in the schema.** The dashboard
-  (`dashboards/common/in_situ.py`, `FILE_CHARTS`, `TECHNIQUE_SETTINGS`) should read
+  (`dashboards/common/in_situ_form.py`, `FILE_CHARTS`, `TECHNIQUE_SETTINGS`) should read
   them from the schema quantities, not write them out again. If the dashboard has
   to list one by hand for now, add a test that fails when the two go out of step.
 - **Don't keep a hand-written list of a class's quantities next to that class** (for
@@ -43,7 +45,7 @@ stop that from happening again.
   example LA-EDS energy in keV, whether it came from a file or was typed in). A new
   plot gets a test that checks its axis unit.
 - **Dates and times:** parse them with the shared helper
-  (`dashboards/common/convert.py` `parse_datetime`), not with a new
+  (`dashboards/common/values.py` `parse_datetime`), not with a new
   `fromisoformat`/`strptime` call. The package needs Python ≥ 3.11, so
   `fromisoformat` already accepts a trailing `Z`; don't add `.replace('Z', ...)`.
 

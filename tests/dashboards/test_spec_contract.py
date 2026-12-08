@@ -13,14 +13,13 @@ import pytest
 
 from differ_pld4e_schemas.dashboards.common import fields as fields_module
 from differ_pld4e_schemas.dashboards.common.rules import LEVELS
-from differ_pld4e_schemas.dashboards.common.samples import MADE_HERE
 from differ_pld4e_schemas.dashboards.pld_logbook import rules as pld_rules
 from differ_pld4e_schemas.dashboards.pld_logbook.spec import form_spec as pld_spec
 from differ_pld4e_schemas.dashboards.sputter_logbook import rules as sputter_rules
 from differ_pld4e_schemas.dashboards.sputter_logbook.spec import (
     form_spec as sputter_spec,
 )
-from differ_pld4e_schemas.sample import NEW_SAMPLE
+from differ_pld4e_schemas.sample import MADE_HERE, NEW_SAMPLE
 from differ_pld4e_schemas.sps_deposition import INCH
 
 STATIC = Path(fields_module.__file__).parent / 'static'

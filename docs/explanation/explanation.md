@@ -204,7 +204,7 @@ deposition.
 
 The SPS shares its chamber with the PLDs, so its logbook has the same in-situ
 measurements (`in_situ_measurements`, one form section defined once in
-`dashboards/common/in_situ.py`), the same system logfiles field and the same
+`dashboards/common/in_situ_form.py`), the same system logfiles field and the same
 recipe loader (`recipes.py`). The logfiles are only stored for now; reading
 process data from them is planned. What the two logbooks share is in
 `Logbook` (`logbook.py`), which both list first among their bases: those
@@ -465,8 +465,8 @@ differs (title, texts, draft folder, which steps grow films) comes from the
 - `values.py` evaluates conditions and reads form values;
 - `archive.py` maps form values to archive quantities, converting from the unit
   of the form field to the unit of the schema quantity with pint;
-- `samples.py` is the *Samples* section: its fields, sample IDs and names, and
-  the Sample files.
+- `sample_spec.py`, `samples.py` and `sample_files.py` are the *Samples*
+  section: its fields, the sample IDs and names, and the Sample files.
 
 ### Laser and targets follow the process steps
 

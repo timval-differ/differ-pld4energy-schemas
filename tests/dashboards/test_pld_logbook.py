@@ -41,12 +41,14 @@ from differ_pld4e_schemas.dashboards.common.archive import (
     quantity_of,
     to_form_value,
 )
-from differ_pld4e_schemas.dashboards.common.in_situ import in_situ_fields
+from differ_pld4e_schemas.dashboards.common.in_situ_form import in_situ_fields
 from differ_pld4e_schemas.dashboards.common.rules import (
     SKIPPED_TIME,
     step_time_warnings,
 )
+from differ_pld4e_schemas.dashboards.pld_logbook import laser_fields as laser_module
 from differ_pld4e_schemas.dashboards.pld_logbook import spec as spec_module
+from differ_pld4e_schemas.dashboards.pld_logbook import stage_fields, step_fields
 from differ_pld4e_schemas.dashboards.pld_logbook.convert import (
     archive_to_form,
     draft_path,
@@ -59,6 +61,7 @@ from differ_pld4e_schemas.dashboards.pld_logbook.rules import (
     validate,
     validate_draft,
 )
+from differ_pld4e_schemas.dashboards.pld_logbook.systems import LOGBOOK_SECTIONS
 from differ_pld4e_schemas.gas import GASES
 from differ_pld4e_schemas.laser import LaserCalibration, LaserParameters
 from differ_pld4e_schemas.pld_deposition import (
@@ -81,13 +84,15 @@ def test_spec_choices_match_schema():
     def schema_options(section, name):
         return enum_values(section, name)
 
-    assert set(spec_module.LASER_MODES) == schema_options(LaserParameters, 'laser_mode')
-    assert set(spec_module.MASK_SIZES) == schema_options(LaserParameters, 'mask_size')
-    assert '5x18' in spec_module.MASK_SIZES
-    assert set(spec_module.MAGNIFICATIONS) == schema_options(
+    assert set(laser_module.LASER_MODES) == schema_options(
+        LaserParameters, 'laser_mode'
+    )
+    assert set(laser_module.MASK_SIZES) == schema_options(LaserParameters, 'mask_size')
+    assert '5x18' in laser_module.MASK_SIZES
+    assert set(laser_module.MAGNIFICATIONS) == schema_options(
         LaserParameters, 'magnification'
     )
-    for system, section in spec_module.LOGBOOK_SECTIONS.items():
+    for system, section in LOGBOOK_SECTIONS.items():
         assert set(spec_module.CARRIERS[system]) == schema_options(
             section, 'substrate_carrier'
         )
@@ -236,7 +241,7 @@ def test_la_deposition_has_no_none_heater_scan():
 def test_target_stage_has_z_widths_and_speeds():
     errors = messages(validate(form(steps__1__start_z_position=None), SPEC))
     assert errors['steps.1.start_z_position'] == 'Required.'
-    keys = {f['key'] for f in spec_module.target_stage_fields()}
+    keys = {f['key'] for f in stage_fields.target_stage_fields()}
     assert 'scan_area' not in keys
     assert {
         'target_select',
@@ -354,12 +359,12 @@ def test_laser_and_targets_required_with_deposition():
 def test_optional_laser_step():
     spec = copy.deepcopy(SPEC)
     steps = next(s for s in spec['sections'] if s['key'] == 'steps')
-    steps['variants']['laser_anneal'] = spec_module.variant(
+    steps['variants']['laser_anneal'] = step_fields.variant(
         'Laser annealing',
         {'SA-PLD': 'SAPLDAnnealingStep', 'LA-PLD': 'LAPLDAnnealingStep'},
-        [*spec_module.laser_fields(), spec_module.pressure('Pressure')],
+        [*laser_module.laser_fields(), step_fields.pressure('Pressure')],
         laser='optional',
-        laser_keys={f['key'] for f in spec_module.laser_fields()},
+        laser_keys={f['key'] for f in laser_module.laser_fields()},
     )
     sections = {s['key']: s for s in spec['sections']}
     data = annealing_form()
@@ -1053,7 +1058,7 @@ def test_sa_logbook_section():
 
 
 def test_every_gas_is_in_the_gas_block():
-    keys = {f['key'] for f in spec_module.gas_fields()}
+    keys = {f['key'] for f in step_fields.gas_fields()}
     assert {f'gas_{gas}' for gas in GASES} <= keys
 
 

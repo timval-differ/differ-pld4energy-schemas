@@ -26,7 +26,7 @@ finds it (see [Explanation › Search](../explanation/explanation.md#search)).
 | Sputter Target | `SputterTarget` | `CompositeSystem` | `target.py` |
 | Sample | `Sample` | `CompositeSystem` | `sample.py` |
 | Substrate type | `SubstrateType` | nmp `CrystallineSubstrate` | `sample.py` |
-| PLD In-situ Techniques | `InSituTechniquesEntry` | `Measurement` | `in_situ.py` |
+| PLD In-situ Techniques | `InSituTechniquesEntry` | `Measurement` | `in_situ/container.py` |
 
 ## Logbooks
 

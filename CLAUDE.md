@@ -28,7 +28,7 @@ stop that from happening again.
 ## One source of truth
 
 - **Settings, units and axis titles are defined in the schema.** The dashboard
-  (`dashboards/common/in_situ.py`, `FILE_CHARTS`, `TECHNIQUE_SETTINGS`) should read
+  (`dashboards/common/in_situ_form.py`, `FILE_CHARTS`, `TECHNIQUE_SETTINGS`) should read
   them from the schema quantities, not write them out again. If the dashboard has
   to list one by hand for now, add a test that fails when the two go out of step.
 - **Don't keep a hand-written list of a class's quantities next to that class** (for
@@ -43,7 +43,7 @@ stop that from happening again.
   example LA-EDS energy in keV, whether it came from a file or was typed in). A new
   plot gets a test that checks its axis unit.
 - **Dates and times:** parse them with the shared helper
-  (`dashboards/common/convert.py` `parse_datetime`), not with a new
+  (`dashboards/common/values.py` `parse_datetime`), not with a new
   `fromisoformat`/`strptime` call. The package needs Python ≥ 3.11, so
   `fromisoformat` already accepts a trailing `Z`; don't add `.replace('Z', ...)`.
 

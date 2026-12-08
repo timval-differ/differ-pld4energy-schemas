@@ -1,8 +1,9 @@
 // @ts-check
 /*
  * Computed values and validation of a logbook form, for live feedback in the
- * browser. They mirror common/rules.py (and samples.py, values.py), which the
- * server applies again before it builds the archive files.
+ * browser. They mirror common/rules.py (and samples.py), which the server
+ * applies again before it builds the archive files. Reading values (numbers,
+ * dates, conditions) is in values.js, the counterpart of values.py.
  *
  * `createRules(ctx)` is the counterpart of `LogbookRules`: the rules read the
  * form definition (`ctx.spec`) and the entries found in NOMAD (`ctx.refs`)
@@ -13,6 +14,10 @@
 import {LEVELS, MADE_HERE, NEW_SAMPLE} from './constants.js';
 import {parsePending} from './files.js';
 import {pad, uploadOfRef} from './util.js';
+import {
+  clockMinutes, evaluate, fieldOptions, gText, isDate, isEmpty, isGroupedNumber, isTime, isTimestamp, lookup,
+  normalTime, stepMoments, toNumber,
+} from './values.js';
 
 /**
  * @typedef {object} RulesContext
@@ -27,101 +32,6 @@ import {pad, uploadOfRef} from './util.js';
  * @param {RulesContext} ctx
  */
 export function createRules(ctx) {
-  function lookup(key, local, root) {
-    if (!key.startsWith('/')) return local[key];
-    let value = root;
-    for (const part of key.replace(/^\/+|\/+$/g, '').split('/')) {
-      value = value && typeof value === 'object' ? value[part] : undefined;
-    }
-    return value;
-  }
-
-  function evaluate(condition, local, root) {
-    if (!condition) return true;
-    if (condition.all) return condition.all.every((c) => evaluate(c, local, root));
-    if (condition.any) return condition.any.some((c) => evaluate(c, local, root));
-    const value = lookup(condition.key, local, root);
-    if ('equals' in condition) {
-      if (typeof condition.equals === 'boolean') return Boolean(value) === condition.equals;
-      return value === condition.equals;
-    }
-    if ('in' in condition) return condition.in.includes(value);
-    if ('has_type' in condition) {
-      return (value || []).some((item) => item && condition.has_type.includes(item.type));
-    }
-    throw new Error('Unknown condition');
-  }
-
-  function fieldOptions(field, local, root) {
-    if (field.options_by) return field.options_by.map[lookup(field.options_by.key, local, root)] || [];
-    return field.options || [];
-  }
-
-  const NUMBER = /^[-+]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][-+]?[0-9]+)?$/;
-  // A comma that may group thousands ('12,000'), mirror values.THOUSANDS.
-  const THOUSANDS = /^[-+]?[1-9][0-9]{0,2},[0-9]{3}([eE][-+]?[0-9]+)?$/;
-
-  /* A decimal comma made a '.', or null if the comma is ambiguous (mirror values.decimal_comma). */
-  function decimalComma(text) {
-    if (!text.includes(',')) return text;
-    if (text.split(',').length > 2 || text.includes('.') || THOUSANDS.test(text)) return null;
-    return text.replace(',', '.');
-  }
-
-  /* A number as typed in the form (mirror values.to_number and its NUMBER). */
-  function toNumber(value) {
-    if (typeof value === 'boolean' || value === null || value === undefined) return null;
-    if (typeof value === 'number') return Number.isFinite(value) ? value : null;
-    if (typeof value === 'string') {
-      const text = decimalComma(value.trim());
-      if (text === null || !NUMBER.test(text)) return null;
-      const number = Number(text);
-      return Number.isFinite(number) ? number : null;
-    }
-    return null;
-  }
-
-  /* A number but for its commas, e.g. '12,000' (mirror values.is_grouped_number). */
-  function isGroupedNumber(value) {
-    return typeof value === 'string' && value.includes(',') && NUMBER.test(value.trim().replaceAll(',', ''));
-  }
-
-  /* A real date as yyyy-mm-dd, not 2026-02-30 (mirror values.parse_date). */
-  function isDate(value) {
-    const match = /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(typeof value === 'string' ? value : '');
-    if (!match) return false;
-    const [year, month, day] = match.slice(1).map(Number);
-    const moment = new Date(Date.UTC(year, month - 1, day));
-    return year >= 1 && moment.getUTCFullYear() === year
-      && moment.getUTCMonth() === month - 1 && moment.getUTCDate() === day;
-  }
-
-  /*
-   * A date and time as KSA 400 shows it, e.g. 'Mon Sep 21 11:59:09.213 2026':
-   * a real date whose day of the week is right (mirror values.parse_timestamp).
-   */
-  const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const TIMESTAMP = new RegExp(`^(${WEEKDAYS.join('|')}) (${MONTHS.join('|')}) +([0-9]{1,2}) `
-    + String.raw`([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\.([0-9]{1,3}))? ([0-9]{4})$`);
-  function isTimestamp(value) {
-    const match = TIMESTAMP.exec(typeof value === 'string' ? value.trim() : '');
-    if (!match) return false;
-    const [weekday, month, day, hour, minute, second, , year] = match.slice(1);
-    const moment = new Date(0);
-    // Not Date.UTC: it takes years 0-99 as 1900-1999.
-    moment.setUTCFullYear(Number(year), MONTHS.indexOf(month), Number(day));
-    return Number(year) >= 1 && moment.getUTCFullYear() === Number(year)
-      && moment.getUTCMonth() === MONTHS.indexOf(month) && moment.getUTCDate() === Number(day)
-      && Number(hour) < 24 && Number(minute) < 60 && Number(second) < 60
-      && WEEKDAYS[(moment.getUTCDay() + 6) % 7] === weekday;
-  }
-
-  /* hh:mm on a 24-hour clock (mirror values.parse_time). */
-  function isTime(value) {
-    return clockMinutes(value) !== null;
-  }
-
   /*
    * Computed values, by the name a `computed` field gives (mirror
    * LogbookRules.compute and the dashboards' extra_computed).
@@ -249,30 +159,8 @@ export function createRules(ctx) {
     return parts.join('_');
   }
 
-  /*
-   * A number as Python's f'{x:g}' writes it (sample._number_text): 6
-   * significant digits, without trailing zeros, in exponent notation below
-   * 1e-4 and from 1e6, e.g. 20, 12.5, 1.23457e+06, 5e-05.
-   */
-  function gText(x) {
-    if (x === 0) return Object.is(x, -0) ? '-0' : '0';
-    const [mantissa, exponentText] = x.toExponential(5).split('e');
-    const exponent = Number(exponentText);
-    const trim = (text) => (text.includes('.') ? text.replace(/0+$/, '').replace(/\.$/, '') : text);
-    if (exponent < -4 || exponent >= 6) {
-      return `${trim(mantissa)}e${exponent < 0 ? '-' : '+'}${String(Math.abs(exponent)).padStart(2, '0')}`;
-    }
-    return trim(x.toFixed(5 - exponent));
-  }
-
   function valueOf(field, local, root) {
     return field.kind === 'computed' ? compute(field.compute, local, root) : local[field.key];
-  }
-
-  /* Nothing entered: also a text of only spaces (mirror values.is_empty). */
-  function isEmpty(value) {
-    if (typeof value === 'string') return !value.trim();
-    return value === null || value === undefined || (Array.isArray(value) && !value.length);
   }
 
   const isTextList = (value) => Array.isArray(value) && value.every((v) => typeof v === 'string');
@@ -518,30 +406,6 @@ export function createRules(ctx) {
     return errors;
   }
 
-  function clockMinutes(value) {
-    return typeof value === 'string' && /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(value)
-      ? Number(value.slice(0, 2)) * 60 + Number(value.slice(3)) : null;
-  }
-
-  /*
-   * [start, end] of each step in minutes from the run's day, null where not
-   * given (mirror values.step_times): a time far (12 h) before the time before
-   * it is on the next day, e.g. 00:10 after 23:30.
-   */
-  function stepMoments(data) {
-    const run = data.run || {};
-    const day = 24 * 60;
-    let previous = isDate(run.date) ? clockMinutes(run.time) : null;
-    return (data.steps || []).map((step) => ['start_time', 'end_time'].map((key) => {
-      const clock = clockMinutes(step[key]);
-      if (clock === null || previous === null) return null;
-      let moment = Math.floor(previous / day) * day + clock;
-      if (previous - moment > 12 * 60) moment += day;
-      previous = moment;
-      return moment;
-    }));
-  }
-
   /* Steps that end before they start (mirror rules._validate_step_times). */
   function stepTimeErrors(data) {
     const errors = [];
@@ -568,14 +432,6 @@ export function createRules(ctx) {
       }
     }
     return warnings;
-  }
-
-  /* 24-hour hh:mm from what was typed, e.g. 930, 9:30 or 9.30 → 09:30; else as typed. */
-  function normalTime(value) {
-    const match = /^(\d{1,2})[:.]?(\d{2})$/.exec((value || '').trim());
-    if (!match) return value;
-    const time = `${match[1].padStart(2, '0')}:${match[2]}`;
-    return clockMinutes(time) === null ? value : time;
   }
 
   /* What a draft needs (mirror rules.validate_draft): it names the draft file. */

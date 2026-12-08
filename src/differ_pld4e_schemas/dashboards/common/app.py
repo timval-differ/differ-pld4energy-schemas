@@ -32,7 +32,7 @@ from pydantic import BaseModel, Field
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from .archive import SpecError
-from .convert import NotALogbook, UnsafeLogbookFile
+from .logbook_files import NotALogbook, UnsafeLogbookFile
 from .rules import step_time_warnings
 
 STATIC = Path(__file__).parent / 'static'

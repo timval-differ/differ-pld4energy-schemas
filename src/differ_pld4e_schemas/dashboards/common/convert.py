@@ -11,14 +11,12 @@ the schema quantities (SI), using the `unit` of each form field.
 
 from __future__ import annotations
 
-import re
 import uuid
-from datetime import UTC, datetime
 
 from differ_pld4e_schemas.gas import BACKGROUND_GAS, GASES, BackgroundGas
 from differ_pld4e_schemas.process_steps import RUN_SPECIFIC
 from differ_pld4e_schemas.sample import EXISTING_SAMPLE
-from differ_pld4e_schemas.time_zone import lab_instant, lab_wall_time
+from differ_pld4e_schemas.time_zone import lab_wall_time
 
 from .archive import (
     file_name_for,
@@ -30,103 +28,31 @@ from .archive import (
     to_archive_value,
     to_form_value,
 )
-from .in_situ import in_situ_to_archive, in_situ_to_form
+from .in_situ_form import in_situ_to_archive, in_situ_to_form
+from .logbook_files import (
+    DRAFT_SUFFIX,
+    LOGBOOK_KEYS,
+    NotALogbook,
+    UnsafeLogbookFile,
+    is_logbook_file,
+    run_file_stem,
+)
 from .rules import section_requirement
-from .samples import SAMPLE_KEYS, samples_to_archive, samples_to_form
+from .sample_files import SAMPLE_KEYS, samples_to_archive, samples_to_form
 from .values import (
     is_empty,
-    parse_date,
-    parse_time,
+    parse_datetime,
+    run_datetime,
+    seconds_between,
+    step_clock_times,
     step_times,
     to_number,
     visible_fields,
 )
 
-DRAFT_SUFFIX = '.draft.json'
-
-
-class UnsafeLogbookFile(ValueError):
-    """The logbook file a save would overwrite is not one this dashboard makes."""
-
-
-# Keys of a logbook the converter always writes, besides those of the fields.
-LOGBOOK_KEYS = frozenset(
-    {
-        'm_def',
-        'datetime',
-        'pvd_system',
-        'name',
-        'samples',
-        'targets',
-        'steps',
-        'load_recipe',
-    }
-)
-
-
-class NotALogbook(ValueError):
-    """The archive read into the form is not a logbook of this dashboard."""
-
-
-def is_logbook_file(name, systems) -> bool:
-    """
-    Whether `name` is a logbook file name as made by `run_file_stem`:
-    `{system}_{yyyy-mm-dd}_{hhmm}[_{name}].archive.json`. Sample files
-    (`..._{hh}_{mm}_S{nn}`) and hand-made `.archive.yaml` logbooks do not match.
-    """
-    if not isinstance(name, str) or not systems:
-        return False
-    alternatives = '|'.join(re.escape(system) for system in systems)
-    return bool(
-        re.fullmatch(
-            rf'(?:{alternatives})_\d{{4}}-\d{{2}}-\d{{2}}_\d{{4}}(?:_[\w.-]+)?'
-            r'\.archive\.json',
-            name,
-        )
-    )
-
-
-def run_file_stem(data: dict) -> str:
-    """`{system}_{date}_{hhmm}[_{name}]`, the start of the run's file names."""
-    run = data.get('run') or {}
-    stem = f'{run["system"]}_{run["date"]}_{run["time"].replace(":", "")}'
-    if run.get('name'):
-        stem += f'_{run["name"]}'
-    return re.sub(r'[^\w.-]', '_', stem)
-
 
 def sections_of(spec: dict) -> dict:
     return {section['key']: section for section in spec['sections']}
-
-
-def run_datetime(run: dict) -> str:
-    """The start of the run, its date and time on the lab's clock. A browser's
-    `utc_offset` (sent by older pages and drafts) is ignored."""
-    return lab_instant(parse_date(run['date']), parse_time(run['time'])).isoformat()
-
-
-def parse_datetime(value) -> datetime | None:
-    try:
-        return datetime.fromisoformat(str(value))
-    except ValueError:
-        return None
-
-
-def step_clock_times(step: dict) -> dict:
-    """The hh:mm start and end of an archived step, on the lab's clock."""
-    form = {}
-    for key in ('start_time', 'end_time'):
-        moment = parse_datetime(step.get(key)) if step.get(key) else None
-        if moment is None:
-            continue
-        form[key] = lab_wall_time(moment).strftime('%H:%M')
-    return form
-
-
-def seconds_between(start: datetime, end: datetime) -> float:
-    """Real elapsed time: datetimes of one time zone subtract as wall-clock
-    times, which is an hour off over a clock change."""
-    return (end.astimezone(UTC) - start.astimezone(UTC)).total_seconds()
 
 
 def new_uid() -> str:
@@ -171,6 +97,23 @@ def gases_to_form(fields, gases) -> dict:
                     entry[field['archive']], field, quantity
                 )
     return form
+
+
+def step_sample_choices(step_samples: list, samples: list, by_reference: dict) -> list:
+    """
+    The form's choices of the samples a step names. A sample not in the logbook
+    is added to `samples` (and `by_reference`) as an existing sample.
+    """
+    choices = []
+    for sample in step_samples:
+        reference = normalize_reference(sample)
+        if reference not in by_reference:
+            samples.append(
+                {'uid': new_uid(), 'origin': EXISTING_SAMPLE, 'sample': reference}
+            )
+            by_reference[reference] = reference
+        choices.append(by_reference[reference])
+    return choices
 
 
 def targets_to_archive(data: dict) -> list:
@@ -393,6 +336,36 @@ class LogbookConverter:
                     old, file['archive']['data'], SAMPLE_KEYS
                 )
 
+    def run_to_archive(self, data: dict, sections: dict, start: str) -> dict:
+        """A logbook with its run and system details, before samples and steps."""
+        run = data.get('run') or {}
+        logbook_cls = self.logbook_sections[run['system']]
+        logbook = {'m_def': logbook_cls.m_def.qualified_name()}
+        fill(logbook, logbook_cls, sections['run']['fields'], run, data)
+        chamber = data.get('chamber') or {}
+        fill(logbook, logbook_cls, sections['chamber']['fields'], chamber, data)
+        logbook['datetime'] = start
+        # The schema only has it as a default, which NOMAD does not show as a value.
+        logbook['pvd_system'] = run['system']
+        return logbook
+
+    def process_to_archive(
+        self, data: dict, spec: dict, logbook: dict, references, warnings: list
+    ) -> None:
+        """Fill `logbook` with what happened in the run: targets, steps, the
+        sections of the dashboard, measurements and logfiles, and the recipe."""
+        sections = sections_of(spec)
+        system = data['run']['system']
+        logbook_cls = self.logbook_sections[system]
+        if section_requirement(sections['targets'], spec, data) != 'none':
+            targets = targets_to_archive(data)
+            if targets:
+                logbook['targets'] = targets
+        logbook['steps'] = self.steps_to_archive(data, spec, system, references)
+        self.extra_to_archive(data, spec, logbook, references)
+        self.records_to_archive(data, sections, logbook_cls, logbook, references)
+        self.add_recipe(logbook, logbook_cls, data, warnings)
+
     def form_to_files(
         self,
         data: dict,
@@ -418,23 +391,8 @@ class LogbookConverter:
         """
         self.check_logbook_file(logbook_file, spec)
         sections = sections_of(spec)
-        run = data.get('run') or {}
-        system = run['system']
-        logbook_cls = self.logbook_sections[system]
-        start = run_datetime(run)
-
-        logbook = {'m_def': logbook_cls.m_def.qualified_name()}
-        fill(logbook, logbook_cls, sections['run']['fields'], run, data)
-        fill(
-            logbook,
-            logbook_cls,
-            sections['chamber']['fields'],
-            data.get('chamber') or {},
-            data,
-        )
-        logbook['datetime'] = start
-        # The schema only has it as a default, which NOMAD does not show as a value.
-        logbook['pvd_system'] = system
+        start = run_datetime(data.get('run') or {})
+        logbook = self.run_to_archive(data, sections, start)
         # Only an opened logbook (with its file name given) may be overwritten.
         overwrite = logbook_file is not None
         if logbook_file is None:
@@ -453,15 +411,7 @@ class LogbookConverter:
             spec.get('systems'),
             made_in=logbook_file,
         )
-        if section_requirement(sections['targets'], spec, data) != 'none':
-            targets = targets_to_archive(data)
-            if targets:
-                logbook['targets'] = targets
-        logbook['steps'] = self.steps_to_archive(data, spec, system, references)
-        self.extra_to_archive(data, spec, logbook, references)
-        self.records_to_archive(data, sections, logbook_cls, logbook, references)
-        self.add_recipe(logbook, logbook_cls, data, warnings)
-
+        self.process_to_archive(data, spec, logbook, references, warnings)
         if existing_logbook is not None:
             logbook = merge_onto(
                 existing_logbook, logbook, self.owned_logbook_keys(spec)
@@ -516,19 +466,9 @@ class LogbookConverter:
             form_item.update(uid=new_uid(), type=variant_key, archive_index=index)
             masked = system in self.rules.mask_systems
             step_samples = item.get('samples') or []
-            choices = []
-            for sample in step_samples if masked else step_samples[:1]:
-                reference = normalize_reference(sample)
-                if reference not in by_reference:
-                    samples.append(
-                        {
-                            'uid': new_uid(),
-                            'origin': EXISTING_SAMPLE,
-                            'sample': reference,
-                        }
-                    )
-                    by_reference[reference] = reference
-                choices.append(by_reference[reference])
+            choices = step_sample_choices(
+                step_samples if masked else step_samples[:1], samples, by_reference
+            )
             if masked and any(f['key'] == 'samples' for f in variant['fields']):
                 form_item['samples'] = choices
             elif not masked and choices:

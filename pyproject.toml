@@ -15,7 +15,7 @@ classifiers = [
 ]
 name = "differ_pld4e_schemas"
 description = "NOMAD schemas and the PLD and sputter logbook dashboards of the PLD4Energy lab at DIFFER"
-version = "0.12.1"
+version = "0.12.2"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -139,7 +139,7 @@ ignore_missing_imports = true
 # at runtime by NOMAD, from base classes mypy cannot see.
 module = [
     "differ_pld4e_schemas.base_sections",
-    "differ_pld4e_schemas.in_situ",
+    "differ_pld4e_schemas.in_situ.*",
     "differ_pld4e_schemas.sample",
 ]
 disable_error_code = ["has-type"]

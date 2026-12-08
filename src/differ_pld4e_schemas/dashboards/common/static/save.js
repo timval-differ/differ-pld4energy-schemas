@@ -18,7 +18,9 @@ import {exportPdf} from './report.js';
 import {showBanner} from './banner.js';
 import {NEW_UPLOAD} from './constants.js';
 import {app, checkedEdit, client, formUpload, validate, validateDraft} from './state.js';
-import {go, itemTitle, refresh, render} from './view.js';
+import {refresh, render} from './view.js';
+import {go} from './nav.js';
+import {itemTitle} from './sections.js';
 
 function describeError(error) {
   const [key, index, field] = error.path.split('.');

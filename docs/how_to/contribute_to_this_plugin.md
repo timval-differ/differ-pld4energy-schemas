@@ -20,7 +20,7 @@ tests, and where to make a change. This page has the recipes for common changes.
 | `stages.py` | `HeaterStagePosition`, `TargetStage`, `CartesianHeaterScan`, `PolarHeaterScan` |
 | `sample.py` | System-agnostic samples: the `Sample` entry, the `SubstrateType` entry (the substrate database), `SampleInRun`, `Layer`, the `SampleRun` base of a run, `sample_id()` and `sample_name()` |
 | `target.py` | `Target`, and the `PLDTarget` and `SputterTarget` database entries |
-| `in_situ.py` | In-situ techniques: reading and plotting exported RHEED and MIC files, LA-EDS `.sp0` spectra (with laeds_tools) and SE exports |
+| `in_situ/` | In-situ techniques: reading and plotting exported RHEED and MIC files, LA-EDS `.sp0` spectra (with laeds_tools) and SE exports. One module per technique (`rheed.py`, `mic.py`, `laeds.py`, `se.py`), the parts they share (`common.py`, `plotting.py`, `settings.py`) and the measurement holding them (`container.py`) |
 | `woollam.py` | Reading CompleteEASE ellipsometry exports (`.dat`), without NOMAD code |
 | `composition.py` | Chemical formulas of targets and substrate types, and the elements NOMAD's search uses |
 | `database.py` | The target and substrate database: the one upload that holds every target and substrate type |
@@ -136,27 +136,31 @@ form definition, rules and converter.
 | `pld_logbook/`, `sputter_logbook/` | One dashboard each: |
 | `.../__init__.py` | Dashboard entry point: a `LogbookDashboardEntryPoint` that loads the three modules below |
 | `.../spec.py` | Form definition, including `client`: the page's texts and settings (title, draft folder, film steps, ...) |
+| `pld_logbook/systems.py`, `laser_fields.py`, `stage_fields.py`, `step_fields.py` | The parts of the PLD form definition: the two systems and conditions on them, the laser fields, the target and heater stage fields, the step variants |
 | `.../rules.py` | The dashboard's `LogbookRules` (film steps, systems whose steps have a sample mask, extra computed values) |
 | `.../convert.py` | The dashboard's `LogbookConverter`, with the sections only it has (PLD: laser details; the SPS has none) |
 | `common/entry_point.py` | `LogbookDashboardEntryPoint`: creates a dashboard's app from its `spec`, `rules` and `convert` modules |
 | `common/app.py` | FastAPI app: serves the page, `api/spec`, `api/validate`, `api/archive`, `api/draft-name`, `api/form-from-archive` |
 | `common/rules.py` | `LogbookRules`: computed values, section requirements, validation, draft checks |
-| `common/convert.py` | `LogbookConverter`: form ⇄ archive for run, samples, system details, targets, steps, in-situ measurements and system logfiles; file and draft names |
+| `common/convert.py` | `LogbookConverter`: form ⇄ archive for run, samples, system details, targets, steps, in-situ measurements and system logfiles |
 | `common/sections.py` | The *Run* and *Targets* sections and the frame of the form definition (`logbook_spec`), with what differs per system passed in |
-| `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the entry point) and the page's modules `state.js`, `form.js`, `drafts.js`, `lookups.js`, `fields.js`, `view.js`, `dialogs.js`, `save.js`, `report.js` (see [the module table](../explanation/plugin_structure.md#the-page-es-modules-without-a-build-step)), `rules.js` (computed values and validation, mirroring `rules.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `banner.js` (the message banner), `config.js` (URLs), `util.js`, `constants.js` |
-| `common/fields.py` | `field()`, `number()`, `comments()` |
-| `common/in_situ.py` | The in-situ techniques (`IN_SITU_TECHNIQUES`, settings, `FILE_CHARTS`) and system logfiles sections, shared by the PLD and sputter logbooks, and the conversion of the measurements |
+| `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the entry point) and the page's modules `state.js`, `form.js`, `drafts.js`, `lookups.js`, `fields.js`, `view.js`, `nav.js`, `sections.js`, `dialogs.js`, `save.js`, `report.js` (see [the module table](../explanation/plugin_structure.md#the-page-es-modules-without-a-build-step)), `rules.js` (computed values and validation, mirroring `rules.py`), `values.js` (reading form values, mirroring `values.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `banner.js` (the message banner), `config.js` (URLs), `util.js`, `constants.js` |
+| `common/fields.py` | `field()`, `number()`, `select()`, `comments()` |
+| `common/in_situ_form.py` | The in-situ techniques (`IN_SITU_TECHNIQUES`, settings, `FILE_CHARTS`) and system logfiles sections, shared by the PLD and sputter logbooks, and the conversion of the measurements |
 | `common/steps.py` | Field groups of every system: gases, pressure, temperature, heating and cool-down |
 | `common/values.py` | Conditions (`evaluate`), reading form values |
 | `common/archive.py` | Form values ⇄ archive quantities, unit conversion |
-| `common/samples.py` | The *Samples* section: fields, sample IDs and names, Sample files |
+| `common/sample_spec.py`, `common/samples.py`, `common/sample_files.py` | The *Samples* section: its fields; sample IDs and names; the Sample files |
+| `common/logbook_files.py` | Logbook and draft file names, and which logbook files a save may overwrite |
 
 The scripts must not name a system: what differs between dashboards comes from
 the spec (`client`, section intros, variant keys).
 
 ### Add or change a dashboard field
 
-Most changes only touch `spec.py`:
+Most changes only touch the form definition: `spec.py`, and for the PLD logbook
+the field modules next to it (`step_fields.py`, `laser_fields.py`,
+`stage_fields.py`):
 
 ```python
 number(

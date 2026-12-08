@@ -15,10 +15,10 @@ from __future__ import annotations
 
 import math
 import re
-from datetime import date, datetime, time, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
 
-from differ_pld4e_schemas.time_zone import lab_instant
+from differ_pld4e_schemas.time_zone import lab_instant, lab_wall_time
 
 
 def lookup(key: str, local: dict, root: dict):
@@ -201,7 +201,7 @@ def step_times(run: dict, steps: list) -> list[tuple]:
     on to the next day when a time is far (12 h) before the time before it,
     e.g. 00:10 after 23:30. A time a bit earlier stays on the same day, so an
     end before its start can be reported. The datetimes are in the lab's time
-    zone; subtract them in UTC (see convert.seconds_between).
+    zone; subtract them in UTC (see seconds_between).
     """
     day, clock = parse_date(run.get('date')), parse_time(run.get('time'))
     if day is None or clock is None:
@@ -225,6 +225,36 @@ def step_times(run: dict, steps: list) -> list[tuple]:
             previous = moment
         times.append(tuple(pair))
     return times
+
+
+def run_datetime(run: dict) -> str:
+    """The start of the run, its date and time on the lab's clock. A browser's
+    `utc_offset` (sent by older pages and drafts) is ignored."""
+    return lab_instant(parse_date(run['date']), parse_time(run['time'])).isoformat()
+
+
+def parse_datetime(value) -> datetime | None:
+    try:
+        return datetime.fromisoformat(str(value))
+    except ValueError:
+        return None
+
+
+def step_clock_times(step: dict) -> dict:
+    """The hh:mm start and end of an archived step, on the lab's clock."""
+    form = {}
+    for key in ('start_time', 'end_time'):
+        moment = parse_datetime(step.get(key)) if step.get(key) else None
+        if moment is None:
+            continue
+        form[key] = lab_wall_time(moment).strftime('%H:%M')
+    return form
+
+
+def seconds_between(start: datetime, end: datetime) -> float:
+    """Real elapsed time: datetimes of one time zone subtract as wall-clock
+    times, which is an hour off over a clock change."""
+    return (end.astimezone(UTC) - start.astimezone(UTC)).total_seconds()
 
 
 def is_empty(value) -> bool:

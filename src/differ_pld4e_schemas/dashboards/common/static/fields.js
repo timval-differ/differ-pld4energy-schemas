@@ -11,7 +11,8 @@ import {openDialog} from './dialogs.js';
 import {changed, defaults, section} from './form.js';
 import {copyFromRef, refName} from './lookups.js';
 import {app, fieldOptions, formUpload, isEmpty, madeHere, normalTime, sampleId, sampleName} from './state.js';
-import {itemTitle, refresh, render} from './view.js';
+import {refresh, render} from './view.js';
+import {itemTitle} from './sections.js';
 
 export function choiceOptions(field, local) {
   const root = app.form;

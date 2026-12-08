@@ -151,6 +151,24 @@ def _substrate_to_archive(item: dict, entry: dict) -> None:
         entry['substrate_material'] = material
 
 
+def _sample_in_run(item: dict, data: dict, fields: list, films: list) -> dict:
+    """The run's `SampleInRun` of a form sample, with the `films` grown on it."""
+    entry: dict[str, Any] = {}
+    fill(entry, SampleInRun, fields, item, data)
+    entry['origin'] = origin_or_default(entry.get('origin'))
+    _substrate_to_archive(item, entry)
+    layers = _layers_to_archive(films)
+    if layers:
+        entry['layers'] = layers
+    for key, value in (
+        ('sample_id', compute_sample_id(item, data)),
+        ('name', compute_sample_name(item, data, films)),
+    ):
+        if value:
+            entry[key] = value
+    return entry
+
+
 def samples_to_archive(  # noqa: PLR0913
     data: dict, fields: list, start_text: str, films_of, systems=None, *, made_in=None
 ):
@@ -165,20 +183,7 @@ def samples_to_archive(  # noqa: PLR0913
     systems = systems or [system]
     samples, files, references, warnings = [], [], {}, []
     for index, item in enumerate(data.get('samples') or []):
-        entry: dict[str, Any] = {}
-        fill(entry, SampleInRun, fields, item, data)
-        entry['origin'] = origin_or_default(entry.get('origin'))
-        _substrate_to_archive(item, entry)
-        films = films_of(item)
-        layers = _layers_to_archive(films)
-        if layers:
-            entry['layers'] = layers
-        for key, value in (
-            ('sample_id', compute_sample_id(item, data)),
-            ('name', compute_sample_name(item, data, films)),
-        ):
-            if value:
-                entry[key] = value
+        entry = _sample_in_run(item, data, fields, films_of(item))
         if made_here(entry['origin']):
             # Kept once saved; else derived from the ID, as the normalizer does.
             # An existing sample's UUID comes from its entry (normalizer).

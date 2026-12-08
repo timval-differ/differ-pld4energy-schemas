@@ -203,6 +203,29 @@ class ArchiveRequest(BaseModel):
     mode: Literal['edit', 'recipe'] = 'edit'
 
 
+def archive_files(request: FormRequest, spec: dict, rules, converter) -> dict:
+    """
+    The answer of `api/archive`: the errors of the form, or the archive files
+    to write (`converter.form_to_files`).
+    """
+    errors = rules.validate(request.form, spec)
+    if errors:
+        return {'errors': errors, 'files': []}
+    try:
+        result = converter.form_to_files(
+            request.form,
+            spec,
+            request.logbook_file,
+            request.existing.model_dump() if request.existing else None,
+        )
+    except UnsafeLogbookFile as error:
+        return {
+            'errors': [{'path': 'logbook_file', 'message': str(error)}],
+            'files': [],
+        }
+    return {'errors': [], **result}
+
+
 def create_app(
     form_spec: dict,
     rules,
@@ -244,23 +267,9 @@ def create_app(
     @app.post('/api/archive', dependencies=logged_in)
     async def post_archive(request: FormRequest):
         with malformed_request('archive'):
-            request_spec = with_database(spec, request)
-            errors = rules.validate(request.form, request_spec)
-            if errors:
-                return {'errors': errors, 'files': []}
-            try:
-                result = converter.form_to_files(
-                    request.form,
-                    request_spec,
-                    request.logbook_file,
-                    request.existing.model_dump() if request.existing else None,
-                )
-            except UnsafeLogbookFile as error:
-                return {
-                    'errors': [{'path': 'logbook_file', 'message': str(error)}],
-                    'files': [],
-                }
-            return {'errors': [], **result}
+            return archive_files(
+                request, with_database(spec, request), rules, converter
+            )
 
     @app.post('/api/draft-name', dependencies=logged_in)
     async def post_draft_name(request: FormRequest):

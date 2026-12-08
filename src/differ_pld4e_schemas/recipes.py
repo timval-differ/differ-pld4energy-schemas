@@ -65,6 +65,17 @@ class RecipeLoader(ArchiveSection):
     )
 
 
+def _recipe_problem(logbook, recipe) -> str | None:
+    """Why `recipe` cannot be applied to `logbook`, if it cannot."""
+    if recipe is None:
+        return 'Select a recipe before applying it.'
+    if not _resolvable(recipe):
+        return 'The recipe cannot be read: check that its entry exists.'
+    if not isinstance(recipe, type(logbook)):
+        return f'The recipe is from {recipe.m_def.name}, not from {logbook.m_def.name}.'
+    return None
+
+
 def apply_recipe(logbook, film_step: type[Any], logger: BoundLogger) -> None:
     """
     Append the steps of the recipe selected in `logbook.load_recipe`, if
@@ -78,16 +89,9 @@ def apply_recipe(logbook, film_step: type[Any], logger: BoundLogger) -> None:
     if 'steps' not in logbook.m_def.all_sub_sections:
         return
     recipe = loader.recipe
-    if recipe is None:
-        logger.error('Select a recipe before applying it.')
-        return
-    if not _resolvable(recipe):
-        logger.error('The recipe cannot be read: check that its entry exists.')
-        return
-    if not isinstance(recipe, type(logbook)):
-        logger.error(
-            f'The recipe is from {recipe.m_def.name}, not from {logbook.m_def.name}.'
-        )
+    problem = _recipe_problem(logbook, recipe)
+    if problem:
+        logger.error(problem)
         return
     if loader.sample is not None:
         samples = [loader.sample]

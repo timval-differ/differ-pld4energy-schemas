@@ -66,7 +66,8 @@ differ-pld4energy-schemas/
 │   ├── snapshot.py              self-contained copy of an upload for publication
 │   ├── yaml_schema.py           the plugins' schemas as YAML schemas, for the copy
 │   ├── apps/                    NOMAD search apps: PLD and SPS runs, samples,
-│   │                            targets, substrate types
+│   │                            targets, substrate types; common.py: shared paths,
+│   │                            columns, menus and widgets
 │   └── dashboards/
 │       ├── __init__.py          the three dashboard entry points
 │       ├── pld_logbook/         PLD dashboard: spec.py, rules.py, convert.py; the
@@ -90,7 +91,8 @@ differ-pld4energy-schemas/
 │           ├── logbook_files.py logbook and draft file names, which a save may overwrite
 │           ├── steps.py         field groups every system has
 │           ├── in_situ_form.py  in-situ and logfiles sections, shared by PLD and SPS
-│           ├── sections.py      run and targets sections, frame of the form definition
+│           ├── sections.py      sections and builders every logbook shares, frame of
+│           │                    the form definition
 │           └── static/          the page (HTML, CSS, ES modules), no build step
 ├── tests/
 │   ├── test_*.py                the schemas (Python)

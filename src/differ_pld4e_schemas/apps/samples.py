@@ -12,7 +12,6 @@ from nomad.config.models.ui import (
     MenuItemTerms,
     ModeEnum,
     SearchQuantities,
-    WidgetHistogram,
     WidgetPeriodicTable,
     WidgetTerms,
 )
@@ -20,7 +19,9 @@ from nomad.config.models.ui import (
 from differ_pld4e_schemas.apps.common import (
     CATEGORY,
     ELEMENTS,
+    STANDARD,
     column,
+    histogram,
     layout,
     quantity,
     section,
@@ -70,7 +71,7 @@ samples = App(
             search_quantity=FILM_THICKNESSES,
             title='Film thickness',
             unit='nm',
-            format=Format(decimals=1, mode=ModeEnum.STANDARD),
+            format=STANDARD,
             selected=True,
         ),
         Column(search_quantity=_q('substrate_size'), title='Substrate size'),
@@ -117,12 +118,7 @@ samples = App(
             WidgetTerms(
                 title='Films', search_quantity=FILM_MATERIAL, layout=layout(18, 0, 6, 8)
             ),
-            WidgetHistogram(
-                title='Samples over time',
-                x=Axis(search_quantity=DATETIME),
-                n_bins=30,
-                layout=layout(0, 8, 24, 4),
-            ),
+            histogram('Samples over time', DATETIME, 0, 8, 24),
         ]
     ),
 )

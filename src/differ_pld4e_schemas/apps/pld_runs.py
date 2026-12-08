@@ -1,28 +1,37 @@
 """Search app of the SA-PLD and LA-PLD runs (logbooks)."""
 
+from functools import partial
+
 from nomad.config.models.ui import (
     App,
     Axis,
     Column,
     Dashboard,
-    Format,
     Menu,
     MenuItemHistogram,
-    MenuItemPeriodicTable,
     MenuItemTerms,
-    ModeEnum,
     SearchQuantities,
-    WidgetHistogram,
-    WidgetPeriodicTable,
     WidgetTerms,
 )
 
 from differ_pld4e_schemas.apps.common import (
     CATEGORY,
-    ELEMENTS,
+    DATETIME,
+    GASES,
+    OPERATOR,
+    PRESSURE,
+    SAMPLE_ID,
+    SCIENTIFIC,
+    STANDARD,
+    SUMMARY,
     column,
+    histogram,
+    in_situ_menu,
     layout,
+    material_widgets,
+    materials_menu,
     quantity,
+    run_columns,
     section,
 )
 
@@ -30,38 +39,15 @@ SA, LA = 'SAPLDLogbook', 'LAPLDLogbook'
 # The base of both logbooks: its quantities match SA-PLD and LA-PLD runs.
 BOTH = 'PLDLogbook'
 
-# Paths in the logbook; `[*]` marks a repeating section.
+# Paths in the logbook (see `apps.common` for those of every logbook).
 SYSTEM = 'pvd_system'
-DATETIME = 'datetime'
-OPERATOR = 'operator_name'
-TARGET_MATERIAL = 'targets[*].material'
-SUBSTRATE_MATERIAL = 'samples[*].substrate_material'
-FILM_MATERIAL = 'samples[*].layers[*].material'
-SAMPLE_ID = 'samples[*].sample_id'
-SUMMARY = 'deposition_summary[*].'
 TEMPERATURE = SUMMARY + 'substrate_temperature'
-PRESSURE = SUMMARY + 'pressure'
 FLUENCE = SUMMARY + 'laser_fluence'
 FREQUENCY = SUMMARY + 'laser_frequency'
 PULSES = SUMMARY + 'number_of_laser_pulses'
-GASES = SUMMARY + 'gases'
-METHODS = 'results.eln.methods'
 
-
-def _q(path: str) -> str:
-    """For a filter, menu item or widget."""
-    return quantity(path, BOTH)
-
-
-def _c(path: str) -> str:
-    """For a results column."""
-    return column(path, BOTH)
-
-
-# Temperatures show in kelvin, the stored unit: the v2 GUI fails the whole page
-# on a conversion with an offset, such as kelvin to celsius.
-SCIENTIFIC = Format(decimals=2, mode=ModeEnum.SCIENTIFIC)
-STANDARD = Format(decimals=1, mode=ModeEnum.STANDARD)
+_q = partial(quantity, section_name=BOTH)  # for a filter, menu item or widget
+_c = partial(column, section_name=BOTH)  # for a results column
 
 pld_runs = App(
     label='PLD runs',
@@ -82,57 +68,41 @@ pld_runs = App(
     filters_locked={
         'section_defs.definition_qualified_name': [section(SA), section(LA)]
     },
-    columns=[
-        Column(search_quantity='entry_name', title='Run', selected=True),
-        Column(
-            search_quantity=_c(DATETIME),
-            title='Start',
-            format=Format(mode=ModeEnum.DATE),
-            selected=True,
-        ),
-        Column(search_quantity=_c(SYSTEM), title='System', selected=True),
-        Column(search_quantity=_c(OPERATOR), title='Operator', selected=True),
-        Column(search_quantity=_c(TARGET_MATERIAL), title='Targets', selected=True),
-        Column(
-            search_quantity=_c(SUBSTRATE_MATERIAL), title='Substrates', selected=True
-        ),
-        Column(
-            search_quantity=_c(TEMPERATURE),
-            title='Substrate T',
-            format=STANDARD,
-            selected=True,
-        ),
-        Column(
-            search_quantity=_c(PRESSURE),
-            title='Pressure',
-            unit='mbar',
-            format=SCIENTIFIC,
-            selected=True,
-        ),
-        Column(
-            search_quantity=_c(FLUENCE),
-            title='Fluence',
-            unit='J/cm^2',
-            format=STANDARD,
-        ),
-        Column(
-            search_quantity=_c(FREQUENCY),
-            title='Frequency',
-            unit='Hz',
-            format=STANDARD,
-        ),
-        Column(search_quantity=_c(PULSES), title='Pulses'),
-        Column(search_quantity=_c(GASES), title='Gases'),
-        Column(search_quantity=_c(SAMPLE_ID), title='Samples'),
-        Column(
-            search_quantity=_c('base_pressure'),
-            title='Base pressure',
-            unit='mbar',
-            format=SCIENTIFIC,
-        ),
-        Column(search_quantity=METHODS, title='Methods'),
-        Column(search_quantity='upload_create_time', title='Uploaded'),
-    ],
+    columns=run_columns(
+        BOTH,
+        process=[
+            # In kelvin, the stored unit: the v2 GUI fails the whole page on a
+            # conversion with an offset, such as kelvin to celsius.
+            Column(
+                search_quantity=_c(TEMPERATURE),
+                title='Substrate T',
+                format=STANDARD,
+                selected=True,
+            ),
+            Column(
+                search_quantity=_c(PRESSURE),
+                title='Pressure',
+                unit='mbar',
+                format=SCIENTIFIC,
+                selected=True,
+            ),
+            Column(
+                search_quantity=_c(FLUENCE),
+                title='Fluence',
+                unit='J/cm^2',
+                format=STANDARD,
+            ),
+            Column(
+                search_quantity=_c(FREQUENCY),
+                title='Frequency',
+                unit='Hz',
+                format=STANDARD,
+            ),
+            Column(search_quantity=_c(PULSES), title='Pulses'),
+            Column(search_quantity=_c(GASES), title='Gases'),
+        ],
+        system=True,
+    ),
     menu=Menu(
         items=[
             Menu(
@@ -157,15 +127,7 @@ pld_runs = App(
                     MenuItemTerms(search_quantity=_q(SAMPLE_ID)),
                 ],
             ),
-            Menu(
-                title='Materials',
-                items=[
-                    MenuItemPeriodicTable(search_quantity=ELEMENTS),
-                    MenuItemTerms(search_quantity=_q(TARGET_MATERIAL)),
-                    MenuItemTerms(search_quantity=_q(SUBSTRATE_MATERIAL)),
-                    MenuItemTerms(search_quantity=_q(FILM_MATERIAL)),
-                ],
-            ),
+            materials_menu(BOTH),
             Menu(
                 title='Deposition',
                 items=[
@@ -185,54 +147,21 @@ pld_runs = App(
                     MenuItemTerms(search_quantity=_q(SUMMARY + 'target_material')),
                 ],
             ),
-            Menu(
-                title='In-situ',
-                items=[MenuItemTerms(search_quantity=METHODS, show_input=False)],
-            ),
+            in_situ_menu(),
         ]
     ),
     dashboard=Dashboard(
         widgets=[
-            WidgetPeriodicTable(
-                title='Elements', search_quantity=ELEMENTS, layout=layout(0, 0, 12, 8)
-            ),
-            WidgetTerms(
-                title='Target materials',
-                search_quantity=_q(TARGET_MATERIAL),
-                layout=layout(12, 0, 6, 8),
-            ),
+            *material_widgets(BOTH),
             WidgetTerms(
                 title='Operators',
                 search_quantity=_q(OPERATOR),
                 layout=layout(18, 0, 6, 8),
             ),
-            # Histograms, not a scatter plot of temperature against pressure:
-            # the v2 GUI's scatter plot fails the whole page when no run of
-            # the search has the values (e.g. logbooks not yet reprocessed).
-            WidgetHistogram(
-                title='Substrate temperature',
-                x=Axis(search_quantity=_q(TEMPERATURE)),
-                n_bins=30,
-                layout=layout(0, 8, 12, 4),
-            ),
-            WidgetHistogram(
-                title='Pressure',
-                x=Axis(search_quantity=_q(PRESSURE), unit='mbar', scale='log'),
-                n_bins=30,
-                layout=layout(0, 12, 12, 4),
-            ),
-            WidgetHistogram(
-                title='Laser fluence',
-                x=Axis(search_quantity=_q(FLUENCE), unit='J/cm^2'),
-                n_bins=30,
-                layout=layout(12, 8, 12, 4),
-            ),
-            WidgetHistogram(
-                title='Runs over time',
-                x=Axis(search_quantity=_q(DATETIME)),
-                n_bins=30,
-                layout=layout(12, 12, 12, 4),
-            ),
+            histogram('Substrate temperature', _q(TEMPERATURE), 0, 8, 12),
+            histogram('Pressure', _q(PRESSURE), 0, 12, 12, unit='mbar', scale='log'),
+            histogram('Laser fluence', _q(FLUENCE), 12, 8, 12, unit='J/cm^2'),
+            histogram('Runs over time', _q(DATETIME), 12, 12, 12),
         ]
     ),
 )

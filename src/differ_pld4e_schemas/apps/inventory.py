@@ -23,6 +23,7 @@ from nomad.config.models.ui import (
 from differ_pld4e_schemas.apps.common import (
     CATEGORY,
     ELEMENTS,
+    STANDARD,
     layout,
     quantity,
     section,
@@ -117,7 +118,7 @@ targets = _stock_app(
             search_quantity=_target('diameter'),
             title='Diameter',
             unit='mm',
-            format=Format(decimals=1, mode=ModeEnum.STANDARD),
+            format=STANDARD,
         ),
     ],
     menu_items=[

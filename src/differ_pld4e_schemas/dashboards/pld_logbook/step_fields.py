@@ -5,10 +5,8 @@ from __future__ import annotations
 from differ_pld4e_schemas.laser import LASER_MODES
 from differ_pld4e_schemas.pld_deposition import (
     CARTESIAN_SCAN,
-    LA_PLD,
     LASER_OUTPUT_LIMITATION,
     POLAR_SCAN,
-    SA_PLD,
     THICKNESS_IN_NM,
     THICKNESS_IN_PULSES,
     THICKNESS_UNITS,
@@ -20,7 +18,8 @@ from differ_pld4e_schemas.process_steps import (
 )
 
 from ..common.fields import field, number, sample_mask, select, step_comments
-from ..common.steps import gas_fields, heater_output, pressure, temperature, time_fields
+from ..common.sections import step_variant, system_sections
+from ..common.steps import gas_fields, heater_output, pressure, temperature
 from .laser_fields import LASER_LEVELS, laser_fields
 from .stage_fields import (
     cartesian_scan_fields,
@@ -29,7 +28,7 @@ from .stage_fields import (
     polar_scan_fields,
     target_stage_fields,
 )
-from .systems import LA, SA
+from .systems import LA, LOGBOOK_SECTIONS, SA
 
 
 def variant(label, sections, fields, laser='none', laser_keys=(), **kwargs):
@@ -56,17 +55,11 @@ def variant(label, sections, fields, laser='none', laser_keys=(), **kwargs):
                 for f in fields
             ],
         ]
-    return {
-        'label': label,
-        'sections': sections,
-        'fields': [*time_fields(), *fields],
-        'laser': laser,
-        **kwargs,
-    }
+    return step_variant(label, sections, fields, laser=laser, **kwargs)
 
 
 def _sections(name):
-    return {SA_PLD: f'SAPLD{name}', LA_PLD: f'LAPLD{name}'}
+    return system_sections(LOGBOOK_SECTIONS, name)
 
 
 RAMP_SWITCH = 'switch'

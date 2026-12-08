@@ -17,7 +17,7 @@ from nomad.metainfo import Quantity, Reference, Section, SubSection
 from differ_pld4e_schemas import m_package  # noqa: F401
 
 from .common import InSituTechnique, _file_name, _files, _technique_exports
-from .plotting import line_figure
+from .plotting import AXES, axis_title, line_figure
 
 if TYPE_CHECKING:
     from nomad.datamodel.datamodel import EntryArchive
@@ -80,9 +80,12 @@ def _spectra_figure(label, lines, showlegend=True) -> PlotlyFigure:
     """LA-EDS spectra: one line per (name, energy, intensity) of `lines`."""
     return line_figure(
         label,
-        [(name, energy.to('keV').magnitude, y) for name, energy, y in lines],
-        'Energy (keV)',
-        'Intensity (counts)',
+        [
+            (name, energy.to(AXES['energy'][1]).magnitude, y)
+            for name, energy, y in lines
+        ],
+        axis_title('energy'),
+        axis_title('counts'),
         showlegend=showlegend,
         hovermode=None,
     )
@@ -126,33 +129,44 @@ class LAEDS(InSituTechnique, PlotSection):
         super().normalize(archive, logger)
         if archive.m_context is not None:
             # Without the upload's files, keep what was read before.
-            self.spectra = _technique_exports(
-                self, archive, logger, self.sp0_files, LAEDSSpectrum.read
-            )
-            # A reference by mainfile needs the upload (none e.g. in a local parse).
-            upload_id = getattr(archive.m_context, 'upload_id', None) or getattr(
-                archive.metadata, 'upload_id', None
-            )
-            for spectrum in self.spectra:
-                entry_file = spectrum_entry_file(spectrum.file)
-                # Only link an entry that exists: Sp0Parser makes it when the
-                # file is processed, and a reprocess links it otherwise.
-                if upload_id and archive.m_context.raw_path_exists(entry_file):
-                    spectrum.spectrum_entry = (
-                        f'../upload/archive/mainfile/{entry_file}#/data'
-                    )
-                self._check_calibration(spectrum, logger)
+            self._read_spectra(archive, logger)
         if self.spectra:
             lines = [
                 (_file_name(spectrum.file), spectrum.energy, spectrum.intensity)
                 for spectrum in self.spectra
             ]
             self.figures = [_spectra_figure('LA-EDS spectra', lines)]
-            return
-        if self.intensity is None:
-            if archive.m_context is not None:
-                self.figures = []  # e.g. the files that were read are removed
-            return
+        elif self.intensity is not None:
+            self._manual_spectrum(logger)
+        elif archive.m_context is not None:
+            self.figures = []  # e.g. the files that were read are removed
+
+    def _read_spectra(self, archive: EntryArchive, logger: BoundLogger) -> None:
+        """The spectra of the .sp0 files, linked to their entries."""
+        self.spectra = _technique_exports(
+            self, archive, logger, self.sp0_files, LAEDSSpectrum.read
+        )
+        self._link_entries(archive)
+        for spectrum in self.spectra:
+            self._check_calibration(spectrum, logger)
+
+    def _link_entries(self, archive: EntryArchive) -> None:
+        """Link each spectrum to the entry Sp0Parser makes of its file."""
+        # A reference by mainfile needs the upload (none e.g. in a local parse).
+        upload_id = getattr(archive.m_context, 'upload_id', None) or getattr(
+            archive.metadata, 'upload_id', None
+        )
+        for spectrum in self.spectra:
+            entry_file = spectrum_entry_file(spectrum.file)
+            # Only link an entry that exists: Sp0Parser makes it when the file
+            # is processed, and a reprocess links it otherwise.
+            if upload_id and archive.m_context.raw_path_exists(entry_file):
+                spectrum.spectrum_entry = (
+                    f'../upload/archive/mainfile/{entry_file}#/data'
+                )
+
+    def _manual_spectrum(self, logger: BoundLogger) -> None:
+        """The energy axis and figure of a spectrum entered by hand."""
         channels = len(self.intensity)
         if self.number_of_channels is not None and self.number_of_channels != channels:
             # The intensity decides: a number entered or read before goes stale.

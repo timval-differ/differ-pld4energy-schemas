@@ -21,6 +21,7 @@ from differ_pld4e_schemas.time_zone import lab_instant, lab_wall_time
 from .values import (
     format_timestamp,
     is_empty,
+    parse_datetime,
     parse_timestamp,
     to_number,
     visible_fields,
@@ -136,29 +137,46 @@ def merge_onto(existing: dict | None, generated: dict, owned) -> dict:
     return merged
 
 
+def _number_to_archive(value, field: dict, quantity):
+    number = to_number(value) * field.get('scale', 1)
+    number = _convert(number, field.get('unit'), quantity.unit, field)
+    if not math.isfinite(number):
+        # JSON has no infinity, so the archive could not be written.
+        raise ValueError(f'{field.get("key", "A number")} is too large.')
+    return int(round(number)) if field['kind'] == 'integer' else number
+
+
+def _timestamp_to_archive(value, field: dict, quantity):
+    # Validated before: entered on the lab's clock, stored as an instant.
+    moment = parse_timestamp(value)
+    return lab_instant(moment.date(), moment.time()).isoformat()
+
+
+def _files_to_archive(value, field: dict, quantity):
+    # A string would otherwise become a list of its characters.
+    if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+        raise ValueError('Files must be a list of file names.')
+    return list(value)
+
+
+def _as_is(value, field: dict, quantity):
+    return value
+
+
+# How a form value of each field kind is stored; any other kind as text.
+TO_ARCHIVE = {
+    'bool': lambda value, field, quantity: bool(value),
+    'number': _number_to_archive,
+    'integer': _number_to_archive,
+    'target_choice': _as_is,  # a reference, kept as it is
+    'timestamp': _timestamp_to_archive,
+    'files': _files_to_archive,
+}
+
+
 def to_archive_value(value, field: dict, quantity):
-    kind = field['kind']
-    if kind == 'bool':
-        return bool(value)
-    if kind in ('number', 'integer'):
-        number = to_number(value) * field.get('scale', 1)
-        number = _convert(number, field.get('unit'), quantity.unit, field)
-        if not math.isfinite(number):
-            # JSON has no infinity, so the archive could not be written.
-            raise ValueError(f'{field.get("key", "A number")} is too large.')
-        return int(round(number)) if kind == 'integer' else number
-    if kind == 'target_choice':
-        return value
-    if kind == 'timestamp':
-        # Validated before: entered on the lab's clock, stored as an instant.
-        moment = parse_timestamp(value)
-        return lab_instant(moment.date(), moment.time()).isoformat()
-    if kind == 'files':
-        # A string would otherwise become a list of its characters.
-        if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
-            raise ValueError('Files must be a list of file names.')
-        return list(value)
-    return str(value)
+    convert = TO_ARCHIVE.get(field['kind'])
+    return str(value) if convert is None else convert(value, field, quantity)
 
 
 def _timestamp_form_value(value):
@@ -170,27 +188,34 @@ def _timestamp_form_value(value):
     if isinstance(value, date) and not isinstance(value, datetime):
         return format_timestamp(datetime.combine(value, time()))
     if isinstance(value, str):
-        try:
-            value = datetime.fromisoformat(value)
-        except ValueError:
-            return value
+        value = parse_datetime(value) or value
     if not isinstance(value, datetime):
         return value
     return format_timestamp(lab_wall_time(value).replace(tzinfo=None))
 
 
+def _number_form_value(value, field: dict, quantity):
+    unit = None if quantity.unit is None else str(quantity.unit)
+    value = _convert(value, unit, field.get('unit'), field)
+    value /= field.get('scale', 1)
+    return int(round(value)) if field['kind'] == 'integer' else float(f'{value:.12g}')
+
+
+# How a stored value of each field kind is shown in the form (a value that is
+# not set stays None); any other kind as it is stored.
+TO_FORM = {
+    'number': _number_form_value,
+    'integer': _number_form_value,
+    'target_choice': lambda value, field, quantity: normalize_reference(value),
+    'timestamp': lambda value, field, quantity: _timestamp_form_value(value),
+}
+
+
 def to_form_value(value, field: dict, quantity):
-    kind = field['kind']
-    if kind in ('number', 'integer') and value is not None:
-        unit = None if quantity.unit is None else str(quantity.unit)
-        value = _convert(value, unit, field.get('unit'), field)
-        value /= field.get('scale', 1)
-        value = int(round(value)) if kind == 'integer' else float(f'{value:.12g}')
-    if kind == 'target_choice':
-        return normalize_reference(value)
-    if kind == 'timestamp' and value is not None:
-        return _timestamp_form_value(value)
-    return value
+    convert = TO_FORM.get(field['kind'])
+    if convert is None or value is None:
+        return value
+    return convert(value, field, quantity)
 
 
 def _row_values(row: dict, columns: list, row_cls) -> dict:

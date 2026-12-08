@@ -6,11 +6,12 @@
 import {el} from './dom.js';
 import {rawFileBytes} from './nomad-api.js';
 import {displayName, isImage, parsePending, pendingToken, uniqueName} from './files.js';
-import {clockIn, uid} from './util.js';
+import {clockIn, formatNumber, uid} from './util.js';
+import {renderFileCharts} from './charts.js';
 import {openDialog} from './dialogs.js';
 import {changed, defaults, section} from './form.js';
 import {copyFromRef, refName} from './lookups.js';
-import {app, fieldOptions, formUpload, isEmpty, madeHere, normalTime, sampleId, sampleName} from './state.js';
+import {app, compute, fieldOptions, fileSources, formUpload, isEmpty, madeHere, normalTime, sampleId, sampleName} from './state.js';
 import {refresh, render} from './view.js';
 import {itemTitle} from './sections.js';
 
@@ -346,3 +347,27 @@ export function awaitingTechniques(form) {
     .filter((f) => measurement[f.key] && awaitingData(f.key, measurement))
     .map((f) => `Measurement ${index + 1}: ${f.group}`));
 }
+
+/* What refresh() (view.js) updates of a rendered field `r` of each kind, given
+   its `value` and whether it is `visible`. */
+export const UPDATERS = {
+  computed(r) {
+    const computed = compute(r.field.compute, r.local, app.form);
+    r.input.textContent = computed === null ? '–'
+      : (typeof computed === 'number' ? `${formatNumber(computed)} ${r.field.unit_label || ''}` : computed);
+  },
+  files(r, value, visible) {
+    r.fileList.replaceChildren(...(value || []).map((name, index) => el('div', {class: 'file-row'},
+      fileThumbnail(name),
+      el('span', {class: 'file-name'}, displayName(name)),
+      el('span', {class: 'file-pending'}, parsePending(name) ? 'uploaded on save' : ''),
+      el('button', {
+        type: 'button', class: 'btn btn-text btn-icon btn-danger', title: 'Remove file',
+        onclick: () => removeFile(r.local, r.field.key, r.path, index),
+      }, '✕'))));
+    if (!(value || []).length) r.fileList.append(el('span', {class: 'muted'}, 'No files added'));
+    if (r.charts && visible) renderFileCharts(r, value, fileSources());
+  },
+  step_choice: renderStepChoices,
+  sample_mask: renderSampleMask,
+};

@@ -256,6 +256,43 @@ export function createRules(ctx) {
     return level;
   }
 
+  // Kinds whose value has errors of its own (mirror rules.VALUE_ERRORS).
+  function numberError(field, value) {
+    const number = toNumber(value);
+    if (number === null && isGroupedNumber(value)) {
+      return 'Write the number without a thousands separator, with a dot or one comma for decimals: 1500 or 1.5.';
+    }
+    if (number === null) return 'Enter a number.';
+    if (field.kind === 'integer' && !Number.isInteger(number)) return 'Enter a whole number.';
+    if ('min' in field && number < field.min) return `Must be at least ${field.min}.`;
+    if ('max' in field && number > field.max) return `Must be at most ${field.max}.`;
+    return null;
+  }
+  const VALUE_ERRORS = {
+    number: numberError,
+    integer: numberError,
+    // The lab clock's skipped hour is checked by the server only.
+    timestamp: (field, value) => (isTimestamp(value) ? null
+      : 'Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.'),
+  };
+
+  // Kinds whose value must be one of the form's choices: whether it is, and
+  // the message if not (mirror rules.CHOICE_CHECKS).
+  const CHOICE_CHECKS = {
+    select: [(field, value, local, root) => fieldOptions(field, local, root).includes(value),
+      'Choose one of the options.'],
+    date: [(field, value) => isDate(value), 'Enter a date.'],
+    time: [(field, value) => isTime(value), 'Enter a time (hh:mm).'],
+    target_choice: [(field, value, local, root) => targetChoices(root).includes(value),
+      'Choose one of the targets selected under Targets.'],
+    sample_choice: [(field, value, local, root) => sampleChoices(root).includes(value),
+      'Choose one of the samples under Samples.'],
+    sample_mask: [(field, value, local, root) => value.every((v) => sampleChoices(root).includes(v)),
+      'Choose samples listed under Samples.'],
+    step_choice: [(field, value, local, root) => value.every((v) => stepChoices(root).includes(v)),
+      'Choose steps listed under Process steps.'],
+  };
+
   function fieldError(field, value, local, root) {
     const kind = field.kind;
     if (Object.hasOwn(TYPE_ERRORS, kind)) {
@@ -271,37 +308,15 @@ export function createRules(ctx) {
     if (kind === 'files' && value.some((v) => v.startsWith('pending:') && !atHand(v))) {
       return 'A file was not uploaded: remove it and add it again.';
     }
-    if (kind === 'number' || kind === 'integer') {
-      const number = toNumber(value);
-      if (number === null && isGroupedNumber(value)) {
-        return 'Write the number without a thousands separator, with a dot or one comma for decimals: 1500 or 1.5.';
-      }
-      if (number === null) return 'Enter a number.';
-      if (kind === 'integer' && !Number.isInteger(number)) return 'Enter a whole number.';
-      if ('min' in field && number < field.min) return `Must be at least ${field.min}.`;
-      if ('max' in field && number > field.max) return `Must be at most ${field.max}.`;
-    } else if (kind === 'select') {
-      if (!fieldOptions(field, local, root).includes(value)) return 'Choose one of the options.';
-    } else if (kind === 'date') {
-      if (!isDate(value)) return 'Enter a date.';
-    } else if (kind === 'time') {
-      if (!isTime(value)) return 'Enter a time (hh:mm).';
-    } else if (kind === 'timestamp') {
-      if (!isTimestamp(value)) return 'Enter the date and time as KSA 400 shows it, e.g. Mon Sep 21 11:59:09.213 2026.';
-    } else if (kind === 'reference' && field.database) {
+    if (Object.hasOwn(VALUE_ERRORS, kind)) return VALUE_ERRORS[kind](field, value);
+    if (kind === 'reference' && field.database) {
       const database = ctx.spec.database_upload_id;
       if (!database) return 'The target and substrate database is not set up in NOMAD yet. Ask a maintainer.';
       if (uploadOfRef(value) !== database) return 'Choose one from the target and substrate database.';
-    } else if (kind === 'target_choice') {
-      if (!targetChoices(root).includes(value)) return 'Choose one of the targets selected under Targets.';
-    } else if (kind === 'sample_choice') {
-      if (!sampleChoices(root).includes(value)) return 'Choose one of the samples under Samples.';
-    } else if (kind === 'sample_mask') {
-      const samples = sampleChoices(root);
-      if (!value.every((v) => samples.includes(v))) return 'Choose samples listed under Samples.';
-    } else if (kind === 'step_choice') {
-      const steps = stepChoices(root);
-      if (!value.every((v) => steps.includes(v))) return 'Choose steps listed under Process steps.';
+    }
+    if (Object.hasOwn(CHOICE_CHECKS, kind)) {
+      const [isValid, message] = CHOICE_CHECKS[kind];
+      return isValid(field, value, local, root) ? null : message;
     }
     return null;
   }

@@ -22,11 +22,10 @@ from .common import (
     decode_export,
     read_columns,
 )
-from .plotting import line_figure
+from .plotting import AXES, axis_title, line_figure
 from .settings import (
     RHEED_COMPRESSIONS,
-    RHEED_GUN_MAX_FILAMENT_CURRENT_A,
-    RHEED_GUN_MAX_VOLTAGE_KV,
+    RHEED_GUN_LIMITS,
     RHEED_IMAGE_MODES,
     RHEED_IMAGE_TYPES,
     RHEED_TRACKING,
@@ -77,14 +76,14 @@ class ROIIntensityMap(ExportedData):
         )
 
     def figures(self) -> list[PlotlyFigure]:
-        time = self.time.to('s').magnitude
+        time = self.time.to(AXES['time'][1]).magnitude
         lines = [(f'ROI {roi.roi}', time, roi.intensity) for roi in self.rois or []]
         return [
             line_figure(
                 f'RHEED ROI intensity: {_file_name(self.file)}',
                 lines,
-                'Time (s)',
-                'Intensity (a.u.)',
+                axis_title('time'),
+                axis_title('roi_intensity'),
             )
         ]
 
@@ -110,34 +109,30 @@ class RHEEDCameraSettings(ArchiveSection):
     elapsed_time = _setting(float, unit='s')
 
 
+def _gun_range(name: str) -> str:
+    """The range of a gun setting, e.g. '0-30 kV'."""
+    maximum, unit = RHEED_GUN_LIMITS[name]
+    return f'0-{maximum} {unit}'
+
+
 class RHEEDGunSettings(ArchiveSection):
     """The settings of the RHEED electron gun."""
 
     m_def = Section(label='RHEED gun settings')
     voltage = _setting(
         float,
-        f'Acceleration voltage, 0-{RHEED_GUN_MAX_VOLTAGE_KV} kV.',
+        f'Acceleration voltage, {_gun_range("voltage")}.',
         unit='V',
         display_unit='kV',
     )
-    filament_current = _setting(
-        float, f'0-{RHEED_GUN_MAX_FILAMENT_CURRENT_A} A.', unit='A'
-    )
+    filament_current = _setting(float, f'{_gun_range("filament_current")}.', unit='A')
 
     def normalize(self, archive: EntryArchive, logger: BoundLogger) -> None:
         super().normalize(archive, logger)
         # The dashboard refuses these; a value typed in NOMAD's editor is kept,
         # with a warning, as the entry cannot be refused there.
-        limits = (
-            ('voltage', 'voltage', RHEED_GUN_MAX_VOLTAGE_KV, 'kV'),
-            (
-                'filament_current',
-                'filament current',
-                RHEED_GUN_MAX_FILAMENT_CURRENT_A,
-                'A',
-            ),
-        )
-        for name, label, maximum, unit in limits:
+        for name, (maximum, unit) in RHEED_GUN_LIMITS.items():
+            label = name.replace('_', ' ')
             value = self.m_get(name)
             if value is None:
                 continue
@@ -145,7 +140,7 @@ class RHEEDGunSettings(ArchiveSection):
             if not 0 <= magnitude <= maximum:
                 logger.warning(
                     f'RHEED gun {label} {magnitude:g} {unit} is outside the '
-                    f'range of the gun, 0-{maximum} {unit}.'
+                    f'range of the gun, {_gun_range(name)}.'
                 )
 
 

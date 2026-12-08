@@ -135,7 +135,8 @@ method, elements and lab ID; see [Search](explanation.md#search).
   exports come in several encodings (the MIC export has a Latin-1 header), so
   they are read as bytes and decoded as a whole (`decode_export`). The
   dashboard's `charts.js` reads the same files in the browser to plot them on
-  the page and in the PDF report (`FILE_CHARTS` in `common/in_situ_form.py`).
+  the page and in the PDF report (`FILE_CHARTS` in `common/in_situ_form.py`),
+  with the same axes as the schema's figures (`AXES` in `in_situ/plotting.py`).
 
 ## Part 2: the dashboards
 
@@ -470,7 +471,8 @@ dependencies weekly.
 | change validation | `common/rules.py` and `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |
 | change what is saved | `common/convert.py` (or the dashboard's `convert.py`), `common/sample_files.py` | [What happens when a logbook is saved](#what-happens-when-a-logbook-is-saved) |
 | change the page | `static/app.js`, or the module the code belongs to | [The page](#the-page-es-modules-without-a-build-step) |
-| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ/` and `static/charts.js` | `FILE_CHARTS` in `common/in_situ_form.py` |
+| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ/` and `static/charts.js`; its axes in `AXES` (`in_situ/plotting.py`) | `FILE_CHARTS` in `common/in_situ_form.py` |
+| add an in-situ setting | the quantity in its technique's settings section (`in_situ/`), and a row with its label in `SETTINGS_LAYOUT` (`common/in_situ_form.py`): kind and unit come from the quantity | `SETTINGS_LAYOUT` |
 | add a dashboard for another system | a new folder like `sputter_logbook/` (spec, rules, convert, app, `__init__.py` with the entry point), export the entry point from `dashboards/__init__.py`, and register it under `[project.entry-points."nomad.plugin"]` in `pyproject.toml` | `dashboards/__init__.py` |
 | change what an export for publication holds, or how it rewrites references | `snapshot.py` | [Part 3: the publication dashboard](#part-3-the-publication-dashboard) |
 | change the docs | `docs/`, `mkdocs.yml` | [Contribute to the documentation](../how_to/contribute_to_the_documentation.md) |

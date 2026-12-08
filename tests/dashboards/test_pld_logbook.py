@@ -36,6 +36,7 @@ from structlog.testing import CapturingLogger
 
 from differ_pld4e_schemas import pld_deposition
 from differ_pld4e_schemas.dashboards import pld_logbook_dashboard_entry_point
+from differ_pld4e_schemas.dashboards.common import in_situ_form
 from differ_pld4e_schemas.dashboards.common.archive import (
     SKIPPED_KINDS,
     quantity_of,
@@ -63,6 +64,7 @@ from differ_pld4e_schemas.dashboards.pld_logbook.rules import (
 )
 from differ_pld4e_schemas.dashboards.pld_logbook.systems import LOGBOOK_SECTIONS
 from differ_pld4e_schemas.gas import GASES
+from differ_pld4e_schemas.in_situ import RHEED_GUN_MAX_VOLTAGE_KV
 from differ_pld4e_schemas.laser import LaserCalibration, LaserParameters
 from differ_pld4e_schemas.pld_deposition import (
     LAPLDDepositionStep,
@@ -1162,3 +1164,49 @@ def test_in_situ_data_recorded_in_the_skipped_hour_is_refused():
 def test_in_situ_data_recorded_read_back(stored, shown):
     field = {'kind': 'timestamp'}
     assert to_form_value(stored, field, None) == shown
+
+
+def test_in_situ_setting_dropdown_must_offer_the_schema_choices():
+    # The dashboard keeps its own order of a dropdown's options; they must
+    # still be the choices the schema accepts.
+    with pytest.raises(ValueError, match='tracking: the options'):
+        in_situ_form._setting_field(
+            'rheed', 'camera_settings', 'tracking', 'Tracking', options=['On', 'Off']
+        )
+
+
+def test_in_situ_settings_take_kind_and_unit_from_the_schema():
+    fields = {
+        f['key']: f
+        for _, settings in in_situ_form.technique_settings()['rheed']
+        for f in settings
+    }
+    assert fields['rheed_width']['kind'] == 'integer'
+    assert fields['rheed_data_recorded']['kind'] == 'timestamp'
+    assert fields['rheed_exposure_time']['unit'] == 'ms'  # its display unit
+    assert fields['rheed_delay']['unit'] == 's'
+    assert fields['rheed_voltage']['max'] == RHEED_GUN_MAX_VOLTAGE_KV
+    mic = {
+        f['key']: f
+        for _, settings in in_situ_form.technique_settings()['mic']
+        for f in settings
+    }
+    assert mic['mic_wafer_thickness']['unit'] == 'um'
+    assert mic['mic_wafer_thickness']['unit_label'] == 'µm'
+
+
+@pytest.mark.parametrize(
+    ('name', 'keys', 'message'),
+    [
+        ('tracking', {}, 'only a dropdown has options'),
+        ('delay', {'options': ['1']}, 'only a dropdown has options'),
+    ],
+)
+def test_in_situ_setting_options_only_for_dropdowns(name, keys, message):
+    with pytest.raises(ValueError, match=message):
+        in_situ_form._setting_field('rheed', 'camera_settings', name, 'Label', **keys)
+
+
+def test_in_situ_setting_of_an_unknown_type_has_no_field():
+    with pytest.raises(ValueError, match='No setting field for the type bool'):
+        in_situ_form._setting_kind('bool')

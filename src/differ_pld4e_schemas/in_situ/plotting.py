@@ -16,6 +16,33 @@ SERIES_COLORS = (
     '#e34948',
 )
 
+# The axes of the in-situ figures, shared by the schema's figures and the
+# dashboard's charts of the same files: (name, unit), the unit as pint reads
+# it (the data are converted to it) or a plain label.
+AXES = {
+    'time': ('Time', 's'),
+    'roi_intensity': ('Intensity', 'a.u.'),
+    'stress_thickness': ('Stress x thickness', 'GPa*nm'),
+    'curvature': ('Curvature', '1/km'),
+    'wavelength': ('Wavelength', 'nm'),
+    'psi': ('Psi', 'degree'),
+    'delta': ('Delta', 'degree'),
+    'energy': ('Energy', 'keV'),
+    'counts': ('Intensity', 'counts'),
+}
+_SYMBOLS = {'degree': '°'}
+
+
+def axis_unit(axis: str) -> str:
+    """The unit of an axis as shown, e.g. 'GPa·nm' or '°'."""
+    unit = AXES[axis][1]
+    return _SYMBOLS.get(unit, unit.replace('*', '·'))
+
+
+def axis_title(axis: str) -> str:
+    """The title of an axis, e.g. 'Time (s)'."""
+    return f'{AXES[axis][0]} ({axis_unit(axis)})'
+
 
 def line_figure(label, lines, x_title, y_title, **layout) -> PlotlyFigure:
     """

@@ -30,9 +30,12 @@ stop that from happening again.
 ## One source of truth
 
 - **Settings, units and axis titles are defined in the schema.** The dashboard
-  (`dashboards/common/in_situ_form.py`, `FILE_CHARTS`, `TECHNIQUE_SETTINGS`) should read
-  them from the schema quantities, not write them out again. If the dashboard has
-  to list one by hand for now, add a test that fails when the two go out of step.
+  reads them from there, not writing them out again: `SETTINGS_LAYOUT`
+  (`dashboards/common/in_situ_form.py`) takes each setting's kind and unit from its
+  schema quantity, and `FILE_CHARTS` takes its axes from `AXES`
+  (`in_situ/plotting.py`), as the schema's figures do. If the dashboard has to list
+  one by hand, check it against the schema (as the dropdown options are) or add a
+  test that fails when the two go out of step.
 - **Don't keep a hand-written list of a class's quantities next to that class** (for
   example a `*_KEYS` list). Build it from the section definition.
 - **Sample ID format:** keep it in one place, in `sample.py`. Validation should use

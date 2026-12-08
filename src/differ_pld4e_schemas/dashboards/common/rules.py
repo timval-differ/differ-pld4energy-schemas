@@ -178,6 +178,40 @@ def step_choices(root: dict) -> list:
     return [step.get('uid') for step in root.get('steps') or [] if step.get('uid')]
 
 
+# Kinds whose value must be one of the choices of the form, by a function of
+# (field, value, local, root) telling whether it is, and the message if not.
+CHOICE_CHECKS = {
+    'select': (
+        lambda field, value, local, root: value in options(field, local, root),
+        'Choose one of the options.',
+    ),
+    'date': (
+        lambda field, value, local, root: parse_date(value) is not None,
+        'Enter a date.',
+    ),
+    'time': (
+        lambda field, value, local, root: parse_time(value) is not None,
+        'Enter a time (hh:mm).',
+    ),
+    'target_choice': (
+        lambda field, value, local, root: value in target_choices(root),
+        'Choose one of the targets selected under Targets.',
+    ),
+    'sample_choice': (
+        lambda field, value, local, root: value in sample_choices(root),
+        'Choose one of the samples under Samples.',
+    ),
+    'sample_mask': (
+        lambda field, value, local, root: set(value) <= set(sample_choices(root)),
+        'Choose samples listed under Samples.',
+    ),
+    'step_choice': (
+        lambda field, value, local, root: set(value) <= set(step_choices(root)),
+        'Choose steps listed under Process steps.',
+    ),
+}
+
+
 def _field_error(
     field: dict, value, local: dict, root: dict, database: str | None = None
 ) -> str | None:
@@ -192,33 +226,9 @@ def _field_error(
         return VALUE_ERRORS[kind](field, value)
     if kind == 'reference' and field.get('database'):
         return database_reference_error(value, database)
-    checks = {
-        'select': (
-            lambda: value in options(field, local, root),
-            'Choose one of the options.',
-        ),
-        'date': (lambda: parse_date(value) is not None, 'Enter a date.'),
-        'time': (lambda: parse_time(value) is not None, 'Enter a time (hh:mm).'),
-        'target_choice': (
-            lambda: value in target_choices(root),
-            'Choose one of the targets selected under Targets.',
-        ),
-        'sample_choice': (
-            lambda: value in sample_choices(root),
-            'Choose one of the samples under Samples.',
-        ),
-        'sample_mask': (
-            lambda: set(value) <= set(sample_choices(root)),
-            'Choose samples listed under Samples.',
-        ),
-        'step_choice': (
-            lambda: set(value) <= set(step_choices(root)),
-            'Choose steps listed under Process steps.',
-        ),
-    }
-    if kind in checks:
-        is_valid, message = checks[kind]
-        return None if is_valid() else message
+    if kind in CHOICE_CHECKS:
+        is_valid, message = CHOICE_CHECKS[kind]
+        return None if is_valid(field, value, local, root) else message
     return None
 
 

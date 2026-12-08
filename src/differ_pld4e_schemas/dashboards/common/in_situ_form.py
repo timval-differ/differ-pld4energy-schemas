@@ -149,11 +149,8 @@ def _dashboard_unit(quantity) -> dict:
     The unit a setting is entered in: its display unit in NOMAD, else its
     unit. A unit written with µ is entered as 'u' and labelled with µ.
     """
-    eln = quantity.m_annotations.get('eln')
-    # Read from the dump: the attribute is deprecated (in favour of NOMAD's
-    # `display` annotation, which these settings do not use yet).
-    shown = eln.model_dump(exclude_none=True).get('defaultDisplayUnit') if eln else None
-    unit = shown or f'{quantity.unit:~}'
+    display = quantity.m_annotations.get('display')
+    unit = getattr(display, 'unit', None) or f'{quantity.unit:~}'
     if 'µ' in unit:
         return {'unit': unit.replace('µ', 'u'), 'unit_label': unit}
     return {'unit': unit}

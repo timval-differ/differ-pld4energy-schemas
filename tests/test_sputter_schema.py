@@ -175,7 +175,7 @@ def test_sputtering_step_times_are_in_minutes():
         (SPSSputteringStep, 'sputter_time'),
     ):
         quantity = step.m_def.all_quantities[name]
-        assert quantity.m_annotations['eln'].defaultDisplayUnit == 'minute'
+        assert quantity.m_annotations['display'].unit == 'minute'
 
 
 # Deposition summary (for the SPS runs search app)

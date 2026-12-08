@@ -73,10 +73,8 @@ def _power_ramp(description: str):
         unit='W / s',
         description=f'{description} In the lab it is noted per 5 min: '
         '10 W/5 min is 2 W/min.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity,
-            defaultDisplayUnit='W / minute',
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'W / minute'},
     )
 
 
@@ -85,9 +83,8 @@ def _duration(description: str):
         type=float,
         unit='s',
         description=description,
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='minute'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'minute'},
     )
 
 
@@ -141,17 +138,15 @@ class SputterPlasma(ArchiveSection):
         type=float,
         unit='F',
         description='Load capacitance CL of the matching network (RF).',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='nF'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'nF'},
     )
     current = Quantity(
         type=float,
         unit='A',
         description='Current I.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mA'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mA'},
     )
     dc_bias = Quantity(
         type=float,
@@ -240,9 +235,8 @@ class SputteringStep(SputterTargetedStep):
         type=float,
         unit='m',
         description='Intended thickness of the film grown in this step.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='nm'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'nm'},
     )
     samples = Quantity(
         type=Reference(Sample.m_def),

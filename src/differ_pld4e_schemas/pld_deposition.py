@@ -199,9 +199,8 @@ class AnnealingStep(SetpointStep, PLDProcessStep):
         type=float,
         unit='s',
         description='Time at the temperature setpoint.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='minute'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'minute'},
     )
 
 
@@ -220,9 +219,8 @@ class PLDDepositionStep(TargetedStep):
         type=float,
         unit='m',
         description='Intended thickness of the film grown in this step.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='nm'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'nm'},
     )
     film_thickness_pulses = Quantity(
         type=int,

@@ -50,9 +50,8 @@ def temperature_quantity(**kwargs):
     return Quantity(
         type=float,
         unit='K',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='celsius'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'celsius'},
         **kwargs,
     )
 
@@ -128,9 +127,8 @@ class GasProcessStep(PVDStep):
         type=float,
         unit='Pa',
         description='Chamber pressure during the step.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mbar'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mbar'},
     )
     atmosphere = Quantity(
         type=MEnum(*ATMOSPHERES),

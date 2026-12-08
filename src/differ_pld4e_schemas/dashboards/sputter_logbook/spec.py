@@ -28,20 +28,30 @@ from differ_pld4e_schemas.sps_deposition import (
 )
 from differ_pld4e_schemas.target import SputterTarget
 
-from ..common.fields import comments, field, number, sample_mask, step_comments
+from ..common.fields import field, number, sample_mask, step_comments
 from ..common.in_situ_form import in_situ_section, logfiles_section
 from ..common.sample_spec import sample_section
-from ..common.sections import logbook_spec, run_section, targets_section
+from ..common.sections import (
+    chamber_section,
+    draft_dir,
+    logbook_client,
+    logbook_spec,
+    run_section,
+    step_variant,
+    steps_section,
+    system_sections,
+    targets_section,
+)
 from ..common.steps import (
     gas_fields,
     heater_output,
     pressure,
     ramp_fields,
-    time_fields,
 )
-from .rules import FILM_STEPS, MASK_SYSTEMS
+from .rules import RULES
 
-DRAFT_DIR = 'sps_drafts'
+PREFIX = 'sps'
+DRAFT_DIR = draft_dir(PREFIX)
 SYSTEMS = (SPS,)
 LOGBOOK_SECTIONS = {SPS: SPSLogbook}
 TARGET_STEPS = {'from_steps': 'target'}
@@ -50,7 +60,7 @@ PER_5_MINUTES = 1 / 5
 
 
 def _sections(name):
-    return {SPS: f'SPS{name}'}
+    return system_sections(LOGBOOK_SECTIONS, name)
 
 
 def _target_positions_help() -> str:
@@ -129,13 +139,7 @@ def heater_fields():
 
 
 def variant(label, sections, fields, target='none', **kwargs):
-    return {
-        'label': label,
-        'sections': sections,
-        'fields': [*time_fields(), *fields],
-        'target': target,
-        **kwargs,
-    }
+    return step_variant(label, sections, fields, target=target, **kwargs)
 
 
 def step_variants():
@@ -197,28 +201,25 @@ def step_variants():
 
 def client_settings() -> dict:
     """Texts and settings of the page (see `client()` in `static/state.js`)."""
-    return {
-        'title': 'Sputter logbook',
-        'intro': (
+    return logbook_client(
+        prefix=PREFIX,
+        title='Sputter logbook',
+        intro=(
             'Log an SPS run step by step, starting from its samples. Only the '
             'fields that apply are shown, and a logbook is saved once it is '
             'complete.'
         ),
-        'draft_key': 'sps-logbook-draft-v1',
-        'draft_dir': DRAFT_DIR,
-        'file_dir': 'sps_files',
-        'upload_name': 'SPS logbooks',
-        'film_steps': list(FILM_STEPS),
-        'mask_systems': list(MASK_SYSTEMS),
-        'system_notes': {
+        draft_key='sps-logbook-draft-v1',
+        rules=RULES,
+        system_notes={
             SPS: 'Sputtering currently does not support a heating step.',
         },
-        'requirement_note': (
+        requirement_note=(
             'Not needed for these process steps: targets are only logged when a '
             'step sputters (pre-sputtering or sputtering). What you enter here is '
             'not saved.'
         ),
-        'target_entry': {
+        target_entry={
             'intro': (
                 'Creates a Sputter Target entry. Do not put the target number in '
                 f'the name: it is entered per run. {_target_positions_help()}'
@@ -243,7 +244,7 @@ def client_settings() -> dict:
                 {'key': 'purchase_date', 'label': 'Purchase date', 'type': 'date'},
             ],
         },
-    }
+    )
 
 
 def form_spec() -> dict:
@@ -264,11 +265,8 @@ def form_spec() -> dict:
                 default_system=SPS,
             ),
             sample_section(),
-            {
-                'key': 'chamber',
-                'title': 'System details',
-                'kind': 'object',
-                'fields': [
+            chamber_section(
+                [
                     field(
                         'substrate_carrier',
                         'Substrate carrier',
@@ -289,9 +287,8 @@ def form_spec() -> dict:
                         },
                     ),
                     number('base_pressure', 'Main chamber pressure', 'mbar'),
-                    comments(),
-                ],
-            },
+                ]
+            ),
             targets_section(
                 (
                     'Select the targets that are in the system and enter their '
@@ -300,18 +297,12 @@ def form_spec() -> dict:
                 TARGET_POSITIONS,
                 TARGET_STEPS,
             ),
-            {
-                'key': 'steps',
-                'title': 'Process steps',
-                'kind': 'variant_list',
-                'item_label': 'Step',
-                'intro': (
-                    'Add the steps in the order they were done. Steps can be added '
-                    'more than once, e.g. a pre-sputtering and sputtering step per '
-                    'layer of a multilayer.'
-                ),
-                'variants': step_variants(),
-            },
+            steps_section(
+                'Add the steps in the order they were done. Steps can be added '
+                'more than once, e.g. a pre-sputtering and sputtering step per '
+                'layer of a multilayer.',
+                step_variants(),
+            ),
             in_situ_section(),
             logfiles_section('SPS'),
         ],

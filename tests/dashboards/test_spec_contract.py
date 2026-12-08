@@ -347,3 +347,28 @@ def test_target_entry_fields_are_target_quantities():
                 f'{field["key"]}: scale to metres, but unit {quantity.unit}'
             )
     assert problems == []
+
+
+@pytest.mark.parametrize(
+    ('spec', 'storage'),
+    [
+        pytest.param(
+            pld_spec(),
+            ('pld-logbook-draft-v2', 'pld_drafts', 'pld_files', 'PLD logbooks'),
+            id='pld',
+        ),
+        pytest.param(
+            sputter_spec(),
+            ('sps-logbook-draft-v1', 'sps_drafts', 'sps_files', 'SPS logbooks'),
+            id='sputter',
+        ),
+    ],
+)
+def test_where_drafts_and_files_are_kept_does_not_change(spec, storage):
+    """
+    Browsers keep drafts under `draft_key` and uploads hold them in `draft_dir`:
+    a new value would hide every draft saved before.
+    """
+    client = spec['client']
+    keys = ('draft_key', 'draft_dir', 'file_dir', 'upload_name')
+    assert tuple(client[key] for key in keys) == storage

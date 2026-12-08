@@ -32,42 +32,48 @@ from differ_pld4e_schemas.target import PLDTarget
 from ..common.fields import comments, field, number
 from ..common.in_situ_form import in_situ_section, logfiles_section
 from ..common.sample_spec import sample_section
-from ..common.sections import logbook_spec, run_section, targets_section
+from ..common.sections import (
+    chamber_section,
+    draft_dir,
+    logbook_client,
+    logbook_spec,
+    run_section,
+    steps_section,
+    targets_section,
+)
 from .laser_fields import LASER_STEPS
-from .rules import FILM_STEPS, MASK_SYSTEMS
+from .rules import RULES
 from .step_fields import step_variants
 from .systems import LA, LOGBOOK_SECTIONS, SYSTEMS
 
-DRAFT_DIR = 'pld_drafts'
+PREFIX = 'pld'
+DRAFT_DIR = draft_dir(PREFIX)
 
 
 def client_settings() -> dict:
     """Texts and settings of the page (see `client()` in `static/state.js`)."""
-    return {
-        'title': 'PLD logbook',
-        'intro': (
+    # No `target_entry`: maintainers add PLD targets in the database upload in
+    # NOMAD, with all their details (shape, engraving, ...).
+    return logbook_client(
+        prefix=PREFIX,
+        title='PLD logbook',
+        intro=(
             'Log an SA-PLD or LA-PLD run step by step, starting from its samples. '
             'Only the fields that apply are shown, and a logbook is saved once it '
             'is complete.'
         ),
-        'draft_key': 'pld-logbook-draft-v2',
-        'draft_dir': DRAFT_DIR,
-        'file_dir': 'pld_files',
-        'upload_name': 'PLD logbooks',
-        'film_steps': list(FILM_STEPS),
-        'mask_systems': list(MASK_SYSTEMS),
-        'system_notes': {
+        draft_key='pld-logbook-draft-v2',
+        rules=RULES,
+        system_notes={
             SA_PLD: 'In the SA-PLD a deposition covers the samples ticked under '
             'Samples covered: untick those shielded by a sample mask.',
         },
-        'requirement_note': (
+        requirement_note=(
             'Not needed for these process steps: it is only logged when a step '
             'needs it (e.g. a pre-ablation or deposition step). What you enter here '
             'is not saved.'
         ),
-        # No `target_entry`: maintainers add PLD targets in the database
-        # upload in NOMAD, with all their details (shape, engraving, ...).
-    }
+    )
 
 
 def form_spec() -> dict:
@@ -86,11 +92,8 @@ def form_spec() -> dict:
                 'SrTiO3 on Si',
             ),
             sample_section(),
-            {
-                'key': 'chamber',
-                'title': 'System details',
-                'kind': 'object',
-                'fields': [
+            chamber_section(
+                [
                     field(
                         'substrate_carrier',
                         'Substrate carrier',
@@ -109,9 +112,8 @@ def form_spec() -> dict:
                         options=['in use', 'not in use'],
                         visible_if=LA,
                     ),
-                    comments(),
-                ],
-            },
+                ]
+            ),
             targets_section(
                 (
                     'Select the targets that are in the system and enter their '
@@ -171,19 +173,13 @@ def form_spec() -> dict:
                     comments(archive='comments'),
                 ],
             },
-            {
-                'key': 'steps',
-                'title': 'Process steps',
-                'kind': 'variant_list',
-                'item_label': 'Step',
-                'intro': (
-                    'Add the steps in the order they were done. Steps can be added '
-                    'more than once, e.g. for multilayers. A run without deposition, '
-                    'e.g. annealing or only characterisation, needs no laser details '
-                    'or targets.'
-                ),
-                'variants': step_variants(),
-            },
+            steps_section(
+                'Add the steps in the order they were done. Steps can be added '
+                'more than once, e.g. for multilayers. A run without deposition, '
+                'e.g. annealing or only characterisation, needs no laser details '
+                'or targets.',
+                step_variants(),
+            ),
             in_situ_section(),
             logfiles_section('TSST'),
         ],

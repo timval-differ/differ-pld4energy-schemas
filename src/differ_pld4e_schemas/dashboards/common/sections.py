@@ -6,12 +6,101 @@ which steps need targets) is passed in.
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from differ_pld4e_schemas.database import database_upload_id
 from differ_pld4e_schemas.in_situ import InSituTechniquesEntry
 from differ_pld4e_schemas.sample import Sample, SubstrateType
 from differ_pld4e_schemas.time_zone import lab_time_zone_name
 
-from .fields import field
+from .fields import comments, field
+from .steps import time_fields
+
+if TYPE_CHECKING:
+    from .rules import LogbookRules
+
+
+def draft_dir(prefix: str) -> str:
+    """The folder of a dashboard's drafts in the upload, e.g. `pld_drafts`."""
+    return f'{prefix}_drafts'
+
+
+def logbook_client(  # noqa: PLR0913
+    *,
+    prefix: str,
+    title: str,
+    intro: str,
+    draft_key: str,
+    rules: LogbookRules,
+    system_notes: dict,
+    requirement_note: str,
+    **extra,
+) -> dict:
+    """
+    Texts and settings of a logbook page (see `client()` in `static/state.js`).
+    `prefix` (e.g. 'pld') names the upload folders and the upload. `draft_key`
+    is the browser storage key of the drafts: keep it when the form changes, or
+    the drafts saved in browsers are lost.
+    """
+    return {
+        'title': title,
+        'intro': intro,
+        'draft_key': draft_key,
+        'draft_dir': draft_dir(prefix),
+        'file_dir': f'{prefix}_files',
+        'upload_name': f'{prefix.upper()} logbooks',
+        'film_steps': list(rules.film_steps),
+        'mask_systems': list(rules.mask_systems),
+        'system_notes': system_notes,
+        'requirement_note': requirement_note,
+        **extra,
+    }
+
+
+def system_sections(logbook_sections: dict, name: str) -> dict:
+    """
+    The section of a step in each system's logbook, e.g. 'HeatingStep' gives
+    'SAPLDHeatingStep' for the SAPLDLogbook.
+    """
+    return {
+        system: section.__name__.removesuffix('Logbook') + name
+        for system, section in logbook_sections.items()
+    }
+
+
+def step_variant(label: str, sections: dict, fields: list, **keys) -> dict:
+    """
+    A step variant: its `sections` per system (see `system_sections`), its
+    fields after the step times, and the variant `keys` of the dashboard.
+    """
+    return {
+        'label': label,
+        'sections': sections,
+        'fields': [*time_fields(), *fields],
+        **keys,
+    }
+
+
+def chamber_section(fields: list) -> dict:
+    """The system details of the run, with comments."""
+    return {
+        'key': 'chamber',
+        'title': 'System details',
+        'kind': 'object',
+        'fields': [*fields, comments()],
+    }
+
+
+def steps_section(intro: str, variants: dict) -> dict:
+    """The process steps, in the order they were done."""
+    return {
+        'key': 'steps',
+        'title': 'Process steps',
+        'kind': 'variant_list',
+        'item_label': 'Step',
+        'intro': intro,
+        'variants': variants,
+    }
 
 
 def logbook_spec(

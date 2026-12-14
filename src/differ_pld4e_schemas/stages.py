@@ -46,9 +46,8 @@ def _length(**kwargs):
     return Quantity(
         type=float,
         unit='m',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mm'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mm'},
         **kwargs,
     )
 
@@ -57,9 +56,8 @@ def _speed(**kwargs):
     return Quantity(
         type=float,
         unit='m / s',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mm/s'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mm/s'},
         **kwargs,
     )
 

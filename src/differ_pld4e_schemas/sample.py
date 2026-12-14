@@ -271,9 +271,8 @@ class Layer(ThinFilm):
         type=float,
         unit='m',
         description='Intended thickness of the film.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='nm'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'nm'},
     )
     number_of_pulses = Quantity(
         type=int,

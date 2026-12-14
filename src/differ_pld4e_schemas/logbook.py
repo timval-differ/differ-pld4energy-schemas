@@ -92,9 +92,8 @@ class Logbook(ArchiveSection):
         type=float,
         unit='Pa',
         description='Pressure of the main chamber before the run (base pressure).',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mbar'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mbar'},
     )
     load_recipe = SubSection(section_def=RecipeLoader)
     in_situ_measurements = SubSection(

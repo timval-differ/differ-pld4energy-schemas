@@ -52,16 +52,14 @@ class LaserCalibration(ArchiveSection):
     energy_before_chamber = Quantity(
         type=float,
         unit='J',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mJ'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mJ'},
     )
     energy_after_chamber = Quantity(
         type=float,
         unit='J',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mJ'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mJ'},
     )
     transmission_window_2 = Quantity(
         type=float,
@@ -140,9 +138,8 @@ class LaserParameters(ArchiveSection):
     laser_voltage = Quantity(
         type=float,
         unit='V',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='kV'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'kV'},
     )
     magnification = Quantity(
         type=MEnum(*MAGNIFICATIONS),
@@ -155,23 +152,20 @@ class LaserParameters(ArchiveSection):
     spot_size = Quantity(
         type=float,
         unit='m^2',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mm^2'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mm^2'},
     )
     laser_fluence = Quantity(
         type=float,
         unit='J / m^2',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='J/cm^2'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'J/cm^2'},
     )
     laser_energy = Quantity(
         type=float,
         unit='J',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mJ'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mJ'},
     )
     attenuator_position = Quantity(
         type=float,

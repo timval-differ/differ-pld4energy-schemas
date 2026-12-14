@@ -185,3 +185,15 @@ def test_rheed_gun_settings_outside_the_range_of_the_gun_are_reported():
             'RHEED gun voltage -0.001 kV is outside the range of the gun, 0-30 kV.',
         )
     ]
+
+
+def test_in_situ_settings_show_their_unit_with_the_display_annotation():
+    # The ELN's defaultDisplayUnit is deprecated in NOMAD: `display` replaces it.
+    from differ_pld4e_schemas.in_situ import MICSettings, RHEEDCameraSettings
+
+    for section, name, unit in (
+        (RHEEDCameraSettings, 'exposure_time', 'ms'),
+        (MICSettings, 'wafer_thickness', 'µm'),
+    ):
+        quantity = section.m_def.all_quantities[name]
+        assert quantity.m_annotations['display'].unit == unit

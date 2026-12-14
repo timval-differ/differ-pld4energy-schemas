@@ -83,8 +83,9 @@ uv run nomad parse packages/differ-pld4energy-schemas/tests/data/example_sa_pld.
 ## Adding or changing a section
 
 1. Define the section in the module it belongs to, using `ELNAnnotation`
-   components for editable fields. Store numbers in SI units, with
-   `defaultDisplayUnit` for the unit shown in the form.
+   components for editable fields. Store numbers in SI units, with the unit
+   shown in the form in a `display` annotation (`a_display={'unit': 'mm'}`),
+   not the ELN's deprecated `defaultDisplayUnit`.
 2. Fields without an ELN component are read-only in the form. Use that only for
    values that are set in `normalize`, and say so in the `description`.
 3. New modules must be imported in `schema_packages/schema_package.py`.

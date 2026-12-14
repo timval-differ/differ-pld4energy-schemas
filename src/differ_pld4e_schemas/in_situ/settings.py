@@ -17,14 +17,13 @@ def _setting(type_, description=None, unit=None, display_unit=None):
         component = ELNComponentEnum.DateTimeEditQuantity
     else:
         component = ELNComponentEnum.NumberEditQuantity
-    eln = {'component': component}
-    if display_unit:
-        eln['defaultDisplayUnit'] = display_unit
     return Quantity(
         type=type_,
         unit=unit,
         description=description,
-        a_eln=ELNAnnotation(**eln),
+        a_eln=ELNAnnotation(component=component),
+        # The unit shown and entered in NOMAD (and in the logbook dashboard).
+        a_display={'unit': display_unit} if display_unit else None,
     )
 
 

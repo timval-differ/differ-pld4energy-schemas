@@ -152,33 +152,28 @@ class PLDTarget(Target, NativePLDTarget, EntryData):
         type=float,
         unit='m',
         description='Radius of a circular target.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mm'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mm'},
     )
     length = Quantity(
         type=float,
         unit='m',
         description='Length of a rectangular target.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mm'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mm'},
     )
     width = Quantity(
         type=float,
         unit='m',
         description='Width of a rectangular target.',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='mm'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'mm'},
     )
     density = Quantity(
         type=float,
         unit='kg/m**3',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity,
-            defaultDisplayUnit='g/cm**3',
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'g/cm**3'},
     )
     engraving_picture = Quantity(
         type=str,
@@ -213,7 +208,6 @@ class SputterTarget(Target, EntryData):
     diameter = Quantity(
         type=float,
         unit='m',
-        a_eln=ELNAnnotation(
-            component=ELNComponentEnum.NumberEditQuantity, defaultDisplayUnit='inch'
-        ),
+        a_eln=ELNAnnotation(component=ELNComponentEnum.NumberEditQuantity),
+        a_display={'unit': 'inch'},
     )

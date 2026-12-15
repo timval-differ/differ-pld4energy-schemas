@@ -15,6 +15,8 @@ def _setting(type_, description=None, unit=None, display_unit=None):
         component = ELNComponentEnum.EnumEditQuantity
     elif type_ is Datetime:
         component = ELNComponentEnum.DateTimeEditQuantity
+    elif type_ is str:
+        component = ELNComponentEnum.StringEditQuantity
     else:
         component = ELNComponentEnum.NumberEditQuantity
     return Quantity(

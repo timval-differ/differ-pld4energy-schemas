@@ -192,6 +192,8 @@ def _setting_kind(type_: str) -> str:
         return 'integer'
     if type_.startswith('float'):
         return 'number'
+    if type_ == 'str':
+        return 'text'
     raise ValueError(f'No setting field for the type {type_}')
 
 
@@ -201,6 +203,10 @@ def _options(choices) -> dict:
 
 def _gun_limits(name: str) -> dict:
     return {'min': 0, 'max': RHEED_GUN_LIMITS[name][0]}
+
+
+# A video is not recorded in every run: its fields may stay empty.
+OPTIONAL_SETTING = {'required': False}
 
 
 # The settings of a technique, entered by hand: per technique the headings
@@ -260,6 +266,25 @@ SETTINGS_LAYOUT: dict[str, list[tuple[str, str, list[tuple]]]] = {
                     'Filament current',
                     _gun_limits('filament_current'),
                 ),
+            ],
+        ),
+        (
+            'RHEED video (not uploaded)',
+            'video',
+            [
+                ('file_name', 'File name (.avi, .imm)', OPTIONAL_SETTING),
+                (
+                    'location',
+                    'Location',
+                    {
+                        **OPTIONAL_SETTING,
+                        'help': 'Where the video is kept, e.g. a path on the lab '
+                        'storage or a link. Leave empty if it is not kept.',
+                    },
+                ),
+                ('file_size', 'File size', OPTIONAL_SETTING),
+                ('frame_rate', 'Frame rate', OPTIONAL_SETTING),
+                ('duration', 'Duration', OPTIONAL_SETTING),
             ],
         ),
     ],

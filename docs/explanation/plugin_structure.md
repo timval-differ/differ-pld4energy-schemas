@@ -149,7 +149,8 @@ method, elements and lab ID; see [Search](explanation.md#search).
   so they are read with pandas from the open file. The page charts the part
   within the run with `readTsst` (`readers.js`), streaming the bytes; its
   chart (`common/tsst_chart.py`) is built from the schema's figures and
-  channel units, so the two plot the same. A PLD logbook keeps the part within its run; the parser
+  channel units, so the two plot the same. A PLD or SPS logbook keeps the
+  part within its run (`TSSTLogs`, first among its bases); the parser
   (`parsers/`, the plugin's only one) makes a log uploaded on its own an entry.
 
 ## Part 2: the dashboards

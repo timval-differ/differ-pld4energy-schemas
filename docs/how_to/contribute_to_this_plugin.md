@@ -21,7 +21,7 @@ tests, and where to make a change. This page has the recipes for common changes.
 | `sample.py` | System-agnostic samples: the `Sample` entry, the `SubstrateType` entry (the substrate database), `SampleInRun`, `Layer`, the `SampleRun` base of a run, `sample_id()` and `sample_name()` |
 | `target.py` | `Target`, and the `PLDTarget` and `SputterTarget` database entries |
 | `in_situ/` | In-situ techniques: reading and plotting exported RHEED and MIC files, LA-EDS `.sp0` spectra (with laeds_tools) and SE exports. One module per technique (`rheed.py`, `mic.py`, `laeds.py`, `se.py`), the parts they share (`common.py`, `plotting.py`, `settings.py`) and the measurement holding them (`container.py`) |
-| `tsst/` | TSST system logs: the format, reading it (pandas), the channels in SI units, the logs a PLD logbook reads within its run (`TSSTLogs`) and the `TSST log` entry of the parser |
+| `tsst/` | TSST system logs: the format, reading it (pandas), the channels in SI units, the logs a PLD or SPS logbook reads within its run (`TSSTLogs`) and the `TSST log` entry of the parser |
 | `parsers/` | The parser entry points: a TSST log uploaded on its own becomes an entry |
 | `woollam.py` | Reading CompleteEASE ellipsometry exports (`.dat`), without NOMAD code |
 | `composition.py` | Chemical formulas of targets and substrate types, and the elements NOMAD's search uses |

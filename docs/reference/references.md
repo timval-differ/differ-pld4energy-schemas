@@ -333,11 +333,12 @@ The valve position is recorded on the step, see
 | `mask_used` | yes/no | | Fixed stage only; a warning is given otherwise. |
 | `mask_type` | text | | The mask used on the fixed stage. |
 | `base_pressure` | number | mbar | Pressure of the main chamber. |
-| `system_logfiles` | list of files | | Logfiles of the run exported from the SPS software (`.txt`). Optional; stored as they are, not read yet. |
+| `system_logfiles` | list of files | | As in the PLD logbooks: TSST logs, read into `system_logs`, **cropped to the run**; the files are kept whole. Only the channels of the PLD logs are read (see [TSST log](#tsst-log)). |
 | `targets` | sub-section, repeats | | [SelectedSputterTarget](#selectedsputtertarget) |
 | `load_recipe` | sub-section | | [RecipeLoader](#recipeloader-load-recipe), as in the PLD logbooks. |
 | `steps` | sub-section, repeats | | SPS steps, see below. |
 | `in_situ_measurements` | sub-section, repeats | | [InSituTechniques](#insitutechniques), as in the PLD logbooks. |
+| `system_logs` | sub-section, repeats | | [TSSTLog](#tsstlog) (**generated**, one per TSST log), as in the PLD logbooks. |
 
 ### SelectedSputterTarget
 
@@ -524,14 +525,14 @@ A plot of intensity versus energy is added on save.
 
 ### TSST log
 
-TSST, the software of the PLD systems, logs every channel about once a second to
+TSST, the software of the PLD and SPS systems, logs every channel about once a second to
 a comma-separated file without an extension. The file starts with
 `Date,Time,` and then names the channels, without units. Dates and times are on
 the lab clock (`DD/MM/YYYY`, `HH:MM:SS.mmm`).
 
 A TSST log is read in two places:
 
-- **In a PLD logbook**, from `system_logfiles` into `system_logs`. Only the rows
+- **In a PLD or SPS logbook**, from `system_logfiles` into `system_logs`. Only the rows
   from the run's start (`datetime`) to its `end_time` are read. Without an end
   time (the dashboard does not set it), the run ends with the latest end time
   of its steps; without either, rows are read from the start to the end of the
@@ -584,6 +585,10 @@ the units TSST logs in:
 | `status` | `ablation_laser_on`, `in_position`, `safe_to_operate`, `pressure_main_mode` | 0/1 | |
 
 Channels that are not in this table are not read; the entry's LOGS tab names
-them. A value that is missing or not a number is a gap, and a row without a
+them. The table follows the PLD logs: channels only the SPS logs have, such as
+sputter gun power, are not read yet, and a channel a log does not have (e.g.
+the ablation laser in an SPS log) is left out, with its figure.
+
+A value that is missing or not a number is a gap, and a row without a
 readable date and time (e.g. a line cut off while TSST was still writing) is
 left out; both are reported there too.

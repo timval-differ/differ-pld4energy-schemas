@@ -1,45 +1,38 @@
 """
 The *System logfiles* section of a logbook's form, shared by the PLD and
-sputter logbooks: the logfiles of a run as the system's software exports them,
-stored with the logbook (`Logbook.system_logfiles`).
+sputter logbooks: the logfiles of a run as the systems' software (TSST)
+exports them, stored with the logbook (`Logbook.system_logfiles`) and read
+into its `system_logs` (`tsst.sections.TSSTLogs`).
 """
 
 from __future__ import annotations
 
+from differ_pld4e_schemas.tsst import TSST, TSST_FILES
+from differ_pld4e_schemas.tsst.sections import CROP_NOTE
+
 from .fields import field
-
-# The logfiles the SPS software exports.
-TXT = '.txt'
+from .tsst_chart import tsst_chart
 
 
-def logfiles_section(
-    software: str,
-    accept: str | None = TXT,
-    files: str = f'{TXT} files',
-    note: str = '',
-    chart: dict | None = None,
-) -> dict:
+def logfiles_section() -> dict:
     """
-    The logfiles of a run, as exported from the system's `software`: `files`
-    says what they are, `accept` the file type the page offers (None: any, e.g.
-    files without an extension), `note` how they are read, and `chart` the plot
-    the page draws of them (if any).
+    The TSST logfiles of a run. Any file type is accepted, as TSST logs mostly
+    have no extension; the page draws a thumbnail of each log.
     """
     return {
         'key': 'logfiles',
         'title': 'System logfiles',
         'kind': 'object',
         'intro': (
-            f'The logfiles of the run, exported from the {software} software as '
-            f'{files}. Optional, and can be added later.' + (f' {note}' if note else '')
+            f'The logfiles of the run, exported from the {TSST} software as '
+            f'{TSST_FILES}. Optional, and can be added later. {CROP_NOTE}'
         ),
         'fields': [
             field(
                 'system_logfiles',
-                f'{software} logfiles' + (f' ({accept})' if accept else ''),
+                f'{TSST} logfiles',
                 'files',
-                **({'accept': accept} if accept else {}),
-                **({'chart': chart} if chart else {}),
+                chart=tsst_chart(),
             ),
         ],
     }

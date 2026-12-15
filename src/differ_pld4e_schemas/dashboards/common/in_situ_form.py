@@ -1,9 +1,8 @@
 """
-The in-situ measurements and system logfiles of a logbook, shared by the PLD
-and sputter logbooks: the SPS shares its chamber, and so its in-situ
-diagnostics, with the PLDs. Their form sections (`in_situ_section`,
-`logfiles_section`) and the conversion of the measurements between the form
-and the archive (`in_situ_to_archive`, `in_situ_to_form`), which
+The in-situ measurements of a logbook, shared by the PLD and sputter
+logbooks: the SPS shares its chamber, and so its in-situ diagnostics, with the
+PLDs. Their form section (`in_situ_section`) and the conversion of the
+measurements between the form and the archive (`in_situ_to_archive`, `in_situ_to_form`), which
 `LogbookConverter` uses for every dashboard whose form has these sections.
 
 An in-situ measurement refers to its process steps by their position in the
@@ -69,7 +68,7 @@ IN_SITU_TECHNIQUES = {
 }
 
 
-def _x_axis(axis: str) -> dict:
+def x_axis(axis: str) -> dict:
     """The x axis of a chart (see `AXES`)."""
     return {'x_title': axis_title(axis), 'x_unit': axis_unit(axis)}
 
@@ -98,7 +97,7 @@ def _mic_plot(axis: str) -> dict:
 FILE_CHARTS = {
     'rheed_roi_intensity_export_files': {
         'format': 'columns',
-        **_x_axis('time'),
+        **x_axis('time'),
         'delimiter': None,
         'plots': [
             {
@@ -111,13 +110,13 @@ FILE_CHARTS = {
     },
     'mic_export_files': {
         'format': 'columns',
-        **_x_axis('time'),
+        **x_axis('time'),
         'delimiter': ';',
         'plots': [_mic_plot('stress_thickness'), _mic_plot('curvature')],
     },
     'se_export_files': {
         'format': 'woollam',
-        **_x_axis('wavelength'),
+        **x_axis('wavelength'),
         'plots': [
             # One series per angle of incidence: columns 'Psi 65°', ...
             {
@@ -131,7 +130,7 @@ FILE_CHARTS = {
     },
     'la_eds_sp0_files': {
         'format': 'sp0',
-        **_x_axis('energy'),
+        **x_axis('energy'),
         'plots': [
             {
                 'title': 'LA-EDS spectrum',
@@ -417,27 +416,6 @@ def in_situ_section() -> dict:
             'and add them.'
         ),
         'fields': in_situ_fields(),
-    }
-
-
-def logfiles_section(software: str) -> dict:
-    """The logfiles of a run, as exported from the system's `software`."""
-    return {
-        'key': 'logfiles',
-        'title': 'System logfiles',
-        'kind': 'object',
-        'intro': (
-            f'The logfiles of the run, exported as .txt from the {software} '
-            'software. Optional, and can be added later.'
-        ),
-        'fields': [
-            field(
-                'system_logfiles',
-                f'{software} logfiles (.txt)',
-                'files',
-                accept='.txt',
-            ),
-        ],
     }
 
 

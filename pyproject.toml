@@ -15,7 +15,7 @@ classifiers = [
 ]
 name = "differ_pld4e_schemas"
 description = "NOMAD schemas and the PLD and sputter logbook dashboards of the PLD4Energy lab at DIFFER"
-version = "0.12.5"
+version = "0.13.0"
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -178,6 +178,7 @@ where = ["src"]
 
 [project.entry-points."nomad.plugin"]
 schema_packages = "differ_pld4e_schemas.schema_packages:schema_package_entry_point"
+tsst_parser = "differ_pld4e_schemas.parsers:tsst_parser_entry_point"
 pld_logbook_dashboard = "differ_pld4e_schemas.dashboards:pld_logbook_dashboard_entry_point"
 sputter_logbook_dashboard = "differ_pld4e_schemas.dashboards:sputter_logbook_dashboard_entry_point"
 publication_dashboard = "differ_pld4e_schemas.dashboards:publication_dashboard_entry_point"

@@ -6,8 +6,11 @@ import {readFileSync} from 'node:fs';
 import {describe, test} from 'node:test';
 
 import {
-  CHART_POINTS, blockMean, chartPlots, decodeExport, filePlots, niceTicks, readChartData, readColumns, readSp0, readWoollam,
+  CHART_POINTS, blockMean, chartPlots, filePlots, niceTicks,
 } from '../../src/differ_pld4e_schemas/dashboards/common/static/charts.js';
+import {
+  decodeExport, readChartData, readColumns, readSp0, readWoollam,
+} from '../../src/differ_pld4e_schemas/dashboards/common/static/readers.js';
 import {pendingToken} from '../../src/differ_pld4e_schemas/dashboards/common/static/files.js';
 
 const parity = JSON.parse(readFileSync(new URL('./fixtures/parity.json', import.meta.url), 'utf8'));

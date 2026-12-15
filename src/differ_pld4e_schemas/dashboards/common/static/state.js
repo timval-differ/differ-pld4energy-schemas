@@ -5,6 +5,7 @@
 
 import {createRules} from './rules.js';
 import {rawFileBytes} from './nomad-api.js';
+import {runWindow} from './values.js';
 
 export const app = {
   spec: null,
@@ -110,5 +111,5 @@ export function formUpload() {
 
 /* Where the form's files are read from, for plotting them (charts.js). */
 export function fileSources() {
-  return {pendingFiles: app.pendingFiles, uploadId: formUpload(), readRaw: rawFileBytes};
+  return {pendingFiles: app.pendingFiles, uploadId: formUpload(), readRaw: rawFileBytes, runWindow: runWindow(app.form || {})};
 }

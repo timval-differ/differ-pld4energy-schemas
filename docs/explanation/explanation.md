@@ -204,9 +204,10 @@ deposition.
 
 The SPS shares its chamber with the PLDs, so its logbook has the same in-situ
 measurements (`in_situ_measurements`, one form section defined once in
-`dashboards/common/in_situ_form.py`), the same system logfiles field and the same
-recipe loader (`recipes.py`). The logfiles are only stored for now; reading
-process data from them is planned. What the two logbooks share is in
+`dashboards/common/in_situ_form.py`), the same system logfiles field
+(`dashboards/common/logfiles_form.py`) and the same recipe loader
+(`recipes.py`). The PLD logbook reads its TSST logs within the run
+(`system_logs`); the SPS logfiles are only stored for now. What the two logbooks share is in
 `Logbook` (`logbook.py`), which both list first among their bases: those
 fields and the save logic of the run and its targets. Each logbook only says
 which of its steps use a target and grow a film, its target positions, and what

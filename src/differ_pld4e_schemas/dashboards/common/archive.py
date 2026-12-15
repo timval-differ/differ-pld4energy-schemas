@@ -41,10 +41,6 @@ def file_name_for(text: str) -> str:
     return re.sub(r'[^\w.-]', '_', text) + '.archive.json'
 
 
-def mainfile_reference(file_name: str) -> str:
-    return f'../upload/archive/mainfile/{file_name}#data'
-
-
 def is_mainfile_reference(reference) -> bool:
     """Whether a reference points to a file in the same upload by its name."""
     return isinstance(reference, str) and reference.startswith(

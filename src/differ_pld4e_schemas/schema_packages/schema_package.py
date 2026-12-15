@@ -13,6 +13,7 @@ from differ_pld4e_schemas import (
     stages,
     target,
 )
+from differ_pld4e_schemas.tsst import parser as tsst_parser
 
 __all__ = [
     'base_sections',
@@ -28,6 +29,7 @@ __all__ = [
     'sps_deposition',
     'stages',
     'target',
+    'tsst_parser',
 ]
 
 # All modules share m_package, and NOMAD renames the package to the module of the

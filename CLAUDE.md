@@ -51,6 +51,9 @@ stop that from happening again.
   (`dashboards/common/values.py` `parse_datetime`), not with a new
   `fromisoformat`/`strptime` call. The package needs Python ≥ 3.11, so
   `fromisoformat` already accepts a trailing `Z`; don't add `.replace('Z', ...)`.
+  The one exception is a column of times in a large file (the TSST logs), which
+  is parsed in one go with pandas in `tsst/reader.py`, with its format in a named
+  constant.
 
 ## Python and JS rules
 

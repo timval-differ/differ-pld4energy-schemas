@@ -149,6 +149,22 @@ export function stepMoments(data) {
   }));
 }
 
+/*
+ * The run on the lab clock, as milliseconds (Date.UTC of the clock time, as
+ * readers.readTsst reads a log): from its date and time to the latest end of
+ * its steps, the end null if no step has one; null without a start. As the
+ * schema crops the system logs (tsst.sections.TSSTLogs.run_end: the
+ * dashboard sets no end time of the run).
+ */
+export function runWindow(data) {
+  const run = data.run || {};
+  const start = isDate(run.date) ? clockMinutes(run.time) : null;
+  if (start === null) return null;
+  const day = Date.parse(`${run.date}T00:00:00Z`);
+  const ends = stepMoments(data).map(([, end]) => end).filter((end) => end !== null);
+  return {start: day + start * 60000, end: ends.length ? day + Math.max(...ends) * 60000 : null};
+}
+
 /* 24-hour hh:mm from what was typed, e.g. 930, 9:30 or 9.30 → 09:30; else as typed. */
 export function normalTime(value) {
   const match = /^(\d{1,2})[:.]?(\d{2})$/.exec((value || '').trim());

@@ -58,6 +58,7 @@ from differ_pld4e_schemas.stages import (
     choice,
 )
 from differ_pld4e_schemas.target import PLDTarget
+from differ_pld4e_schemas.tsst.sections import TSSTLogs
 
 if TYPE_CHECKING:
     from nomad.datamodel.datamodel import EntryArchive
@@ -446,12 +447,22 @@ class DepositionSummary(ArchiveSection):
 
 
 class PLDLogbook(
-    Logbook, SampleRun, RunDetails, PulsedLaserDeposition, PlotSection, EntryData
+    TSSTLogs,
+    Logbook,
+    SampleRun,
+    RunDetails,
+    PulsedLaserDeposition,
+    PlotSection,
+    EntryData,
 ):
     """
     Electronic lab notebook of one PLD run. Use SA-PLD or LA-PLD logbook. A run
     starts with the samples it makes or processes (`samples`).
     """
+
+    # `TSSTLogs` comes first so that its reading of the system logs replaces
+    # the logbook's (none); it has no `normalize`, so that of `Logbook` still
+    # runs first.
 
     m_def = Section()
     target_positions = TARGET_NUMBERS
@@ -492,6 +503,7 @@ _PLD_SUB_SECTIONS = [
     'targets',
     'load_recipe',
     'in_situ_measurements',
+    'system_logs',
     'deposition_summary',
 ]
 

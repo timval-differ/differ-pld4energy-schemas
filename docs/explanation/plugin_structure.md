@@ -59,6 +59,11 @@ differ-pld4energy-schemas/
 │   │                            one module per technique (rheed, mic, laeds, se), the
 │   │                            parts they share (common, plotting, settings) and the
 │   │                            measurement holding them (container)
+│   ├── tsst/                    TSST system logs: the format, reading it (pandas),
+│   │                            the channel groups, the log section and the part of
+│   │                            the PLD logbook that reads its logs (sections), and
+│   │                            the parser of a log uploaded on its own
+│   ├── parsers/                 the parser entry point (TSST logs)
 │   ├── woollam.py               reads CompleteEASE ellipsometry exports (no NOMAD code)
 │   ├── composition.py,          chemical formulas → elements (native search),
 │   │   database.py,             the target and substrate database upload,
@@ -90,7 +95,9 @@ differ-pld4energy-schemas/
 │           ├── convert.py       LogbookConverter: form ⇄ archive files
 │           ├── logbook_files.py logbook and draft file names, which a save may overwrite
 │           ├── steps.py         field groups every system has
-│           ├── in_situ_form.py  in-situ and logfiles sections, shared by PLD and SPS
+│           ├── in_situ_form.py  in-situ section, shared by PLD and SPS
+│           ├── logfiles_form.py system logfiles section, shared by PLD and SPS
+│           ├── tsst_chart.py    the page's chart of the TSST logs, from the schema's figures
 │           ├── sections.py      sections and builders every logbook shares, frame of
 │           │                    the form definition
 │           └── static/          the page (HTML, CSS, ES modules), no build step
@@ -134,9 +141,16 @@ method, elements and lab ID; see [Search](explanation.md#search).
 - **Exported data files** (RHEED, MIC) are read in `in_situ/`. Instrument
   exports come in several encodings (the MIC export has a Latin-1 header), so
   they are read as bytes and decoded as a whole (`decode_export`). The
-  dashboard's `charts.js` reads the same files in the browser to plot them on
+  dashboard's `readers.js` reads the same files in the browser to plot them on
   the page and in the PDF report (`FILE_CHARTS` in `common/in_situ_form.py`),
   with the same axes as the schema's figures (`AXES` in `in_situ/plotting.py`).
+- **System logs** (TSST) are read in `tsst/`, with the same helpers
+  (`read_raw_files`, block averaging, `line_figure`, `AXES`). They are large,
+  so they are read with pandas from the open file. The page charts the part
+  within the run with `readTsst` (`readers.js`), streaming the bytes; its
+  chart (`common/tsst_chart.py`) is built from the schema's figures and
+  channel units, so the two plot the same. A PLD logbook keeps the part within its run; the parser
+  (`parsers/`, the plugin's only one) makes a log uploaded on its own an entry.
 
 ## Part 2: the dashboards
 
@@ -215,7 +229,8 @@ transpiler; Node is only used to type-check and test them.
 | `report.js` | The PDF report of the logbook. | `pdf.js`, `charts.js`, `dom.js`, `files.js`, `util.js`, the page's modules |
 | `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js`, `values.js` |
 | `values.js` | Reading form values without state: conditions, numbers, dates, times and timestamps, the counterpart of `values.py`. | – |
-| `charts.js` | Reading and plotting exported data files (text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ/` reads them). | `dom.js`, `files.js`, `util.js` |
+| `charts.js` | Plotting exported data files and TSST logs: the plots of a chart definition, the SVG charts, reading each file once. | `dom.js`, `files.js`, `readers.js`, `util.js` |
+| `readers.js` | Reading data files to columns: text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ/` reads them, TSST logs as `tsst/` does. | – |
 | `files.js` | Data files chosen but not uploaded yet: the `pending:<id>/<name>` tokens in the form, and the folders and unique names a save uploads them to. | – |
 | `nomad-api.js` | Requests to NOMAD (with the session cookie) and to the dashboard's API. | `config.js`, `util.js` |
 | `pdf.js` | A small PDF writer for the report, with the plots of its data files (the sandboxed frame ignores `window.print()`). | `charts.js`, `util.js` |
@@ -471,7 +486,7 @@ dependencies weekly.
 | change validation | `common/rules.py` and `static/rules.js`; regenerate the parity fixture | [The rules exist twice](#the-rules-exist-twice-and-must-agree) |
 | change what is saved | `common/convert.py` (or the dashboard's `convert.py`), `common/sample_files.py` | [What happens when a logbook is saved](#what-happens-when-a-logbook-is-saved) |
 | change the page | `static/app.js`, or the module the code belongs to | [The page](#the-page-es-modules-without-a-build-step) |
-| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ/` and `static/charts.js`; its axes in `AXES` (`in_situ/plotting.py`) | `FILE_CHARTS` in `common/in_situ_form.py` |
+| plot a new kind of data file | the field's `chart` in `spec.py`; reading in `in_situ/` and `static/readers.js`; its axes in `AXES` (`in_situ/plotting.py`) | `FILE_CHARTS` in `common/in_situ_form.py` |
 | add an in-situ setting | the quantity in its technique's settings section (`in_situ/`), and a row with its label in `SETTINGS_LAYOUT` (`common/in_situ_form.py`): kind and unit come from the quantity | `SETTINGS_LAYOUT` |
 | add a dashboard for another system | a new folder like `sputter_logbook/` (spec, rules, convert, app, `__init__.py` with the entry point), export the entry point from `dashboards/__init__.py`, and register it under `[project.entry-points."nomad.plugin"]` in `pyproject.toml` | `dashboards/__init__.py` |
 | change what an export for publication holds, or how it rewrites references | `snapshot.py` | [Part 3: the publication dashboard](#part-3-the-publication-dashboard) |

@@ -10,7 +10,7 @@
  * vector graphics, like the page's charts.js) and page numbers. Characters
  * outside the Windows Latin-1 character set are printed as "?".
  */
-import {SERIES_COLORS, niceTicks} from './charts.js';
+import {SERIES_COLORS, niceTicks, yScale} from './charts.js';
 import {formatNumber} from './util.js';
 
 /* Character widths of Helvetica and Helvetica-Bold (per 1000 units), ' ' to '~'. */
@@ -142,8 +142,8 @@ function pdfLegend(series, width) {
 /*
  * The report as a PDF. `blocks` is a list of {kind, text} with the kinds of
  * PDF_STYLES; a `row` has a `label` and a `value` in two columns instead; a
- * `chart` is a plot of charts.js's chartPlots ({title, xTitle, yTitle, x,
- * series: [{name, values}]}) with a `caption` (its file).
+ * `chart` is a plot of charts.js's chartPlots ({title, xTitle, yTitle, yLog,
+ * x, series: [{name, values}]}) with a `caption` (its file).
  */
 export function makePdf(blocks, title) {
   const page = {width: 595.28, height: 841.89, margin: 50};
@@ -187,27 +187,23 @@ export function makePdf(blocks, title) {
       }
     }
 
-    // The plot area, scaled as in charts.js's lineChart.
+    // The plot area, scaled as charts.js's lineChart (yScale).
     const {x: xs, series} = block;
-    const all = series.flatMap((s) => s.values).filter(Number.isFinite);
-    let [yMin, yMax] = [Math.min(...all), Math.max(...all)];
-    if (yMin === yMax) [yMin, yMax] = [yMin - 1, yMax + 1];
-    const yTicks = niceTicks(yMin, yMax, 5, true);
-    [yMin, yMax] = [yTicks[0], yTicks[yTicks.length - 1]];
+    const scale = yScale(block);
     const [xMin, xMax] = [xs[0], xs[xs.length - 1]];
     const top = y - 12;
     const bottom = top - c.plot;
     const left = page.margin + 50;
     const right = page.margin + width - 6;
     const sx = (v) => left + ((v - xMin) / (xMax - xMin || 1)) * (right - left);
-    const sy = (v) => bottom + ((v - yMin) / (yMax - yMin)) * (top - bottom);
+    const sy = (v) => bottom + scale.at(v) * (top - bottom);
     const label = (value, x, at, align) => {
       const line = pdfEncode(value);
       const shift = {left: 0, middle: 0.5, right: 1}[align] * pdfTextWidth(line, 'regular', c.tick);
       y = at;
       text(line, x - shift, {font: 'regular', size: c.tick, grey: 0.3});
     };
-    for (const t of yTicks) {
+    for (const t of scale.ticks) {
       ops.push(`0.88 G 0.4 w ${left} ${sy(t).toFixed(2)} m ${right} ${sy(t).toFixed(2)} l S`);
       label(formatNumber(t), left - 5, sy(t) - c.tick * 0.35, 'right');
     }
@@ -223,12 +219,12 @@ export function makePdf(blocks, title) {
     const yTitle = pdfEncode(block.yTitle);
     const middle = (top + bottom) / 2 - pdfTextWidth(yTitle, 'regular', c.label) / 2;
     ops.push(`BT /F1 ${c.label} Tf 0 g 0 1 -1 0 ${(page.margin + 8).toFixed(2)} ${middle.toFixed(2)} Tm ${pdfString(yTitle)} Tj ET`);
-    // The lines, broken where a value is missing.
+    // The lines, broken where a value is missing or off the axis (e.g. 0 on a log axis).
     series.forEach((s, i) => {
       let path = '';
       let pen = 'm';
       s.values.forEach((v, j) => {
-        if (!Number.isFinite(v)) { pen = 'm'; return; }
+        if (!Number.isFinite(sy(v))) { pen = 'm'; return; }
         path += `${sx(xs[j]).toFixed(2)} ${sy(v).toFixed(2)} ${pen}\n`;
         pen = 'l';
       });

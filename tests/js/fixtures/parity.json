@@ -20056,15 +20056,185 @@
     {
      "fields": [
       {
-       "accept": ".txt",
        "archive": "system_logfiles",
+       "chart": {
+        "channels": {
+         "ablation_laser_pulse_counter": {
+          "offset": 0.0,
+          "scale": 1.0
+         },
+         "ablation_laser_repetition_rate": {
+          "offset": 0.0,
+          "scale": 1.0
+         },
+         "mfc_ar_reading": {
+          "offset": 0.0,
+          "scale": 1.666666666666667e-08
+         },
+         "mfc_ar_setpoint": {
+          "offset": 0.0,
+          "scale": 1.666666666666667e-08
+         },
+         "mfc_n2_reading": {
+          "offset": 0.0,
+          "scale": 1.666666666666667e-08
+         },
+         "mfc_n2_setpoint": {
+          "offset": 0.0,
+          "scale": 1.666666666666667e-08
+         },
+         "mfc_o2_reading": {
+          "offset": 0.0,
+          "scale": 1.666666666666667e-08
+         },
+         "mfc_o2_setpoint": {
+          "offset": 0.0,
+          "scale": 1.666666666666667e-08
+         },
+         "pressure_foreline": {
+          "offset": 0.0,
+          "scale": 100.0
+         },
+         "pressure_loadlock_foreline": {
+          "offset": 0.0,
+          "scale": 100.0
+         },
+         "pressure_loadlock_main": {
+          "offset": 0.0,
+          "scale": 100.0
+         },
+         "pressure_main": {
+          "offset": 0.0,
+          "scale": 100.0
+         },
+         "pressure_main_setpoint": {
+          "offset": 0.0,
+          "scale": 100.0
+         },
+         "pressure_process": {
+          "offset": 0.0,
+          "scale": 100.0
+         },
+         "pressure_rheed": {
+          "offset": 0.0,
+          "scale": 100.0
+         },
+         "pyro_control": {
+          "offset": 273.15,
+          "scale": 1.0
+         },
+         "temp_main_reading": {
+          "offset": 273.15,
+          "scale": 1.0
+         },
+         "temp_main_setpoint": {
+          "offset": 273.15,
+          "scale": 1.0
+         }
+        },
+        "crop_to_run": true,
+        "format": "tsst",
+        "plots": [
+         {
+          "columns": [
+           "temp_main_setpoint",
+           "temp_main_reading",
+           "pyro_control"
+          ],
+          "names": [
+           "Temp main setpoint",
+           "Temp main reading",
+           "Pyro control"
+          ],
+          "reduce": "mean",
+          "title": "TSST temperature",
+          "y_log": false,
+          "y_title": "Temperature (K)"
+         },
+         {
+          "columns": [
+           "pressure_main",
+           "pressure_main_setpoint",
+           "pressure_process",
+           "pressure_loadlock_main",
+           "pressure_rheed",
+           "pressure_foreline",
+           "pressure_loadlock_foreline"
+          ],
+          "names": [
+           "Pressure main",
+           "Pressure main setpoint",
+           "Pressure process",
+           "Pressure loadlock main",
+           "Pressure rheed",
+           "Pressure foreline",
+           "Pressure loadlock foreline"
+          ],
+          "reduce": "mean",
+          "title": "TSST pressure",
+          "y_log": true,
+          "y_title": "Pressure (Pa)"
+         },
+         {
+          "columns": [
+           "mfc_n2_setpoint",
+           "mfc_n2_reading",
+           "mfc_ar_setpoint",
+           "mfc_ar_reading",
+           "mfc_o2_setpoint",
+           "mfc_o2_reading"
+          ],
+          "names": [
+           "Mfc n2 setpoint",
+           "Mfc n2 reading",
+           "Mfc ar setpoint",
+           "Mfc ar reading",
+           "Mfc o2 setpoint",
+           "Mfc o2 reading"
+          ],
+          "reduce": "mean",
+          "title": "TSST gas flow",
+          "y_log": false,
+          "y_title": "Gas flow (m³/s)"
+         },
+         {
+          "columns": [
+           "ablation_laser_repetition_rate"
+          ],
+          "names": [
+           "Ablation laser repetition rate"
+          ],
+          "reduce": "mean",
+          "title": "TSST laser repetition rate",
+          "y_log": false,
+          "y_title": "Repetition rate (Hz)"
+         },
+         {
+          "columns": [
+           "ablation_laser_pulse_counter"
+          ],
+          "names": [
+           "Ablation laser pulse counter"
+          ],
+          "reduce": "max",
+          "title": "TSST laser pulses",
+          "y_log": false,
+          "y_title": "Pulses (counts)"
+         }
+        ],
+        "spelling": {
+         "abblation": "ablation"
+        },
+        "x_title": "Time (s)",
+        "x_unit": "s"
+       },
        "key": "system_logfiles",
        "kind": "files",
-       "label": "TSST logfiles (.txt)",
+       "label": "TSST logfiles",
        "required": false
       }
      ],
-     "intro": "The logfiles of the run, exported as .txt from the TSST software. Optional, and can be added later.",
+     "intro": "The logfiles of the run, exported from the TSST software as comma-separated (CSV) files, mostly without a file extension. Optional, and can be added later. The data read from the logs are cropped to the run: from its start to its end time, or else to the end of its last step. The files themselves are kept whole.",
      "key": "logfiles",
      "kind": "object",
      "title": "System logfiles"
@@ -36341,7 +36511,7 @@
        "required": false
       }
      ],
-     "intro": "The logfiles of the run, exported as .txt from the SPS software. Optional, and can be added later.",
+     "intro": "The logfiles of the run, exported from the SPS software as .txt files. Optional, and can be added later.",
      "key": "logfiles",
      "kind": "object",
      "title": "System logfiles"

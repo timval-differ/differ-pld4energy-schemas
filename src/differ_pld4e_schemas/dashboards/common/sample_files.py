@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from differ_pld4e_schemas.references import mainfile_reference
 from differ_pld4e_schemas.sample import (
     Layer,
     Sample,
@@ -21,7 +22,6 @@ from .archive import (
     file_name_for,
     fill,
     is_mainfile_reference,
-    mainfile_reference,
     normalize_reference,
     quantity_of,
     read,

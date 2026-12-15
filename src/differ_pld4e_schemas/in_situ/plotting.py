@@ -29,8 +29,14 @@ AXES = {
     'delta': ('Delta', 'degree'),
     'energy': ('Energy', 'keV'),
     'counts': ('Intensity', 'counts'),
+    # The system logs (TSST), in SI units.
+    'temperature': ('Temperature', 'K'),
+    'pressure': ('Pressure', 'Pa'),
+    'gas_flow': ('Gas flow', 'm**3/s'),
+    'repetition_rate': ('Repetition rate', 'Hz'),
+    'pulses': ('Pulses', 'counts'),
 }
-_SYMBOLS = {'degree': '°'}
+_SYMBOLS = {'degree': '°', 'm**3/s': 'm³/s'}
 
 
 def axis_unit(axis: str) -> str:

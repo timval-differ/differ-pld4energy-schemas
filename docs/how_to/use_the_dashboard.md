@@ -161,8 +161,16 @@ leave a section with **Next**, or straight away for fields you have edited.
    within 0–30 kV and the filament current within 0–1.7 A. NOMAD's editor
    accepts other values but warns about them. A dropdown whose option is
    missing offers *other* for now.
-8. **System logfiles.** Optional: add the `.txt` logfiles exported from the
-   TSST software.
+8. **System logfiles.** Optional: add the logfiles exported from the TSST
+   software: comma-separated (CSV) files, mostly without a file extension
+   (any file name is accepted; the content is checked). On save, the
+   temperatures, pressures, gas flows and laser channels are read and plotted on
+   the logbook. **Only the part of each log from the run's start to the end
+   of its last step is read**, so give the steps their times. The page
+   plots the same part, in the same units, under each file (a saved log on
+   request: it can be hundreds of MB). The files themselves are kept whole,
+   and each log uploaded also becomes a *TSST log* entry of its own. See
+   [Reference › System logs](../reference/references.md#system-logs).
 9. **Review and save.** Lists everything that is still missing; click an item
    to jump to the field. Choose an upload (or *+ New upload*) and save.
 
@@ -206,7 +214,7 @@ lists every section and step with the values that apply, in lab units. Sections
 the steps do not need are left out.
 
 The data files the dashboard plots (RHEED ROI intensities, MIC curvature, LA-EDS
-`.sp0` spectra, SE Psi and Delta) are plotted in the report as well, under the files they come
+`.sp0` spectra, SE Psi and Delta, the TSST logs within the run) are plotted in the report as well, under the files they come
 from. Saved files are read from NOMAD for this, also those you have not plotted
 on the page; a file that cannot be read is named in the report instead. Reading
 them needs your NOMAD session: if it has expired, no PDF is made and the

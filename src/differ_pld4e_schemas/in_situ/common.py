@@ -128,15 +128,32 @@ def block_size(number_of_points: int, max_points: int = MAX_POINTS) -> int:
     return max(1, -(-number_of_points // max_points))
 
 
-def block_mean(values: np.ndarray, size: int) -> np.ndarray:
-    """The mean of each block of `size` samples (of the last axis)."""
-    if size == 1:
-        return values
+def _blocks(values: np.ndarray, size: int) -> np.ndarray:
+    """`values` with one more axis: the blocks of `size` samples of the last
+    axis, the last block padded with NaN."""
     length = values.shape[-1]
     blocks = -(-length // size)
     padded = np.full((*values.shape[:-1], blocks * size), np.nan)
     padded[..., :length] = values
-    return np.nanmean(padded.reshape(*values.shape[:-1], blocks, size), axis=-1)
+    return padded.reshape(*values.shape[:-1], blocks, size)
+
+
+def block_mean(values: np.ndarray, size: int) -> np.ndarray:
+    """The mean of each block of `size` samples (of the last axis)."""
+    if size == 1:
+        return values
+    return np.nanmean(_blocks(values, size), axis=-1)
+
+
+def block_max(values: np.ndarray, size: int) -> np.ndarray:
+    """
+    The largest of each block of `size` samples (of the last axis): for on/off
+    states and counters, which a mean would turn into fractions (a valve open
+    for one sample of a block still shows as open).
+    """
+    if size == 1:
+        return values
+    return np.nanmax(_blocks(values, size), axis=-1)
 
 
 def _file_name(path: str) -> str:
@@ -191,16 +208,35 @@ def decode_export(data: bytes) -> list[str]:
             return _lines(data.decode('latin-1'))
 
 
+def read_raw_files(archive, files, reader, on_error) -> list:
+    """
+    Each file of `files` (paths in the upload) read with `reader(path, binary)`
+    from the open file. Files that cannot be read are skipped after a call of
+    `on_error(path, error)`, which reports them; so are files for which
+    `reader` returns None (files it does not read).
+    """
+    results = []
+    for path in files or []:
+        try:
+            with archive.m_context.raw_file(path, 'rb') as binary:
+                result = reader(path, binary)
+        except (NotImplementedError, OSError, ValueError) as error:
+            on_error(path, error)
+            continue
+        if result is not None:
+            results.append(result)
+    return results
+
+
 def _technique_exports(technique, archive, logger, files, reader) -> list:
     """Each file of `files` read with `reader(path, data)` from its bytes;
     unreadable ones are reported and skipped, and mark the technique's data as
     unreadable (its data read before is not kept, as it may be stale)."""
-    exports = []
-    for path in files or []:
-        try:
-            with archive.m_context.raw_file(path, 'rb') as binary:
-                exports.append(reader(path, binary.read()))
-        except (NotImplementedError, OSError, ValueError) as error:
-            logger.warning(f'{technique.m_def.label}: could not read {path}: {error}')
-            technique.data_status = UNREADABLE_DATA
-    return exports
+
+    def unreadable(path, error):
+        logger.warning(f'{technique.m_def.label}: could not read {path}: {error}')
+        technique.data_status = UNREADABLE_DATA
+
+    return read_raw_files(
+        archive, files, lambda path, binary: reader(path, binary.read()), unreadable
+    )

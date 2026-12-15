@@ -37,6 +37,8 @@ MIC_EXAMPLE = (
     Path(__file__).resolve().parents[1]
     / 'data/exports/MIC/EZ-CURVE_dated_09_October_2026_timestamped_11h_51m_13s.csv'
 )
+# A TSST log of 09:00 to 11:00 on the day of the test forms' runs.
+TSST_EXAMPLE = Path(__file__).resolve().parents[1] / 'data/exports/TSST/22102026'
 # The test forms enter E0 and the energy per channel by hand, which differ
 # from the calibration in the example spectrum.
 SP0_CALIBRATION_DIFFERS = {
@@ -53,6 +55,12 @@ FORMS = {
     'LA-PLD with an existing sample': (pld, _with_existing_sample()),
     'SPS': (sputter, sputter.FORM),
 }
+
+
+def _upload(directory, paths, example):
+    for path in paths:
+        (directory / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(example, directory / path)
 
 
 def _write(directory, module, data):
@@ -77,14 +85,17 @@ def test_dashboard_files_process_without_errors(tmp_path, name):
             ('se_export_files', SE_EXAMPLE),
             ('mic_export_files', MIC_EXAMPLE),
         ):
-            for path in measurement.get(key, []):
-                (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(example, tmp_path / path)
+            _upload(tmp_path, measurement.get(key, []), example)
+    logfiles = (data.get('logfiles') or {}).get('system_logfiles', [])
+    _upload(tmp_path, logfiles, TSST_EXAMPLE)
     archive, logs, context = process_file(
         tmp_path, result['logbook_file'], other_uploads=database_uploads()
     )
     assert_no_errors(logs)
     assert set(warnings(logs)) <= SP0_CALIBRATION_DIFFERS
+    # The PLD logbooks read their TSST logs, within the run.
+    if name != 'SPS':
+        assert len(archive.data.system_logs) == len(logfiles)
     la_eds = [
         laeds
         for measurement in getattr(archive.data, 'in_situ_measurements', None) or []

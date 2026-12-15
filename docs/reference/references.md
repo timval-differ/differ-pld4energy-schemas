@@ -27,6 +27,7 @@ finds it (see [Explanation › Search](../explanation/explanation.md#search)).
 | Sample | `Sample` | `CompositeSystem` | `sample.py` |
 | Substrate type | `SubstrateType` | nmp `CrystallineSubstrate` | `sample.py` |
 | PLD In-situ Techniques | `InSituTechniquesEntry` | `Measurement` | `in_situ/container.py` |
+| TSST log | `TSSTLogEntry` | `EntryData` (made by the TSST parser) | `tsst/parser.py` |
 
 ## Logbooks
 
@@ -45,7 +46,7 @@ finds it (see [Explanation › Search](../explanation/explanation.md#search)).
 | `base_pressure` | number | mbar | Base pressure of the main chamber. |
 | `substrate_carrier` | choice | | SA-PLD: `Omicron carrier`, `1" carrier`. LA-PLD also `4" wafer carrier`, `Sample select carrier`. |
 | `particle_reduction_plate` | choice | | LA-PLD only: `in use`, `not in use`. |
-| `system_logfiles` | list of files | | Logfiles of the run exported from the TSST software (`.txt`). Optional. |
+| `system_logfiles` | list of files | | Logfiles of the run exported from the TSST software (any file name, often without an extension). Optional. Read into `system_logs`, **cropped to the run** (its start to its end time, or else to the end of its last step); the files are kept whole. |
 
 | Sub-section | Section | Repeats |
 | --- | --- | --- |
@@ -55,6 +56,7 @@ finds it (see [Explanation › Search](../explanation/explanation.md#search)).
 | `load_recipe` | [RecipeLoader](#recipeloader-load-recipe) | no |
 | `steps` | SA-PLD: `SAPLDStep` types; LA-PLD: `LAPLDStep` types, see [Process steps](#process-steps) | yes |
 | `in_situ_measurements` | [InSituTechniques](#insitutechniques) | yes |
+| `system_logs` | [TSSTLog](#tsstlog) (**generated**, one per TSST log) | yes |
 
 The laser details and targets are only needed when a step uses the laser
 (pre-ablation, deposition); the dashboard leaves them out otherwise.
@@ -517,3 +519,71 @@ list when the entry is processed again.
 | `energy` | list of numbers | eV | **Generated**: `E0 + channel × energy per channel`. |
 
 A plot of intensity versus energy is added on save.
+
+## System logs
+
+### TSST log
+
+TSST, the software of the PLD systems, logs every channel about once a second to
+a comma-separated file without an extension. The file starts with
+`Date,Time,` and then names the channels, without units. Dates and times are on
+the lab clock (`DD/MM/YYYY`, `HH:MM:SS.mmm`).
+
+A TSST log is read in two places:
+
+- **In a PLD logbook**, from `system_logfiles` into `system_logs`. Only the rows
+  from the run's start (`datetime`) to its `end_time` are read. Without an end
+  time (the dashboard does not set it), the run ends with the latest end time
+  of its steps; without either, rows are read from the start to the end of the
+  log, with a warning. A
+  log without rows in the run is reported and not read. The entry's **LOGS** tab
+  says which part of each log was read. Files that do not start like a TSST log
+  are kept, not read.
+- **On its own**: a TSST log uploaded to NOMAD becomes a **TSST log** entry
+  (`TSSTLogEntry`, made by the plugin's parser), with the whole log in `log`.
+  A log added to a logbook in the dashboard is also uploaded, so it gets such an
+  entry as well, and the logbook's copy links to it (`whole_log`).
+
+Both show figures of the temperatures, pressures (log axis), gas flows, and
+laser repetition rate and pulses over time.
+
+### TSSTLog
+
+| Field | Type | Unit | Notes |
+| --- | --- | --- | --- |
+| `file` | file | | The log read. |
+| `start_time` | date and time | | **Generated**: the time of the first row read; `time` counts from it. |
+| `time` | list of numbers | s | **Generated**. |
+| `averaged_samples` | integer | | **Generated**: rows averaged into each point, to keep at most 5000 points. States and counters (valves, status, the laser pulse counter) keep the largest value of each block. |
+
+In a logbook, each log of `system_logs` is a **TSST log within the run**
+(`CroppedTSSTLog`): a `TSSTLog` of the rows in the run, plus
+
+| Field | Type | Unit | Notes |
+| --- | --- | --- | --- |
+| `whole_log` | reference | | **Generated**: the `log` of the TSST log entry of the same file, with the whole log, if the file has one. Not set for a file with `#`, `?` or `%` in its name, which NOMAD cannot refer to. |
+
+Each group of channels is a sub-section. A channel is named after its header,
+e.g. `Pressure: Main (setpoint)` → `pressure_main_setpoint`, and TSST's
+`Abblation` is spelled `ablation`. Values are stored in SI units, converted from
+the units TSST logs in:
+
+| Sub-section | Channels | TSST unit | Stored in |
+| --- | --- | --- | --- |
+| `heater` | `temp_main_setpoint`, `temp_main_reading`, `pyro_control` | °C | K |
+| | `temp_output_power` | % | % |
+| | `pyro_control_emissivity` | | |
+| `pressures` | `pressure_main`, `pressure_main_setpoint`, `pressure_process`, `pressure_loadlock_main`, `pressure_rheed`, `pressure_foreline`, `pressure_loadlock_foreline` | mbar | Pa |
+| `gas_flows` | `mfc_<gas>_setpoint`, `mfc_<gas>_reading` for N2, Ar, O2 | sccm | m³/s |
+| `laser` | `ablation_laser_pulse_counter` | | |
+| | `ablation_laser_repetition_rate` | Hz | Hz |
+| `manipulator` | `hx`, `hy`, `hz`, `tx`, `ty`, `tz` | mm | m |
+| | `ht`, `hs`, `ts`, `shutter` | ° | ° |
+| `valves` | `gas_valve_1` … `gas_valve_7`, `transfer_valve` | 0/1 | |
+| `pumps` | `turbo_<pump>_speed` and `turbo_<pump>_current` for main, loadlock, RHEED | Hz, A | Hz, A |
+| `status` | `ablation_laser_on`, `in_position`, `safe_to_operate`, `pressure_main_mode` | 0/1 | |
+
+Channels that are not in this table are not read; the entry's LOGS tab names
+them. A value that is missing or not a number is a gap, and a row without a
+readable date and time (e.g. a line cut off while TSST was still writing) is
+left out; both are reported there too.

@@ -21,6 +21,8 @@ tests, and where to make a change. This page has the recipes for common changes.
 | `sample.py` | System-agnostic samples: the `Sample` entry, the `SubstrateType` entry (the substrate database), `SampleInRun`, `Layer`, the `SampleRun` base of a run, `sample_id()` and `sample_name()` |
 | `target.py` | `Target`, and the `PLDTarget` and `SputterTarget` database entries |
 | `in_situ/` | In-situ techniques: reading and plotting exported RHEED and MIC files, LA-EDS `.sp0` spectra (with laeds_tools) and SE exports. One module per technique (`rheed.py`, `mic.py`, `laeds.py`, `se.py`), the parts they share (`common.py`, `plotting.py`, `settings.py`) and the measurement holding them (`container.py`) |
+| `tsst/` | TSST system logs: the format, reading it (pandas), the channels in SI units, the logs a PLD logbook reads within its run (`TSSTLogs`) and the `TSST log` entry of the parser |
+| `parsers/` | The parser entry points: a TSST log uploaded on its own becomes an entry |
 | `woollam.py` | Reading CompleteEASE ellipsometry exports (`.dat`), without NOMAD code |
 | `composition.py` | Chemical formulas of targets and substrate types, and the elements NOMAD's search uses |
 | `database.py` | The target and substrate database: the one upload that holds every target and substrate type |
@@ -147,7 +149,9 @@ form definition, rules and converter.
 | `common/sections.py` | What every logbook form shares, with what differs per system passed in: the *Run*, *Targets*, *System details* and *Process steps* sections, a step `variant` and its `system_sections`, the page settings (`logbook_client`) and the frame of the form definition (`logbook_spec`) |
 | `common/static/` | The page, no build step: `index.html`, `style.css` and ES modules: `app.js` (the entry point) and the page's modules `state.js`, `form.js`, `drafts.js`, `lookups.js`, `fields.js`, `view.js`, `nav.js`, `sections.js`, `dialogs.js`, `save.js`, `report.js` (see [the module table](../explanation/plugin_structure.md#the-page-es-modules-without-a-build-step)), `rules.js` (computed values and validation, mirroring `rules.py`), `values.js` (reading form values, mirroring `values.py`), `charts.js` (plots of exported data files), `nomad-api.js` (requests to NOMAD and to the dashboard), `pdf.js` (PDF export), `dom.js` (`el()`), `banner.js` (the message banner), `config.js` (URLs), `util.js`, `constants.js` |
 | `common/fields.py` | `field()`, `number()`, `select()`, `comments()` |
-| `common/in_situ_form.py` | The in-situ techniques (`IN_SITU_TECHNIQUES`, settings from `SETTINGS_LAYOUT`, `FILE_CHARTS`) and system logfiles sections, shared by the PLD and sputter logbooks, and the conversion of the measurements |
+| `common/in_situ_form.py` | The in-situ techniques section (`IN_SITU_TECHNIQUES`, settings from `SETTINGS_LAYOUT`, `FILE_CHARTS`), shared by the PLD and sputter logbooks, and the conversion of the measurements |
+| `common/logfiles_form.py` | The *System logfiles* section, shared by the PLD and sputter logbooks |
+| `common/tsst_chart.py` | The page's chart of the TSST logs, from the schema's figures |
 | `common/steps.py` | Field groups of every system: gases, pressure, temperature, heating and cool-down |
 | `common/values.py` | Conditions (`evaluate`), reading form values |
 | `common/archive.py` | Form values ⇄ archive quantities, unit conversion |

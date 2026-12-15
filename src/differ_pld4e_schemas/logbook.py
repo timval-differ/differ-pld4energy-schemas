@@ -105,8 +105,10 @@ class Logbook(ArchiveSection):
     system_logfiles = Quantity(
         type=str,
         shape=['*'],
-        description='Logfiles of the run exported from the system software as '
-        '.txt (TSST for the PLDs). Stored as they are.',
+        description='Logfiles of the run exported from the system software. '
+        'Those of the PLDs (TSST, any file name) are read into `system_logs`, '
+        'cropped to the run (its start to its end time, or else to the end of its '
+        'last step); the files are kept whole.',
         a_browser={'adaptor': 'RawFileAdaptor'},
         a_eln=ELNAnnotation(component=ELNComponentEnum.FileEditQuantity),
     )
@@ -124,10 +126,22 @@ class Logbook(ArchiveSection):
         apply_recipe(self, self.film_step(), logger)
         self._normalize_step_targets(logger, upload_id)
         super().normalize(archive, logger)
+        self.read_system_logs(archive, logger)
         # The figures of the in-situ measurements (normalized before the
-        # logbook), so that they show on the entry's overview.
-        self.figures = in_situ_figures(self.in_situ_measurements)
+        # logbook) and of the system logs, so that they show on the entry's
+        # overview.
+        self.figures = [
+            *in_situ_figures(self.in_situ_measurements),
+            *self.system_log_figures(),
+        ]
         self._summarize_film_steps(upload_id)
+
+    def read_system_logs(self, archive: EntryArchive, logger: BoundLogger) -> None:
+        """Reads the system logfiles, for a system whose logs can be read."""
+
+    def system_log_figures(self) -> list:
+        """The figures of the system logs read."""
+        return []
 
     def film_step(self) -> type[Any]:
         """The steps that grow a film on their samples (linked by a recipe)."""

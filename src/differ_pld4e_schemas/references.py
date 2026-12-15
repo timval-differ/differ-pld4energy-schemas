@@ -12,6 +12,7 @@ from nomad.utils import generate_entry_id
 __all__ = [
     'absolute_reference',
     'copy_section',
+    'mainfile_reference',
     'reference_key',
     'reference_text',
     'upload_id_of',
@@ -23,6 +24,16 @@ _MAINFILE = re.compile(
     r'(?:\.\./)?uploads?/(?:(?P<upload>[^/]+)/)?archive/mainfile/(?P<mainfile>[^#]+)'
     r'#/?(?P<path>.*)$'
 )
+
+
+def mainfile_reference(mainfile: str, path: str = 'data') -> str:
+    """
+    A reference to the section at `path` of the entry of `mainfile` in the
+    same upload, by its file: it needs no entry ID, so it can be written before
+    that entry is processed. NOMAD reads a '#', '?' or '%' in `mainfile` as
+    part of the URL, so a file with one in its name cannot be referred to.
+    """
+    return f'../upload/archive/mainfile/{mainfile}#{path}'
 
 
 def reference_key(section, upload_id=None):

@@ -17,10 +17,12 @@ from .common import (
     UNREADABLE_DATA,
     ExportedData,
     InSituTechnique,
+    block_max,
     block_mean,
     block_size,
     decode_export,
     read_columns,
+    read_raw_files,
 )
 from .container import (
     IN_SITU,
@@ -61,6 +63,7 @@ from .settings import (
 
 __all__ = [
     'AWAITING_DATA',
+    'block_max',
     'block_mean',
     'block_size',
     'CurvatureData',
@@ -89,6 +92,7 @@ __all__ = [
     'OES',
     'OTHER',
     'read_columns',
+    'read_raw_files',
     'RHEED',
     'RHEED_COMPRESSIONS',
     'RHEED_GUN_LIMITS',

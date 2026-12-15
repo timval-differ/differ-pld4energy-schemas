@@ -50,6 +50,7 @@ differ-pld4energy-schemas/
 │   ├── logbook.py               what the PLD and SPS logbooks share (Logbook):
 │   │                            in-situ, logfiles, targets and save logic
 │   ├── recipes.py               the recipe loader of the PLD and SPS logbooks
+│   ├── workflow.py              the workflow graph of a logbook (steps, in-situ)
 │   ├── sample.py                Sample and Substrate type entries, SampleInRun, Layer,
 │   │                            sample IDs and names
 │   ├── target.py                PLD and sputter target database entries

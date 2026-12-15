@@ -22,6 +22,7 @@ from differ_pld4e_schemas.in_situ import InSituTechniques, in_situ_figures
 from differ_pld4e_schemas.recipes import RecipeLoader, apply_recipe
 from differ_pld4e_schemas.references import reference_key, reference_text, upload_id_of
 from differ_pld4e_schemas.sample import _resolvable, resolved
+from differ_pld4e_schemas.workflow import logbook_tasks
 
 if TYPE_CHECKING:
     from nomad.datamodel.datamodel import EntryArchive
@@ -126,6 +127,11 @@ class Logbook(ArchiveSection):
         apply_recipe(self, self.film_step(), logger)
         self._normalize_step_targets(logger, upload_id)
         super().normalize(archive, logger)
+        # Replaces the tasks of the native process (which made the workflow):
+        # it links the steps only when all their times are known.
+        archive.workflow2.tasks = logbook_tasks(
+            getattr(self, 'steps', None) or [], self.in_situ_measurements
+        )
         self.read_system_logs(archive, logger)
         # The figures of the in-situ measurements (normalized before the
         # logbook) and of the system logs, so that they show on the entry's

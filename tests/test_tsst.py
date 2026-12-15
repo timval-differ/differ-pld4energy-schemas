@@ -26,11 +26,13 @@ from differ_pld4e_schemas.dashboards.sputter_logbook.spec import (
     form_spec as sps_form_spec,
 )
 from differ_pld4e_schemas.in_situ import MAX_POINTS, block_max, block_size
+from differ_pld4e_schemas.logbook import Logbook
 from differ_pld4e_schemas.parsers import tsst_parser_entry_point
-from differ_pld4e_schemas.pld_deposition import SAPLDLogbook
+from differ_pld4e_schemas.pld_deposition import SAPLDCoolDownStep, SAPLDLogbook
 
 # Names the sections as archives refer to them, also when this module runs alone.
 from differ_pld4e_schemas.schema_packages import schema_package  # noqa: F401
+from differ_pld4e_schemas.sps_deposition import SPSCoolDownStep, SPSLogbook
 from differ_pld4e_schemas.tsst import TSST, TSST_FILES, TSST_HEADER_RE, column_key
 from differ_pld4e_schemas.tsst.channels import reducer_name
 from differ_pld4e_schemas.tsst.parser import TSSTLogEntry
@@ -40,6 +42,7 @@ from differ_pld4e_schemas.tsst.sections import (
     FIGURES,
     WHOLE_LOG_PATH,
     TSSTLog,
+    TSSTLogs,
     channel_homes,
     figure_channels,
 )
@@ -326,10 +329,11 @@ def test_the_dashboard_charts_the_figures_of_the_entry():
     assert pulses['reduce'] == 'max'
 
 
-def test_the_pld_dashboard_charts_its_tsst_logs():
+@pytest.mark.parametrize('form_spec', [pld_form_spec, sps_form_spec])
+def test_the_dashboards_chart_their_tsst_logs(form_spec):
     charts = [
         field.get('chart')
-        for section in pld_form_spec()['sections']
+        for section in form_spec()['sections']
         for field in section.get('fields', [])
         if field.get('label') == 'TSST logfiles'
     ]
@@ -342,15 +346,19 @@ def test_every_group_of_channels_is_in_the_reference():
         assert f'| `{name}` |' in reference, name
 
 
-# A PLD logbook
+# A PLD or SPS logbook
+
+# The logbooks that read their system logfiles as TSST logs.
+LOGBOOKS = [SAPLDLogbook, SPSLogbook]
 
 
-def _logbook_upload(directory, files, **run):
-    """An SA-PLD logbook with `files` ({path: bytes}) as its system logfiles."""
+def _logbook_upload(directory, files, logbook_class=SAPLDLogbook, **run):
+    """A logbook (SA-PLD unless given) with `files` ({path: bytes}) as its
+    system logfiles."""
     for path, content in files.items():
         (directory / path).parent.mkdir(parents=True, exist_ok=True)
         (directory / path).write_bytes(content)
-    logbook = SAPLDLogbook(system_logfiles=list(files), **run)
+    logbook = logbook_class(system_logfiles=list(files), **run)
     (directory / 'run.archive.json').write_text(
         json.dumps({'data': logbook.m_to_dict(with_root_def=True)}), encoding='utf-8'
     )
@@ -362,10 +370,12 @@ def _logbook_upload(directory, files, **run):
 _HOUR_LOG = _log(TYPICAL, _minutes('30/11/2026', 10, range(60), 0, 0, 1e-8, 2, 0, 0))
 
 
-def test_a_logbook_reads_its_tsst_logs_within_the_run(tmp_path):
+@pytest.mark.parametrize('logbook_class', LOGBOOKS)
+def test_a_logbook_reads_its_tsst_logs_within_the_run(tmp_path, logbook_class):
     logbook, logs = _logbook_upload(
         tmp_path,
         {'logs/tsst': _HOUR_LOG, 'logs/notes.txt': b'Pumped down overnight.\n'},
+        logbook_class,
         datetime=_utc(2026, 11, 30, 9, 15),
         end_time=_utc(2026, 11, 30, 9, 44),
     )
@@ -404,10 +414,12 @@ class _UploadWithLogs(LocalUpload):
         return archive
 
 
-def test_a_logbook_log_refers_to_the_entry_of_the_whole_log(tmp_path):
+@pytest.mark.parametrize('logbook_class', LOGBOOKS)
+def test_a_logbook_log_refers_to_the_entry_of_the_whole_log(tmp_path, logbook_class):
     logbook, _ = _logbook_upload(
         tmp_path,
         {'pld_files/run/logfiles/system_logfiles/tsst log': _HOUR_LOG},
+        logbook_class,
         datetime=_utc(2026, 11, 30, 9, 15),
         end_time=_utc(2026, 11, 30, 9, 44),
     )
@@ -468,6 +480,37 @@ def test_a_run_without_an_end_reads_its_logs_to_their_end(tmp_path):
     assert any('the run has no end time' in event for event in warnings(logs))
 
 
+@pytest.mark.parametrize(
+    ('logbook_class', 'step_class'),
+    [(SAPLDLogbook, SAPLDCoolDownStep), (SPSLogbook, SPSCoolDownStep)],
+)
+def test_a_run_without_an_end_time_ends_with_its_last_step(
+    tmp_path, logbook_class, step_class
+):
+    # As the dashboard saves it: the steps are timed, the run is not.
+    steps = [
+        step_class(end_time=_utc(2026, 11, 30, 9, 44)),
+        step_class(end_time=_utc(2026, 11, 30, 9, 30)),
+    ]
+    logbook, logs = _logbook_upload(
+        tmp_path,
+        {'tsst': _HOUR_LOG},
+        logbook_class,
+        datetime=_utc(2026, 11, 30, 9, 15),
+        steps=steps,
+    )
+    assert logbook.system_logs[0].time[-1].to('s').magnitude == pytest.approx(29 * 60)
+    assert not warnings(logs)
+
+
+@pytest.mark.parametrize('logbook_class', LOGBOOKS)
+def test_the_logbook_reads_its_logs_before_its_own_empty_reading(logbook_class):
+    # `TSSTLogs` must come before `Logbook`, whose reading of the logs is none.
+    bases = logbook_class.__mro__
+    assert bases.index(TSSTLogs) < bases.index(Logbook)
+    assert 'system_logs' in logbook_class.m_def.m_annotations['display'].order
+
+
 def test_an_unreadable_log_is_reported(tmp_path):
     bad = _log(TYPICAL, ['2026-11-30,10:00:00.000,0,0,1e-8,2,0,0'])
     logbook, logs = _logbook_upload(
@@ -490,17 +533,20 @@ def _logfiles(spec):
     return section
 
 
-def test_the_dashboard_offers_tsst_logs_of_any_name_and_says_they_are_cropped():
-    section = _logfiles(pld_form_spec())
+@pytest.mark.parametrize('form_spec', [pld_form_spec, sps_form_spec])
+def test_the_dashboard_offers_tsst_logs_of_any_name_and_says_they_are_cropped(
+    form_spec,
+):
+    section = _logfiles(form_spec())
+    assert section == logfiles_section()
     (logfiles,) = section['fields']
     assert 'accept' not in logfiles
     assert logfiles['label'] == f'{TSST} logfiles'
+    assert logfiles['chart']['format'] == 'tsst'
     # Said to be CSV files, not .txt; and cropped to the run.
     assert TSST_FILES in section['intro']
     assert '.txt' not in section['intro']
     assert section['intro'].endswith(CROP_NOTE)
-    assert logfiles_section('SPS') == _logfiles(sps_form_spec())
-    assert _logfiles(sps_form_spec())['fields'][0]['accept'] == '.txt'
 
 
 def test_the_parser_entry_point_imports_no_schema():

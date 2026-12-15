@@ -159,8 +159,8 @@ def test_sections_follow_the_pld_logbook():
     chamber = [f['key'] for f in _sections()['chamber']['fields']]
     assert chamber[-1] == 'comments'
     logfiles = _sections()['logfiles']['fields'][0]
-    assert logfiles['accept'] == '.txt'
-    assert 'SPS' in logfiles['label']
+    assert 'accept' not in logfiles
+    assert logfiles['chart']['format'] == 'tsst'
 
 
 # Validation

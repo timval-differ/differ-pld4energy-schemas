@@ -305,6 +305,6 @@ def form_spec() -> dict:
                 step_variants(),
             ),
             in_situ_section(),
-            logfiles_section('SPS'),
+            logfiles_section(),
         ],
     )

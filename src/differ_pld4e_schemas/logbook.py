@@ -106,7 +106,7 @@ class Logbook(ArchiveSection):
         type=str,
         shape=['*'],
         description='Logfiles of the run exported from the system software. '
-        'Those of the PLDs (TSST, any file name) are read into `system_logs`, '
+        'TSST logs (any file name) are read into `system_logs`, '
         'cropped to the run (its start to its end time, or else to the end of its '
         'last step); the files are kept whole.',
         a_browser={'adaptor': 'RawFileAdaptor'},

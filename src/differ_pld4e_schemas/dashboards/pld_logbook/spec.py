@@ -28,8 +28,6 @@ import differ_pld4e_schemas.schema_packages.schema_package  # noqa: F401
 from differ_pld4e_schemas.laser import LASER_CALIBRATION_INSTRUCTIONS
 from differ_pld4e_schemas.pld_deposition import CARRIERS, SA_PLD, TARGET_NUMBERS
 from differ_pld4e_schemas.target import PLDTarget
-from differ_pld4e_schemas.tsst import TSST, TSST_FILES
-from differ_pld4e_schemas.tsst.sections import CROP_NOTE
 
 from ..common.fields import comments, field, number
 from ..common.in_situ_form import in_situ_section
@@ -44,7 +42,6 @@ from ..common.sections import (
     steps_section,
     targets_section,
 )
-from ..common.tsst_chart import tsst_chart
 from .laser_fields import LASER_STEPS
 from .rules import RULES
 from .step_fields import step_variants
@@ -185,8 +182,6 @@ def form_spec() -> dict:
                 step_variants(),
             ),
             in_situ_section(),
-            logfiles_section(
-                TSST, accept=None, files=TSST_FILES, note=CROP_NOTE, chart=tsst_chart()
-            ),
+            logfiles_section(),
         ],
     )

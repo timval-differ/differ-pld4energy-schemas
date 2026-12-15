@@ -203,7 +203,7 @@ the *Temperature control* panel of the system software.
 | --- | --- | --- | --- |
 | `fix_output` | yes/no | | Fix output switch. Default no. |
 | `drift_compensation` | yes/no | | Default no. |
-| `heating_mode` | choice | | SA-PLD only: `Laser heating (PID)` (setpoint in °C) or `Laser heating (power)` (setpoint in %). |
+| `heating_mode` | choice | | SA-PLD only, shown as *Heater control mode*: how the laser heater is controlled, `Laser heating (PID)` (setpoint in °C) or `Laser heating (power)` (setpoint in %). |
 | `power_setpoint` | number | % | SA-PLD only: setpoint in power mode. |
 | `laser_output_limitation` | number | % | SA-PLD only: set with the knob on the laser output limitation unit. Default 50. |
 | `supply_voltage` | number | V | LA-PLD only: set on the main heater power supply. |

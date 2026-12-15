@@ -80,7 +80,10 @@ def heating_mode_quantity():
         type=MEnum(*HEATING_MODES),
         description='Whether the laser heater follows a temperature setpoint (PID) '
         'or a power setpoint.',
-        a_eln=ELNAnnotation(component=ELNComponentEnum.RadioEnumEditQuantity),
+        a_eln=ELNAnnotation(
+            component=ELNComponentEnum.RadioEnumEditQuantity,
+            label='Heater control mode',
+        ),
     )
 
 

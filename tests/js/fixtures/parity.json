@@ -16232,7 +16232,7 @@
          "group": "Temperature control",
          "key": "heating_mode",
          "kind": "select",
-         "label": "Heating mode",
+         "label": "Heater control mode",
          "options": [
           "Laser heating (PID)",
           "Laser heating (power)"
@@ -16780,7 +16780,7 @@
          "group": "Temperature control",
          "key": "heating_mode",
          "kind": "select",
-         "label": "Heating mode",
+         "label": "Heater control mode",
          "options": [
           "Laser heating (PID)",
           "Laser heating (power)"
@@ -17107,7 +17107,7 @@
          "group": "Temperature control",
          "key": "heating_mode",
          "kind": "select",
-         "label": "Heating mode",
+         "label": "Heater control mode",
          "options": [
           "Laser heating (PID)",
           "Laser heating (power)"
@@ -18387,7 +18387,7 @@
          "group": "Temperature control",
          "key": "heating_mode",
          "kind": "select",
-         "label": "Heating mode",
+         "label": "Heater control mode",
          "options": [
           "Laser heating (PID)",
           "Laser heating (power)"

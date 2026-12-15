@@ -6,6 +6,7 @@ distribution) or through the standard logging module (as in the plugin's CI).
 
 import logging
 
+from helpers import nomad_harness
 from helpers.nomad_harness import _LogRecords, warnings
 from nomad.utils import ClassicLogger
 
@@ -25,3 +26,21 @@ def test_events_logged_without_structlog_have_no_bound_values():
         root.removeHandler(records)
         root.setLevel(level)
     assert warnings(records.logs) == ['A (1) b.', 'no values', 'two']
+
+
+def test_info_events_are_collected_when_the_root_logger_drops_them(monkeypatch):
+    # The standard logging module's root logger starts at WARNING (as in CI);
+    # NOMAD's own configuration lowers it only when structlog is installed.
+    monkeypatch.setattr(nomad_harness, 'parse_file', lambda context, mainfile: None)
+    monkeypatch.setattr(
+        nomad_harness, 'normalize_all', lambda archive: ClassicLogger('t').info('read')
+    )
+    root = logging.getLogger()
+    level = root.level
+    root.setLevel(logging.WARNING)
+    try:
+        _, logs, _ = nomad_harness.process_file('.', 'unused')
+        assert [log['event'] for log in logs] == ['read']
+        assert root.level == logging.WARNING
+    finally:
+        root.setLevel(level)

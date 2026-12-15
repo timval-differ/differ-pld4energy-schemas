@@ -139,13 +139,18 @@ def process_file(directory, mainfile, *, upload_id=UPLOAD_ID, other_uploads=None
     context = LocalUpload(directory, upload_id, other_uploads)
     records = _LogRecords()
     root = logging.getLogger()
+    level = root.level
     root.addHandler(records)
+    # Without structlog the root logger keeps its default WARNING level, which
+    # would drop NOMAD's info messages before they reach the handler.
+    root.setLevel(logging.DEBUG)
     try:
         with capture_logs() as logs:
             archive = parse_file(context, mainfile)
             normalize_all(archive)
     finally:
         root.removeHandler(records)
+        root.setLevel(level)
     return archive, list(logs) + records.logs, context
 
 

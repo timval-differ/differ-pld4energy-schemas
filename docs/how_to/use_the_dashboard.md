@@ -127,7 +127,8 @@ leave a section with **Next**, or straight away for fields you have edited.
       heating step also has *Ramp on*: its ramp rate is only asked for when
       the ramp is on. Annealing and cool-down steps always ask for the ramp
       rate. Deposition steps have no ramp.
-      - SA-PLD: choose the **heating mode**. *Laser heating (PID)* takes the
+      - SA-PLD: choose the **heater control mode** (also in
+        cool-down steps, where the heater ramps down). *Laser heating (PID)* takes the
         setpoint in °C and the ramp rate in °C/min, and asks for the heater
         output (%) once the setpoint is reached. *Laser heating (power)* takes
         the setpoint in % and the ramp rate in %/min. Also note the **laser

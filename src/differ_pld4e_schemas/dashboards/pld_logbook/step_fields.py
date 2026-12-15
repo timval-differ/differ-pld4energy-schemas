@@ -88,7 +88,7 @@ def temperature_control_fields(setpoint, setpoint_label, ramp=False, output=Fals
         # No default: the operator chooses it.
         field(
             'heating_mode',
-            'Heating mode',
+            'Heater control mode',
             'select',
             options=list(HEATING_MODES),
             visible_if=SA,

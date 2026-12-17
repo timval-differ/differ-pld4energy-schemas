@@ -290,6 +290,12 @@ flows), `sources` (the target and the laser or plasma power) and
 `sample_parameters` (substrate temperature). These are read-only copies:
 change the step's own fields.
 
+**Workflow.** The workflow graph on the entry's overview shows every process
+step, each linked to the step before it in the order they were recorded, and
+each in-situ measurement, linked to the steps it was taken during. NOMAD itself
+links the steps only when every step has a start and an end time and none
+overlap; a logbook links them whatever their times.
+
 ## Laser calibration
 
 The laser energy is measured before and after the chamber, so the beam passes

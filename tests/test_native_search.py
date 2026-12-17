@@ -26,6 +26,7 @@ from differ_pld4e_schemas.pld_deposition import (
     LAPLDDepositionStep,
     LAPLDLogbook,
     PLDLogbook,
+    SAPLDCoolDownStep,
     SAPLDDepositionStep,
     SAPLDHeatingStep,
     SAPLDLogbook,
@@ -270,6 +271,57 @@ def test_sps_logbook_is_a_native_sputter_deposition():
     source = logbook.steps[0].sources[0]
     assert source.material[0].name == 'Ta'
     assert source.vapor_source.power.set_value.magnitude[0] == POWER
+
+
+def test_logbook_workflow_chains_steps_and_in_situ_measurements(ysz):
+    """
+    Every step is in the workflow, linked to the one before it, even without
+    times (NOMAD links them only when all are timed); each in-situ measurement
+    is a task fed by the steps it was taken during.
+    """
+    heating = SAPLDHeatingStep(temperature_setpoint=SUBSTRATE_TEMPERATURE)
+    deposition = SAPLDDepositionStep(name='YSZ film', target=ysz)
+    cool_down = SAPLDCoolDownStep()
+    measurement = InSituTechniques(rheed=[RHEED()], process_steps=[heating, deposition])
+    # Taken during no step, or during one that no longer exists.
+    loose = InSituTechniques(name='MIC check', process_steps=['#/data/steps/9'])
+    logbook = SAPLDLogbook(
+        datetime=START,
+        targets=[SelectedTarget(target_number=1, target=ysz)],
+        steps=[heating, deposition, cool_down],
+        in_situ_measurements=[measurement, loose],
+    )
+    tasks = normalized(logbook).workflow2.tasks
+    assert [task.name for task in tasks] == [
+        'Heating step',
+        'YSZ film',
+        'Cool-down step',
+        'RHEED',
+        'MIC check',
+    ]
+    first, second, third, rheed, mic = tasks
+    assert not [link.section for link in first.inputs]
+    assert heating in [link.section for link in first.outputs]
+    assert heating in [link.section for link in second.inputs]
+    assert deposition in [link.section for link in second.outputs]
+    assert deposition in [link.section for link in third.inputs]
+    assert [link.section for link in rheed.inputs] == [heating, deposition]
+    assert [link.section for link in rheed.outputs] == [measurement]
+    assert not mic.inputs
+    assert [link.section for link in mic.outputs] == [loose]
+
+
+def test_sps_logbook_workflow_chains_its_steps():
+    ta = SputterTarget(material='Ta', chemical_formula='Ta', diameter=0.0508)
+    # Untimed, so NOMAD would leave them unlinked.
+    first, second = SPSSputteringStep(target=ta), SPSSputteringStep(target=ta)
+    logbook = SPSLogbook(datetime=START, steps=[first, second])
+    tasks = normalized(logbook).workflow2.tasks
+    assert len(tasks) == len(logbook.steps)
+    assert first.start_time is None
+    assert not [link.section for link in tasks[0].inputs]
+    assert first in [link.section for link in tasks[1].inputs]
+    assert second in [link.section for link in tasks[1].outputs]
 
 
 def test_in_situ_entry_lists_its_techniques_as_methods(sto):

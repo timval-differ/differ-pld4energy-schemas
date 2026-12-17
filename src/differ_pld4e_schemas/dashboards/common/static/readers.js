@@ -198,7 +198,8 @@ function tsstClock(line) {
  * name, the scale and offset to the unit of its axis), within `window` (lab
  * clock milliseconds; null or a null end: open), as tsst.reader.read_tsst and
  * crop read it: rows whose time cannot be read are left out, values that are
- * not numbers are gaps. The time is in seconds from the first row read. Times
+ * not numbers are gaps. The time is in seconds from the first row read; the
+ * events (`chart.event_column`) are {x: that time, clock, text}. Times
  * are compared on the lab clock: across a change of the clock, the times of
  * the page are an hour off those of the entry. `chunk`: the bytes decoded at a
  * time.
@@ -207,7 +208,9 @@ export function readTsst(data, chart, window = null, chunk = TSST_CHUNK) {
   const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
   const decoder = new TextDecoder('utf-8');
   let wanted = null; // [{index, scale, offset, values}] once the header is read
+  let eventIndex = -1; // the column of the events, if the log has one
   const times = [];
+  const events = [];
   const row = (line) => {
     if (!line.trim()) return;
     if (!wanted) {
@@ -216,6 +219,7 @@ export function readTsst(data, chart, window = null, chunk = TSST_CHUNK) {
       wanted = Object.entries(chart.channels).map(([key, {scale, offset}]) => ({
         key, scale, offset, values: [], index: header.findIndex((h) => columnKey(h, chart.spelling) === key),
       })).filter(({index}) => index > 1);
+      eventIndex = chart.event_column ? header.indexOf(chart.event_column) : -1;
       return;
     }
     const clock = tsstClock(line);
@@ -226,6 +230,9 @@ export function readTsst(data, chart, window = null, chunk = TSST_CHUNK) {
       const text = (parts[channel.index] ?? '').trim();
       channel.values.push(text === '' ? NaN : Number(text) * channel.scale + channel.offset);
     }
+    // An event is free text: its commas split it over the columns that follow.
+    const event = eventIndex > 1 ? parts.slice(eventIndex).join(',').trim() : '';
+    if (event) events.push({clock, text: event});
   };
   let rest = '';
   for (let at = 0; at < bytes.length; at += chunk) {
@@ -239,6 +246,7 @@ export function readTsst(data, chart, window = null, chunk = TSST_CHUNK) {
   return {
     header: ['Time (s)', ...wanted.map(({key}) => key)],
     columns: [times.map((t) => (t - times[0]) / 1000), ...wanted.map(({values}) => values)],
+    events: events.map((event) => ({...event, x: (event.clock - times[0]) / 1000})),
   };
 }
 

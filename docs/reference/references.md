@@ -548,7 +548,11 @@ A TSST log is read in two places:
   entry as well, and the logbook's copy links to it (`whole_log`).
 
 Both show figures of the temperatures, pressures (log axis), gas flows, and
-laser repetition rate and pulses over time.
+laser repetition rate and pulses over time. The events of the log are marked on
+every figure by a dotted grey line with a marker at its top: hover over the
+marker to read the event, or click **Events** in the legend to hide them. The
+dashboard's charts mark them the same way, and its PDF report lists them below
+the charts of each log.
 
 ### TSSTLog
 
@@ -558,6 +562,7 @@ laser repetition rate and pulses over time.
 | `start_time` | date and time | | **Generated**: the time of the first row read; `time` counts from it. |
 | `time` | list of numbers | s | **Generated**. |
 | `averaged_samples` | integer | | **Generated**: rows averaged into each point, to keep at most 5000 points. States and counters (valves, status, the laser pulse counter) keep the largest value of each block. |
+| `events` | sub-section, repeats | | **Generated**: what the operator did, one per row of the `Event` column that has text, each with its `time` (date and time, as logged, not averaged) and its `description` (the text as logged, e.g. `Pressure control main:Set point Set point:6.00`). |
 
 In a logbook, each log of `system_logs` is a **TSST log within the run**
 (`CroppedTSSTLog`): a `TSSTLog` of the rows in the run, plus
@@ -594,3 +599,9 @@ the ablation laser in an SPS log) is left out, with its figure.
 A value that is missing or not a number is a gap, and a row without a
 readable date and time (e.g. a line cut off while TSST was still writing) is
 left out; both are reported there too.
+
+Some logs (the SPS logs) end in an `Event` column: free text, mostly empty,
+written without quotes, so an event with commas (e.g. every setpoint of the gas
+system) runs over more columns than the header has. Such a row is read whole:
+its channels as usual, and everything from the `Event` column on as the text of
+its event.

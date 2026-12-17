@@ -6,6 +6,7 @@
 import {makePdf} from './pdf.js';
 import {el} from './dom.js';
 import {filePlots} from './charts.js';
+import {eventClock, eventParts} from './chart-events.js';
 import {displayName} from './files.js';
 import {formatNumber} from './util.js';
 import {choiceOptions} from './fields.js';
@@ -75,6 +76,13 @@ function reportFields(fields, local) {
   return blocks.length ? blocks : [{kind: 'note', text: 'Nothing filled in.'}];
 }
 
+/* The events marked on the charts of a file (a TSST log), listed after them: the PDF cannot show them on hover. */
+function eventBlocks({events = [], eventParts: shown} = {}, fileName) {
+  if (!events.length) return [];
+  return [{kind: 'group', text: `Events in ${fileName}`},
+    ...events.map((event) => ({kind: 'note', text: `${eventClock(event)}  ${eventParts(event, shown).join(', ')}`}))];
+}
+
 /*
  * The report with the charts of its data files, as on the page. Saved files
  * are read from NOMAD, also those not plotted on the page yet; a file that
@@ -88,7 +96,7 @@ async function withCharts(blocks) {
     const fileName = displayName(name);
     try {
       const plots = await filePlots(chart, name, sources);
-      return plots.map((plot) => ({kind: 'chart', caption: fileName, ...plot}));
+      return [...plots.map((plot) => ({kind: 'chart', caption: fileName, ...plot})), ...eventBlocks(plots[0], fileName)];
     } catch (error) {
       if (error.status === 401) refused = true;
       return [{kind: 'note', text: `Could not plot ${fileName}: ${error.message}`}];

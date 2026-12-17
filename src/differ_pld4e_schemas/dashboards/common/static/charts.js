@@ -1,6 +1,7 @@
 // @ts-check
 import {displayName, parsePending} from './files.js';
 import {el} from './dom.js';
+import {EVENT_MARK, eventClock, eventParts, eventsNear, xRange} from './chart-events.js';
 import {formatNumber} from './util.js';
 import {readFileData} from './readers.js';
 
@@ -51,9 +52,10 @@ const REDUCERS = {mean: blockMean, max: blockMax};
 
 /*
  * The plots of a chart definition: [{title, xTitle, xUnit, yTitle, yLog, x,
- * series: [{name, values}]}]; `yLog` plots on a logarithmic axis.
+ * series: [{name, values}], events, eventParts}]; `yLog` plots on a logarithmic
+ * axis; `events` (of a TSST log, see chart-events.js) are marked on each plot.
  */
-export function chartPlots(chart, {header, columns}) {
+export function chartPlots(chart, {header, columns, events = []}) {
   const name = (column) => column.split('(')[0].trim().toLowerCase();
   const x = blockMean(columns[0], CHART_POINTS);
   const plots = chart.plots.map((plot) => {
@@ -81,6 +83,7 @@ export function chartPlots(chart, {header, columns}) {
       .filter((s) => s.values.some(Number.isFinite));
     return {
       title: plot.title, xTitle: chart.x_title, xUnit: chart.x_unit, yTitle: plot.y_title, yLog: Boolean(plot.y_log), x, series,
+      events, eventParts: chart.event_parts_shown,
     };
   }).filter((plot) => plot.series.length);
   if (!plots.length) throw new Error('none of the expected columns found');
@@ -141,10 +144,10 @@ export function yScale({series, yLog}) {
 export function lineChart(plot, fileName) {
   const H = 300;
   const m = {left: 72, right: 20, top: 12, bottom: 52};
-  const {x, series} = plot;
+  const {x, series, events = []} = plot;
   const color = (i) => SERIES_COLORS[i % SERIES_COLORS.length];
   const scale = yScale(plot);
-  const [xMin, xMax] = [x[0], x[x.length - 1]];
+  const [xMin, xMax] = xRange(plot);
   const sy = (v) => H - m.bottom - scale.at(v) * (H - m.top - m.bottom);
   // A value off the axis (e.g. 0 on a log axis) is a gap, as a missing one.
   const drawn = (v) => Number.isFinite(sy(v));
@@ -180,6 +183,12 @@ export function lineChart(plot, fileName) {
       });
       svg.append(svgEl('path', {d, class: 'chart-line', stroke: color(i)}));
     });
+    // The events: a line across the plot and a mark at its top; their text is in the tooltip.
+    for (const {x: t} of events) {
+      svg.append(svgEl('line', {x1: sx(t), x2: sx(t), y1: m.top, y2: H - m.bottom, class: 'chart-event'}),
+        svgEl('path', {d: `M${sx(t) - EVENT_MARK.half} ${m.top - EVENT_MARK.height}h${2 * EVENT_MARK.half}`
+          + `l${-EVENT_MARK.half} ${EVENT_MARK.height}z`, class: 'chart-event-mark'}));
+    }
 
     // Hover: a crosshair at the nearest time, a dot per series, and a tooltip.
     const cross = svgEl('line', {y1: m.top, y2: H - m.bottom, class: 'chart-cross', visibility: 'hidden'});
@@ -205,10 +214,14 @@ export function lineChart(plot, fileName) {
         dots[i].setAttribute('visibility', shown ? 'visible' : 'hidden');
         if (shown) { dots[i].setAttribute('cx', sx(x[j])); dots[i].setAttribute('cy', sy(s.values[j])); }
       });
+      const near = eventsNear(events, px, sx);
       tooltip.replaceChildren(el('div', {class: 'chart-tooltip-time'}, `${formatNumber(x[j])} ${plot.xUnit}`),
         ...series.map((s, i) => el('div', {class: 'chart-tooltip-row'},
           el('span', {class: 'chart-swatch', style: `background:${color(i)}`}),
-          el('span', {}, s.name), el('span', {class: 'chart-tooltip-value'}, formatNumber(s.values[j])))));
+          el('span', {}, s.name), el('span', {class: 'chart-tooltip-value'}, formatNumber(s.values[j])))),
+        ...near.shown.map((event) => el('div', {class: 'chart-tooltip-event'}, el('strong', {}, eventClock(event)),
+          ...eventParts(event, plot.eventParts).map((part) => el('div', {}, part)))),
+        ...(near.more ? [el('div', {class: 'chart-tooltip-event'}, `… and ${near.more} more`)] : []));
       tooltip.hidden = false;
       tooltip.style.left = `${sx(x[j])}px`;
       tooltip.classList.toggle('flip', sx(x[j]) > W / 2);
@@ -226,8 +239,9 @@ export function lineChart(plot, fileName) {
     frame.firstChild.replaceWith(draw(Math.max(now, 320)));
   }).observe(frame);
 
-  const legend = series.length > 1 ? el('div', {class: 'chart-legend'}, ...series.map((s, i) => el('span', {class: 'chart-key'},
-    el('span', {class: 'chart-swatch', style: `background:${color(i)}`}), s.name))) : null;
+  const eventKey = events.length ? [el('span', {class: 'chart-key'}, el('span', {class: 'chart-swatch chart-swatch-event'}), 'Events')] : [];
+  const legend = series.length > 1 || eventKey.length ? el('div', {class: 'chart-legend'}, ...series.map((s, i) => el('span', {class: 'chart-key'},
+    el('span', {class: 'chart-swatch', style: `background:${color(i)}`}), s.name)), ...eventKey) : null;
   return el('figure', {class: 'chart'},
     el('figcaption', {}, el('span', {class: 'chart-title'}, plot.title), el('span', {class: 'muted small'}, fileName)),
     legend, frame);

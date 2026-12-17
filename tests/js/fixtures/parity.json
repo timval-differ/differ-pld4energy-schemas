@@ -20567,6 +20567,8 @@
          }
         },
         "crop_to_run": true,
+        "event_column": "Event",
+        "event_parts_shown": 8,
         "format": "tsst",
         "plots": [
          {
@@ -37078,6 +37080,8 @@
          }
         },
         "crop_to_run": true,
+        "event_column": "Event",
+        "event_parts_shown": 8,
         "format": "tsst",
         "plots": [
          {

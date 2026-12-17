@@ -228,10 +228,11 @@ transpiler; Node is only used to type-check and test them.
 | `sections.js` | The sections of the form: object sections, lists of items and the process steps (`itemTitle`). | `config.js`, `dom.js`, the page's modules |
 | `dialogs.js` | The page's own dialogs, and starting, opening and adding logbooks, recipes, targets and substrates. | `dom.js`, `nomad-api.js`, `util.js`, the page's modules |
 | `save.js` | The save page and saving: uploading files, building the archive files, the save log. | `config.js`, `dom.js`, `nomad-api.js`, `files.js`, the page's modules |
-| `report.js` | The PDF report of the logbook. | `pdf.js`, `charts.js`, `dom.js`, `files.js`, `util.js`, the page's modules |
+| `report.js` | The PDF report of the logbook, with the events of the TSST logs listed below their charts. | `pdf.js`, `charts.js`, `chart-events.js`, `dom.js`, `files.js`, `util.js`, the page's modules |
 | `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js`, `values.js` |
 | `values.js` | Reading form values without state: conditions, numbers, dates, times and timestamps, the counterpart of `values.py`. | – |
-| `charts.js` | Plotting exported data files and TSST logs: the plots of a chart definition, the SVG charts, reading each file once. | `dom.js`, `files.js`, `readers.js`, `util.js` |
+| `charts.js` | Plotting exported data files and TSST logs: the plots of a chart definition, the SVG charts, reading each file once. | `chart-events.js`, `dom.js`, `files.js`, `readers.js`, `util.js` |
+| `chart-events.js` | The events of a TSST log on a chart, for the page and the PDF: those within a plot, their lab-clock time, their text in parts. | `util.js` |
 | `readers.js` | Reading data files to columns: text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ/` reads them, TSST logs as `tsst/` does. | – |
 | `files.js` | Data files chosen but not uploaded yet: the `pending:<id>/<name>` tokens in the form, and the folders and unique names a save uploads them to. | – |
 | `nomad-api.js` | Requests to NOMAD (with the session cookie) and to the dashboard's API. | `config.js`, `util.js` |

@@ -13,8 +13,13 @@ from nomad.units import ureg
 from differ_pld4e_schemas.in_situ.plotting import AXES, axis_title
 from differ_pld4e_schemas.tsst import TSST
 from differ_pld4e_schemas.tsst.channels import reducer_name, tsst_unit
-from differ_pld4e_schemas.tsst.format import SPELLING
-from differ_pld4e_schemas.tsst.sections import FIGURES, channel_label, figure_channels
+from differ_pld4e_schemas.tsst.format import EVENT_COLUMN, SPELLING
+from differ_pld4e_schemas.tsst.sections import (
+    EVENT_PARTS_SHOWN,
+    FIGURES,
+    channel_label,
+    figure_channels,
+)
 
 from .in_situ_form import x_axis
 
@@ -50,6 +55,9 @@ def tsst_chart() -> dict:
         'crop_to_run': True,
         **x_axis('time'),
         'spelling': SPELLING,
+        # The events, marked on every plot as in the entry's figures.
+        'event_column': EVENT_COLUMN,
+        'event_parts_shown': EVENT_PARTS_SHOWN,
         'channels': {
             name: _conversion(tsst_unit(quantity), axis)
             for _, group, axis, _ in FIGURES

@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 from helpers.nomad_harness import LocalUpload, process_file, warnings
 from nomad.datamodel import EntryArchive, EntryMetadata
@@ -35,15 +36,19 @@ from differ_pld4e_schemas.schema_packages import schema_package  # noqa: F401
 from differ_pld4e_schemas.sps_deposition import SPSCoolDownStep, SPSLogbook
 from differ_pld4e_schemas.tsst import TSST, TSST_FILES, TSST_HEADER_RE, column_key
 from differ_pld4e_schemas.tsst.channels import reducer_name
+from differ_pld4e_schemas.tsst.format import EVENT_COLUMN
 from differ_pld4e_schemas.tsst.parser import TSSTLogEntry
 from differ_pld4e_schemas.tsst.reader import INSTANT, NotATSSTLog, crop, read_tsst
 from differ_pld4e_schemas.tsst.sections import (
     CROP_NOTE,
+    EVENT_PARTS_SHOWN,
     FIGURES,
     WHOLE_LOG_PATH,
     TSSTLog,
     TSSTLogs,
+    channel_groups,
     channel_homes,
+    event_hover_text,
     figure_channels,
 )
 
@@ -108,10 +113,11 @@ def test_every_channel_tsst_logs_is_read_into_one_quantity():
     # No quantity name is used by two groups: it would read only into one.
     names = [
         name
-        for sub_section in TSSTLog.m_def.all_sub_sections.values()
+        for sub_section in channel_groups()
         for name in sub_section.section_def.all_quantities
     ]
     assert len(names) == len(set(names)) == len(channel_homes())
+    assert 'events' not in {sub_section.name for sub_section in channel_groups()}
 
 
 def test_tsst_spelling_of_ablation_is_corrected():
@@ -227,6 +233,116 @@ def test_an_event_with_commas_does_not_lose_the_log():
     assert frame[INSTANT].iloc[0] == _utc(2026, 12, 10, 8, 14, 29, 630000)
     pressures = log.pressures.pressure_main.to('mbar').magnitude
     assert pressures == pytest.approx([6.4e-3, 6.5e-3, 6.6e-3])
+
+
+# Events
+
+EVENT_LOG = 'Date,Time,Pressure: Main,Event'
+VALVE_EVENT = 'Valve control main  Control mode:1,Set point:0.00,Reading:0.00'
+EVENT_ROWS = [
+    f'10/12/2026,09:14:29.630,6.4e-3,{VALVE_EVENT}',
+    '10/12/2026,09:14:30.630,6.5e-3,',
+    '10/12/2026,09:14:31.630,6.6e-3, HS enable spin HS enable spin:1 ',
+    '10/12/2026,09:14:32.630,6.7e-3,Note "quoted, <b>text',
+]
+
+
+def _events(log):
+    return [(event.time, event.description) for event in log.events]
+
+
+class _Stream(io.BytesIO):
+    """A stream that cannot seek, as a file read from an archive may be."""
+
+    def seekable(self):
+        return False
+
+
+@pytest.mark.parametrize('stream', [io.BytesIO, _Stream], ids=['file', 'stream'])
+def test_events_are_read_whole_with_their_commas_and_times(stream):
+    warned = []
+    frame = read_tsst(stream(_log(EVENT_LOG, EVENT_ROWS)), warned.append)
+    log = TSSTLog.of('log', frame, warned.append)
+    assert not warned
+    assert _events(log) == [
+        (_utc(2026, 12, 10, 8, 14, 29, 630000), VALVE_EVENT),
+        (_utc(2026, 12, 10, 8, 14, 31, 630000), 'HS enable spin HS enable spin:1'),
+        (_utc(2026, 12, 10, 8, 14, 32, 630000), 'Note "quoted, <b>text'),
+    ]
+    # The rows of events are rows of the channels as well.
+    assert len(log.pressures.pressure_main) == len(EVENT_ROWS)
+
+
+def test_events_keep_their_rows_with_crlf_a_bom_blank_and_cut_off_lines():
+    warned = []
+    lines = [EVENT_LOG, *EVENT_ROWS[:2], '', *EVENT_ROWS[2:], '10/12/2026,09:1']
+    content = ('﻿' + '\r\n'.join(lines)).encode()
+    log = TSSTLog.of('log', read_tsst(io.BytesIO(content), warned.append))
+    assert warned == ['1 rows without a readable date and time are left out']
+    assert [text for _, text in _events(log)] == [
+        VALVE_EVENT,
+        'HS enable spin HS enable spin:1',
+        'Note "quoted, <b>text',
+    ]
+
+
+@pytest.mark.parametrize('stream', [io.BytesIO, _Stream], ids=['file', 'stream'])
+def test_a_log_without_events_is_read_once_and_has_none(monkeypatch, stream):
+    reads = []
+    read_csv = pd.read_csv
+
+    def counted(*args, **kwargs):
+        reads.append(kwargs.get('sep'))
+        return read_csv(*args, **kwargs)
+
+    monkeypatch.setattr(pd, 'read_csv', counted)
+    rows = [
+        '30/11/2026,10:00:00.000,0,0,1e-8,2,0,0',
+        '30/11/2026,10:00:01.000,0,0,2e-8,2,0,0',
+    ]
+    frame = read_tsst(stream(_log(TYPICAL, rows)))
+    log = TSSTLog.of('log', frame)
+    assert len(reads) == 1
+    assert not log.events
+    assert len(log.pressures.pressure_main) == len(rows)
+
+
+def test_events_are_marked_on_every_figure_with_their_text_on_hover():
+    log = TSSTLog.of('log', _read(EVENT_LOG, EVENT_ROWS))
+    figures = log.figures()
+    assert figures
+    for figure in figures:
+        lines, marks = figure.figure['data'][-2:]
+        assert lines['yaxis'] == marks['yaxis'] == 'y2'
+        assert marks['name'] == 'Events'
+        assert lines['legendgroup'] == marks['legendgroup'] == 'Events'
+        assert lines['hoverinfo'] == 'skip'
+        assert list(marks['x']) == pytest.approx([0, 2, 3])
+        # The time on the lab clock, then the parts of the event one a line;
+        # the text is escaped, not read as HTML.
+        assert marks['text'][0] == (
+            '<b>09:14:29</b><br>Valve control main  Control mode:1<br>'
+            'Set point:0.00<br>Reading:0.00'
+        )
+        assert marks['text'][2].endswith('Note "quoted<br>&lt;b&gt;text')
+        axis = figure.figure['layout']['yaxis2']
+        assert axis['overlaying'] == 'y'
+        assert axis['visible'] is False
+    plain = TSSTLog.of(
+        'log', _read(TYPICAL, ['30/11/2026,10:00:00.000,0,0,1e-8,2,0,0'])
+    )
+    for figure in plain.figures():
+        assert all(trace.get('name') != 'Events' for trace in figure.figure['data'])
+
+
+def test_a_long_event_shows_its_first_parts_on_hover():
+    parts = [f'Setpoint Gas {n}:0.00' for n in range(1, 17)]
+    log = TSSTLog.of(
+        'log', _read(EVENT_LOG, [f'10/12/2026,09:00:00.000,1e-3,{",".join(parts)}'])
+    )
+    assert log.events[0].description == ','.join(parts)
+    text = event_hover_text(log.events[0])
+    assert text.split('<br>')[1:] == [*parts[:EVENT_PARTS_SHOWN], '…']
 
 
 def test_the_first_of_a_repeated_hour_when_the_order_cannot_tell():
@@ -413,6 +529,25 @@ def test_a_logbook_reads_its_tsst_logs_within_the_run(tmp_path, logbook_class):
     assert not warnings(logs)
     labels = [figure.label for figure in logbook.figures]
     assert 'TSST pressure: tsst' in labels
+
+
+@pytest.mark.parametrize('logbook_class', LOGBOOKS)
+def test_a_logbook_keeps_the_events_within_its_run(tmp_path, logbook_class):
+    rows = _minutes('30/11/2026', 10, range(60), 1e-8)
+    rows[5] += ',Pumping down'  # 10:05, before the run
+    rows[20] += f',{VALVE_EVENT}'  # 10:20
+    rows[50] += ',Venting'  # 10:50, after the run
+    logbook, logs = _logbook_upload(
+        tmp_path,
+        {'logs/tsst': _log('Date,Time,Pressure: Main,Event', rows)},
+        logbook_class,
+        datetime=_utc(2026, 11, 30, 9, 15),
+        end_time=_utc(2026, 11, 30, 9, 44),
+    )
+    assert not warnings(logs)
+    assert _events(logbook.system_logs[0]) == [(_utc(2026, 11, 30, 9, 20), VALVE_EVENT)]
+    pressure = next(f for f in logbook.figures if f.label == 'TSST pressure: tsst')
+    assert pressure.figure['data'][-1]['x'] == [5 * 60]
 
 
 class _UploadWithLogs(LocalUpload):
@@ -635,10 +770,10 @@ def test_a_log_on_its_own_is_an_entry_with_the_whole_log(tmp_path):
 
 @pytest.mark.skipif(not RAW_LOGS.is_dir(), reason='example TSST logs not present')
 @pytest.mark.parametrize(
-    ('name', 'channels'),
-    [('30112026', 6), ('test log file Tim', 48), ('test-SPS.csv', 9)],
+    ('name', 'channels', 'events'),
+    [('30112026', 6, 0), ('test log file Tim', 48, 0), ('test-SPS.csv', 9, 94)],
 )
-def test_example_logs_are_read_whole(name, channels):
+def test_example_logs_are_read_whole(name, channels, events):
     if not (RAW_LOGS / name).is_file():
         pytest.skip(f'example TSST log {name} not present')
     warned = []
@@ -646,6 +781,7 @@ def test_example_logs_are_read_whole(name, channels):
         frame = read_tsst(binary)
     log = TSSTLog.of(name, frame, warned.append)
     assert not warned
-    assert frame.shape[1] == channels + 1
+    assert len(frame.columns.drop([INSTANT, EVENT_COLUMN], errors='ignore')) == channels
+    assert len(log.events) == events
     assert len(log.time) <= MAX_POINTS
     assert frame[INSTANT].is_monotonic_increasing

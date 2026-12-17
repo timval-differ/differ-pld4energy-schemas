@@ -175,7 +175,9 @@ leave a section with **Next**, or straight away for fields you have edited.
    the logbook. **Only the part of each log from the run's start to the end
    of its last step is read**, so give the steps their times. The page
    plots the same part, in the same units, under each file (a saved log on
-   request: it can be hundreds of MB). The files themselves are kept whole,
+   request: it can be hundreds of MB). Events in the log (what was done, e.g.
+   a new setpoint) are marked on every chart by a dotted grey line; point at
+   it to read the event. The files themselves are kept whole,
    and each log uploaded also becomes a *TSST log* entry of its own. See
    [Reference › System logs](../reference/references.md#system-logs).
 9. **Review and save.** Lists everything that is still missing; click an item
@@ -222,7 +224,8 @@ the steps do not need are left out.
 
 The data files the dashboard plots (RHEED ROI intensities, MIC curvature, LA-EDS
 `.sp0` spectra, SE Psi and Delta, the TSST logs within the run) are plotted in the report as well, under the files they come
-from. Saved files are read from NOMAD for this, also those you have not plotted
+from. The events of a TSST log are marked on its charts and listed, with their
+times, below them. Saved files are read from NOMAD for this, also those you have not plotted
 on the page; a file that cannot be read is named in the report instead. Reading
 them needs your NOMAD session: if it has expired, no PDF is made and the
 dashboard asks you to log in to NOMAD again in another tab and export again.

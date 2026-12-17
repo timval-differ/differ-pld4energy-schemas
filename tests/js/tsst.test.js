@@ -8,6 +8,9 @@ import {describe, test} from 'node:test';
 import {
   blockMax, blockMean, chartPlots, filePlots, yScale,
 } from '../../src/differ_pld4e_schemas/dashboards/common/static/charts.js';
+import {
+  eventClock, eventParts, eventsNear, xRange,
+} from '../../src/differ_pld4e_schemas/dashboards/common/static/chart-events.js';
 import {makePdf} from '../../src/differ_pld4e_schemas/dashboards/common/static/pdf.js';
 import {columnKey, readTsst} from '../../src/differ_pld4e_schemas/dashboards/common/static/readers.js';
 import {runWindow} from '../../src/differ_pld4e_schemas/dashboards/common/static/values.js';
@@ -169,5 +172,85 @@ describe('the TSST charts', () => {
     assert.deepEqual(path.trim().split('\n').map((op) => op.split(' ')[2]), ['m', 'l', 'm']);
     // The decades between 1e-6 and 10 are lines across the plot.
     assert.equal([...pdf.matchAll(/0\.88 G 0\.4 w /g)].length, 8);
+  });
+});
+
+// A log with events (as the SPS logs): free text without quotes, its commas
+// spread over more columns than the header has (as test_tsst.EVENT_ROWS).
+const VALVE_EVENT = 'Valve control main  Control mode:1,Set point:0.00,Reading:0.00';
+const EVENT_LOG = bytes('Date,Time,Pressure: Main,Event\n'
+  + `22/10/2026,09:14:29.630,6.4e-3,${VALVE_EVENT}\n`
+  + '22/10/2026,09:14:30.630,6.5e-3,\n'
+  + '22/10/2026,09:14:31.630,6.6e-3, HS enable spin HS enable spin:1 \n'
+  + '22/10/2026,09:14:32.630,6.7e-3,Venting\n');
+const at = (second) => Date.UTC(2026, 9, 22, 9, 14, second, 630);
+
+describe('the events of a TSST log (as tsst.sections.TSSTLog.events)', () => {
+  test('are read whole, with their commas, at their times', () => {
+    const {events, columns} = readTsst(EVENT_LOG, TSST_CHART);
+    assert.equal(TSST_CHART.event_column, 'Event');
+    assert.deepEqual(events, [
+      {clock: at(29), text: VALVE_EVENT, x: 0},
+      {clock: at(31), text: 'HS enable spin HS enable spin:1', x: 2},
+      {clock: at(32), text: 'Venting', x: 3},
+    ]);
+    // The rows of events are rows of the channels as well.
+    assert.deepEqual(columns[0], [0, 1, 2, 3]);
+    const window = {start: at(30), end: at(31)};
+    assert.deepEqual(readTsst(EVENT_LOG, TSST_CHART, window).events.map(({text}) => text), ['HS enable spin HS enable spin:1']);
+    assert.deepEqual(readTsst(LOG, TSST_CHART).events, []);
+  });
+
+  test('are marked on every plot of the log', () => {
+    const plots = chartPlots(TSST_CHART, readTsst(EVENT_LOG, TSST_CHART));
+    assert.ok(plots.length);
+    for (const plot of plots) {
+      assert.deepEqual(plot.events.map(({x}) => x), [0, 2, 3]);
+      assert.equal(plot.eventParts, TSST_CHART.event_parts_shown);
+    }
+  });
+
+  test('of the first and last rows of a long log stay on its plots', () => {
+    // More rows than a chart has points: the points are block means, inside the first and last row.
+    const rows = Array.from({length: 5000}, (_, n) => {
+      const time = new Date(Date.UTC(2026, 9, 22, 9, 0, n));
+      const clockText = [time.getUTCHours(), time.getUTCMinutes(), time.getUTCSeconds()]
+        .map((v) => String(v).padStart(2, '0')).join(':');
+      const event = n === 0 ? 'Start' : n === 4999 ? 'Stop' : '';
+      return `22/10/2026,${clockText}.000,1e-3,${event}`;
+    });
+    const [plot] = chartPlots(TSST_CHART, readTsst(bytes(`Date,Time,Pressure: Main,Event\n${rows.join('\n')}\n`), TSST_CHART));
+    assert.ok(plot.x[0] > 0 && plot.x.at(-1) < 4999);
+    assert.deepEqual(plot.events.map(({text}) => text), ['Start', 'Stop']);
+    assert.deepEqual(xRange(plot), [0, 4999]);
+  });
+
+  test('close together show the first few in a tooltip, and how many more', () => {
+    const events = [0, 1, 2, 3, 4, 100].map((x) => ({x, clock: at(29), text: `Event ${x}`}));
+    const near = eventsNear(events, 2, (x) => x);
+    assert.deepEqual(near.shown.map(({x}) => x), [0, 1, 2]);
+    assert.equal(near.more, 2);
+    assert.deepEqual(eventsNear(events, 50, (x) => x), {shown: [], more: 0});
+  });
+
+  test('show their time on the lab clock and their first parts, one a line', () => {
+    const [event] = readTsst(EVENT_LOG, TSST_CHART).events;
+    assert.equal(eventClock(event), '09:14:29');
+    assert.deepEqual(eventParts(event, 8), ['Valve control main  Control mode:1', 'Set point:0.00', 'Reading:0.00']);
+    const gases = Array.from({length: 16}, (_, n) => `Setpoint Gas ${n + 1}:0.00`);
+    assert.deepEqual(eventParts({text: gases.join(',')}, 8), [...gases.slice(0, 8), '…']);
+  });
+
+  test('are drawn across the plot in the PDF', async () => {
+    const chart = {
+      kind: 'chart', title: 'TSST pressure', caption: 'sps', xTitle: 'Time (s)', yTitle: 'Pressure (Pa)',
+      yLog: true, x: [0, 1, 2, 3], series: [{name: 'Pressure main', values: [1e-6, 1e-5, 1e-4, 1e-3]}],
+      events: [{x: 1, clock: at(30), text: 'Venting'}, {x: 2, clock: at(31), text: 'Pumping'}],
+    };
+    const pdf = await makePdf([chart], 'Logbook').text();
+    assert.ok(!/NaN|Infinity|undefined/.test(pdf));
+    assert.equal([...pdf.matchAll(/0\.55 G 0\.5 w \[1\.5 2\] 0 d/g)].length, 2);
+    const plain = await makePdf([{...chart, events: undefined}], 'Logbook').text();
+    assert.ok(!plain.includes('[1.5 2] 0 d'));
   });
 });

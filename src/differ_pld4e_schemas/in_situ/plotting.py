@@ -50,10 +50,11 @@ def axis_title(axis: str) -> str:
     return f'{AXES[axis][0]} ({axis_unit(axis)})'
 
 
-def line_figure(label, lines, x_title, y_title, **layout) -> PlotlyFigure:
+def line_figure(label, lines, x_title, y_title, events=(), **layout) -> PlotlyFigure:
     """
-    One line per (name, x, y) of `lines`, each in the next series colour.
-    `layout` overrides the default legend and hover mode; None leaves one unset.
+    One line per (name, x, y) of `lines`, each in the next series colour, and
+    a mark per (x, text) of `events` (see `_add_events`). `layout` overrides
+    the default legend and hover mode; None leaves one unset.
     """
     import plotly.graph_objects as go
 
@@ -68,6 +69,8 @@ def line_figure(label, lines, x_title, y_title, **layout) -> PlotlyFigure:
                 line={'width': 2, 'color': SERIES_COLORS[index % len(SERIES_COLORS)]},
             )
         )
+    if events:
+        _add_events(figure, events)
     layout = {'hovermode': 'x unified', 'showlegend': True, **layout}
     figure.update_layout(
         xaxis_title=x_title,
@@ -75,3 +78,54 @@ def line_figure(label, lines, x_title, y_title, **layout) -> PlotlyFigure:
         **{key: value for key, value in layout.items() if value is not None},
     )
     return PlotlyFigure(label=label, figure=figure.to_plotly_json())
+
+
+# The colour of the marks of events: a grey that stays behind the data.
+EVENT_COLOR = '#8a8f98'
+EVENTS = 'Events'
+
+
+def _add_events(figure, events) -> None:
+    """
+    A thin dotted line across the plot at the x of each (x, text) of `events`,
+    and a marker at its top that shows the text on hover: the text is not
+    written on the plot, where events close together would overlap it and the
+    data. Lines and markers are one legend entry, to hide them by.
+    """
+    import plotly.graph_objects as go
+
+    xs = [x for x, _ in events]
+    # On an axis of their own from 0 to 1, whatever the scale of the data.
+    on_top = {'yaxis': 'y2', 'legendgroup': EVENTS}
+    figure.add_trace(
+        go.Scatter(
+            x=[value for x in xs for value in (x, x, None)],
+            y=[value for _ in xs for value in (0, 1, None)],
+            mode='lines',
+            line={'width': 1, 'color': EVENT_COLOR, 'dash': 'dot'},
+            hoverinfo='skip',
+            showlegend=False,
+            **on_top,
+        )
+    )
+    figure.add_trace(
+        go.Scatter(
+            x=xs,
+            y=[1] * len(xs),
+            name=EVENTS,
+            mode='markers',
+            marker={'symbol': 'triangle-down', 'size': 9, 'color': EVENT_COLOR},
+            text=[text for _, text in events],
+            hovertemplate='%{text}<extra></extra>',
+            cliponaxis=False,
+            **on_top,
+        )
+    )
+    figure.update_layout(
+        yaxis2={
+            'overlaying': 'y',
+            'range': [0, 1],
+            'visible': False,
+            'fixedrange': True,
+        }
+    )

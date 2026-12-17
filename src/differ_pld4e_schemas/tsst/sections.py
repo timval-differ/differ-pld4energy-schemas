@@ -6,6 +6,7 @@ logs; channels only the SPS logs have (e.g. sputter gun power) are not read yet.
 
 from __future__ import annotations
 
+import html
 from functools import cache
 from typing import TYPE_CHECKING, Self
 
@@ -40,7 +41,7 @@ from .channels import (
     reducer,
     tsst_unit,
 )
-from .format import TSST, column_key
+from .format import EVENT_COLUMN, TSST, column_key
 from .reader import INSTANT, NotATSSTLog, crop, read_tsst
 
 if TYPE_CHECKING:
@@ -58,11 +59,26 @@ CROP_NOTE = (
 )
 
 
+class TSSTEvent(ArchiveSection):
+    """What the operator did, as TSST logs it, e.g. a new setpoint."""
+
+    m_def = Section(label='TSST event')
+    time = Quantity(type=Datetime, description='When TSST logged the event.')
+    description = Quantity(
+        type=str,
+        description=(
+            'The event as TSST logs it, e.g. '
+            "'Pressure control main:Set point Set point:6.00'."
+        ),
+    )
+
+
 class TSSTLog(ExportedData):
     """
-    The channels of one TSST log, in SI units. Long logs are averaged over
-    blocks of `averaged_samples` samples (states and counters keep the largest
-    value of a block), to at most 5000 points.
+    The channels of one TSST log, in SI units, and its events. Long logs are
+    averaged over blocks of `averaged_samples` samples (states and counters
+    keep the largest value of a block), to at most 5000 points; the events are
+    kept each with its own time.
     """
 
     m_def = Section(label='TSST log')
@@ -78,6 +94,11 @@ class TSSTLog(ExportedData):
     valves = SubSection(section_def=Valves)
     pumps = SubSection(section_def=Pumps)
     status = SubSection(section_def=Status)
+    events = SubSection(
+        section_def=TSSTEvent,
+        repeats=True,
+        description='What the operator did, in the order logged.',
+    )
 
     @classmethod
     def of(cls, path: str, frame: pd.DataFrame, warn=None) -> Self:
@@ -95,14 +116,23 @@ class TSSTLog(ExportedData):
             start_time=instants.iloc[0].to_pydatetime(),
             time=block_mean(seconds, size),
         )
+        channels = frame.drop(columns=[INSTANT, EVENT_COLUMN], errors='ignore')
         unknown = []
-        for header in frame.columns.drop(INSTANT):
-            if not log._set_channel(header, frame[header].to_numpy(float), size):
+        for header in channels.columns:
+            if not log._set_channel(header, channels[header].to_numpy(float), size):
                 unknown.append(header)
+        if EVENT_COLUMN in frame.columns:
+            logged = frame[frame[EVENT_COLUMN].notna()]
+            log.events = [
+                TSSTEvent(time=instant.to_pydatetime(), description=text)
+                for instant, text in zip(
+                    logged[INSTANT], logged[EVENT_COLUMN], strict=True
+                )
+            ]
         if warn is not None:
             if unknown:
                 warn(f'channels that are not read: {", ".join(unknown)}')
-            gaps = frame.columns[frame.isna().any()]
+            gaps = channels.columns[channels.isna().any()]
             if len(gaps):
                 warn(f'values missing or not numbers in: {", ".join(gaps)}')
         return log
@@ -123,9 +153,11 @@ class TSSTLog(ExportedData):
         return True
 
     def figures(self) -> list[PlotlyFigure]:
-        """Temperature, pressure, gas flow and laser over time."""
+        """Temperature, pressure, gas flow and laser over time, with the
+        events marked."""
         time = self.time.to(AXES['time'][1]).magnitude
         name = _file_name(self.file)
+        events = self._event_marks()
         figures = []
         for title, group, axis, layout in FIGURES:
             lines = _lines(self, group, axis, time)
@@ -136,10 +168,27 @@ class TSSTLog(ExportedData):
                         lines,
                         axis_title('time'),
                         axis_title(axis),
+                        events,
                         **layout,
                     )
                 )
         return figures
+
+    def _event_marks(self) -> list[tuple[float, str]]:
+        """(time on the axis of the figures, hover text) of each event."""
+        if not self.events or self.start_time is None:
+            return []
+        unit = AXES['time'][1]
+        return [
+            (
+                ureg.Quantity((event.time - self.start_time).total_seconds(), 's')
+                .to(unit)
+                .magnitude,
+                event_hover_text(event),
+            )
+            for event in self.events
+            if event.time is not None
+        ]
 
 
 # Where the log is in a TSST log entry (`parser.TSSTLogEntry.log`).
@@ -189,6 +238,24 @@ def figure_channels(group: str, axis: str) -> list[tuple[str, Quantity]]:
     ]
 
 
+# The parts of an event (between its commas) a hover shows, one a line: an
+# event can list every setpoint of the gas system.
+EVENT_PARTS_SHOWN = 8
+
+
+def event_hover_text(event: TSSTEvent) -> str:
+    """
+    The text of `event` on hover: its time on the lab clock, then its parts
+    (between its commas) one a line, at most `EVENT_PARTS_SHOWN`.
+    """
+    parts = [part.strip() for part in (event.description or '').split(',')]
+    parts = [html.escape(part, quote=False) for part in parts if part]
+    if len(parts) > EVENT_PARTS_SHOWN:
+        parts = [*parts[:EVENT_PARTS_SHOWN], '…']
+    clock = lab_wall_time(event.time).strftime('%H:%M:%S')
+    return '<br>'.join([f'<b>{clock}</b>', *parts])
+
+
 def channel_label(name: str) -> str:
     """The name of a channel in a figure, e.g. 'Temp main setpoint'."""
     return name.replace('_', ' ').capitalize()
@@ -217,9 +284,18 @@ def channel_homes() -> dict:
     """Each channel's quantity name -> (sub-section of `TSSTLog`, quantity)."""
     return {
         name: (sub_section, quantity)
-        for sub_section in TSSTLog.m_def.all_sub_sections.values()
+        for sub_section in channel_groups()
         for name, quantity in sub_section.section_def.all_quantities.items()
     }
+
+
+def channel_groups() -> list:
+    """The sub-sections of `TSSTLog` that hold channels (not its events)."""
+    return [
+        sub_section
+        for sub_section in TSSTLog.m_def.all_sub_sections.values()
+        if issubclass(sub_section.section_def.section_cls, ChannelGroup)
+    ]
 
 
 class TSSTLogs(ArchiveSection):

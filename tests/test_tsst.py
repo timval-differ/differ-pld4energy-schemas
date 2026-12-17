@@ -209,6 +209,26 @@ def test_a_cut_off_line_or_a_bad_value_does_not_lose_the_log():
     assert warned[-1] == 'values missing or not numbers in: Pressure: Main'
 
 
+def test_an_event_with_commas_does_not_lose_the_log():
+    # SPS logs end in a column of events, free text written without quotes:
+    # an event with commas makes its row longer than the header.
+    warned = []
+    # A long first row too: pandas would take it for one with an index.
+    rows = [
+        '10/12/2026,09:14:29.630,6.4e-3,Valve control main  Control mode:1,'
+        'Set point:0.00,Reading:0.00',
+        '10/12/2026,09:14:30.630,6.5e-3,',
+        '10/12/2026,09:14:31.630,6.6e-3,HS enable spin HS enable spin:1',
+    ]
+    frame = _read('Date,Time,Pressure: Main,Event', rows)
+    log = TSSTLog.of('log', frame, warned.append)
+    assert not warned
+    assert len(frame) == len(rows)
+    assert frame[INSTANT].iloc[0] == _utc(2026, 12, 10, 8, 14, 29, 630000)
+    pressures = log.pressures.pressure_main.to('mbar').magnitude
+    assert pressures == pytest.approx([6.4e-3, 6.5e-3, 6.6e-3])
+
+
 def test_the_first_of_a_repeated_hour_when_the_order_cannot_tell():
     # A single row in the hour repeated on 25/10/2026: taken as summer time,
     # as `time_zone.lab_instant` does.
@@ -615,9 +635,12 @@ def test_a_log_on_its_own_is_an_entry_with_the_whole_log(tmp_path):
 
 @pytest.mark.skipif(not RAW_LOGS.is_dir(), reason='example TSST logs not present')
 @pytest.mark.parametrize(
-    ('name', 'channels'), [('30112026', 6), ('test log file Tim', 48)]
+    ('name', 'channels'),
+    [('30112026', 6), ('test log file Tim', 48), ('test-SPS.csv', 9)],
 )
 def test_example_logs_are_read_whole(name, channels):
+    if not (RAW_LOGS / name).is_file():
+        pytest.skip(f'example TSST log {name} not present')
     warned = []
     with (RAW_LOGS / name).open('rb') as binary:
         frame = read_tsst(binary)

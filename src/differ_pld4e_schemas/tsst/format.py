@@ -23,6 +23,9 @@ TSST_HEADER_RE = r'^Date,Time,'
 DATE_COLUMN = 'Date'
 TIME_COLUMN = 'Time'
 TSST_TIME_FORMAT = '%d/%m/%Y %H:%M:%S.%f'
+# The last column of some logs (SPS): what the operator did, as free text
+# written without quotes, so an event with commas spreads over more fields.
+EVENT_COLUMN = 'Event'
 
 # The files, as the dashboard describes them.
 TSST_FILES = 'comma-separated (CSV) files, mostly without a file extension'

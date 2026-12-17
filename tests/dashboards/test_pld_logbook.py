@@ -64,7 +64,7 @@ from differ_pld4e_schemas.dashboards.pld_logbook.rules import (
 )
 from differ_pld4e_schemas.dashboards.pld_logbook.systems import LOGBOOK_SECTIONS
 from differ_pld4e_schemas.gas import GASES
-from differ_pld4e_schemas.in_situ import RHEED_GUN_MAX_VOLTAGE_KV
+from differ_pld4e_schemas.in_situ import RHEED_GUN_MAX_VOLTAGE_KV, RHEEDVideo
 from differ_pld4e_schemas.laser import LaserCalibration, LaserParameters
 from differ_pld4e_schemas.pld_deposition import (
     LAPLDDepositionStep,
@@ -684,6 +684,12 @@ def test_in_situ_settings_archive():
     gun = measurement['rheed'][0]['gun_settings']
     assert gun['voltage'] == pytest.approx(25e3)  # V
     assert gun['filament_current'] == pytest.approx(1.5)
+    video = measurement['rheed'][0]['video']
+    assert video['file_name'] == 'growth.avi'
+    assert video['location'] == r'\\lab-nas\rheed\2026\growth.avi'
+    assert video['file_size'] == pytest.approx(2.5e9)  # byte
+    assert video['frame_rate'] == pytest.approx(30)  # Hz
+    assert video['duration'] == pytest.approx(600)  # s
     mic = measurement['mic'][0]['settings']
     assert mic['wafer_thickness'] == pytest.approx(500e-6)  # m
     assert mic['wafer_diameter'] == pytest.approx(50.8e-3)
@@ -697,6 +703,23 @@ def test_in_situ_settings_round_trip():
     measurement = archive_to_form(_logbook(), SPEC)['in_situ'][0]
     for key, value in {**RHEED_SETTINGS, **MIC_SETTINGS}.items():
         assert measurement[key] == pytest.approx(value), key
+
+
+def test_rheed_video_is_optional():
+    # Not every run is recorded on video.
+    video_keys = {f'rheed_{name}' for name in RHEEDVideo.m_def.all_quantities}
+    data = form()
+    data['in_situ'][0] = {
+        key: value for key, value in data['in_situ'][0].items() if key not in video_keys
+    }
+    assert not [key for key in messages(validate(data, SPEC)) if 'rheed' in key]
+    rheed = _logbook(data)['in_situ_measurements'][0]['rheed'][0]
+    assert 'video' not in rheed
+    # A video described only in part keeps what was filled in.
+    data['in_situ'][0]['rheed_file_name'] = 'growth.imm'
+    assert not [key for key in messages(validate(data, SPEC)) if 'rheed' in key]
+    rheed = _logbook(data)['in_situ_measurements'][0]['rheed'][0]
+    assert rheed['video'] == {'file_name': 'growth.imm'}
 
 
 def test_in_situ_settings_are_required_while_the_technique_is_ticked():
@@ -1186,6 +1209,9 @@ def test_in_situ_settings_take_kind_and_unit_from_the_schema():
     assert fields['rheed_exposure_time']['unit'] == 'ms'  # its display unit
     assert fields['rheed_delay']['unit'] == 's'
     assert fields['rheed_voltage']['max'] == RHEED_GUN_MAX_VOLTAGE_KV
+    assert fields['rheed_location']['kind'] == 'text'
+    assert fields['rheed_file_size']['unit'] == 'GB'
+    assert fields['rheed_frame_rate']['unit'] == 'Hz'
     mic = {
         f['key']: f
         for _, settings in in_situ_form.technique_settings()['mic']

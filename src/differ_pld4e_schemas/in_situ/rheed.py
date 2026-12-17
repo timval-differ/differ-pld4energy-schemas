@@ -109,6 +109,27 @@ class RHEEDCameraSettings(ArchiveSection):
     elapsed_time = _setting(float, unit='s')
 
 
+class RHEEDVideo(ArchiveSection):
+    """
+    A video recorded with KSA 400 (.avi or .imm). The video itself is not
+    uploaded, as it often takes several GB: its metadata is kept, and where it
+    is stored, if anywhere.
+    """
+
+    m_def = Section(label='RHEED video')
+    file_name = _setting(str, 'Name of the video file, e.g. growth.avi.')
+    location = _setting(
+        str,
+        'Where the video is kept outside NOMAD, if anywhere: a path on the lab '
+        'storage or a link (URL).',
+    )
+    file_size = _setting(
+        float, 'Size of the video file.', unit='byte', display_unit='GB'
+    )
+    frame_rate = _setting(float, 'Frames per second.', unit='Hz')
+    duration = _setting(float, 'Length of the video.', unit='s')
+
+
 def _gun_range(name: str) -> str:
     """The range of a gun setting, e.g. '0-30 kV'."""
     maximum, unit = RHEED_GUN_LIMITS[name]
@@ -147,12 +168,14 @@ class RHEEDGunSettings(ArchiveSection):
 class RHEED(InSituTechnique, PlotSection):
     """
     RHEED captures from the KSA 400 software. The exported ROI intensity maps
-    (.txt) are read into `roi_intensities` and plotted.
+    (.txt) are read into `roi_intensities` and plotted. A video is described in
+    `video`, not uploaded.
     """
 
     m_def = Section(label='RHEED')
     camera_settings = SubSection(section_def=RHEEDCameraSettings)
     gun_settings = SubSection(section_def=RHEEDGunSettings)
+    video = SubSection(section_def=RHEEDVideo)
     pattern_native_files = _files('Pattern captures, native KSA 400 format (.img).')
     pattern_export_files = _files('Pattern captures, exported images (.png).')
     roi_intensity_native_files = _files(

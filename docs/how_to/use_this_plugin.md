@@ -304,7 +304,7 @@ one RHEED entry per capture):
 
 | Technique | Software | Fields |
 | --- | --- | --- |
-| RHEED | KSA 400 | pattern capture: native `.img` and exported `.png`; ROI intensity map: native `.kdt` and exported `.txt` |
+| RHEED | KSA 400 | pattern capture: native `.img` and exported `.png`; ROI intensity map: native `.kdt` and exported `.txt`; video (`.avi`, `.imm`): not uploaded, only its metadata in **video** (file name, location, size, frame rate, duration) |
 | MIC | EZ-Curve | native `.ezc` and exported `.csv` |
 | LA-EDS | RSX1000 (later RaySpec RSX2000) | `.sp0` file, energy offset E0 (eV), energy per channel (eV), number of channels |
 | SE | J.A. Woollam CompleteEASE | native `.SE` / `.iSE` and exported `.dat` |

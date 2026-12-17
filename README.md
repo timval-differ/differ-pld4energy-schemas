@@ -6,8 +6,8 @@ NOMAD schemas for the electronic lab notebook of the PLD4Energy lab at DIFFER.
 one pulsed laser deposition run each: laser calibration (with the automatic 1st
 window transmission), the samples made or processed, the targets used, the process steps
 (pre-ablation, heating, annealing, deposition, cool-down, with background gases, laser
-settings and stage positions) and in-situ data (RHEED, MIC, SE, LA-EDS, OES,
-SHG). Targets (`PLD Target`) and samples (`Sample`) are separate
+settings and stage positions) and in-situ data (RHEED, MIC, SE, LA-EDS; OES
+and SHG are placeholders until they are installed). Targets (`PLD Target`) and samples (`Sample`) are separate
 entries that the logbooks refer to. An earlier logbook can be used as a recipe
 to repeat a run on other samples. In-situ measurements outside a run go in a
 `PLD In-situ Techniques` entry.

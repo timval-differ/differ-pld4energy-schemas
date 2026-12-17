@@ -19,7 +19,7 @@ class TSSTParserEntryPoint(ParserEntryPoint):
 
 tsst_parser_entry_point = TSSTParserEntryPoint(
     name='TSSTParser',
-    description=f'Logfiles of the {TSST} software of the PLD systems.',
+    description=f'Logfiles of the {TSST} software of the PLD and SPS systems.',
     # The logs have no extension: they are recognised by their header.
     mainfile_contents_re=TSST_HEADER_RE,
     mainfile_mime_re=r'text/.*',

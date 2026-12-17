@@ -133,7 +133,7 @@ def test_client_settings_differ_from_pld():
     assert client['film_steps'] == ['sputtering']
     assert client['mask_systems'] == ['SPS']
     assert client['system_notes'] == {
-        'SPS': 'Sputtering currently does not support a heating step.'
+        'SPS': 'The SPS has no heater installed yet; heating may be added later.'
     }
     diameter = next(
         f for f in client['target_entry']['fields'] if f['key'] == 'diameter'

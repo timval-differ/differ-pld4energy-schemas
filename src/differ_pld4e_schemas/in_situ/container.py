@@ -34,14 +34,22 @@ if TYPE_CHECKING:
 
 
 class OES(InSituTechnique):
-    """Optical emission spectroscopy. File format still to be specified."""
+    """
+    Optical emission spectroscopy. Not installed on the systems yet: a
+    placeholder for a possible later addition. The file format is specified
+    when it is added.
+    """
 
     m_def = Section(label='OES')
     files = _files('OES data files.')
 
 
 class SHG(InSituTechnique):
-    """Second harmonic generation. File format still to be specified."""
+    """
+    Second harmonic generation. Not installed on the systems yet: a
+    placeholder for a possible later addition. The file format is specified
+    when it is added.
+    """
 
     m_def = Section(label='SHG')
     files = _files('SHG data files.')

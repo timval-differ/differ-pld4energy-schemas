@@ -41,6 +41,7 @@ from .rheed import (
     RHEED,
     RHEEDCameraSettings,
     RHEEDGunSettings,
+    RHEEDVideo,
     ROIIntensity,
     ROIIntensityMap,
 )
@@ -103,6 +104,7 @@ __all__ = [
     'RHEED_TRACKING',
     'RHEEDCameraSettings',
     'RHEEDGunSettings',
+    'RHEEDVideo',
     'ROIIntensity',
     'ROIIntensityMap',
     'SE',

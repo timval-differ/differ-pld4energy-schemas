@@ -122,6 +122,11 @@ RHEED_SETTINGS = {
     'rheed_elapsed_time': 120.5,
     'rheed_voltage': 25,
     'rheed_filament_current': 1.5,
+    'rheed_file_name': 'growth.avi',
+    'rheed_location': r'\\lab-nas\rheed\2026\growth.avi',
+    'rheed_file_size': 2.5,
+    'rheed_frame_rate': 30,
+    'rheed_duration': 600,
 }
 MIC_SETTINGS = {
     'mic_wafer_thickness': 500,

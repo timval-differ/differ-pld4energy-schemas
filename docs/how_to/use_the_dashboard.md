@@ -162,6 +162,12 @@ leave a section with **Next**, or straight away for fields you have edited.
    within 0–30 kV and the filament current within 0–1.7 A. NOMAD's editor
    accepts other values but warns about them. A dropdown whose option is
    missing offers *other* for now.
+   A RHEED video (`.avi` or `.imm`) is not uploaded: it often takes several
+   GB. Under **RHEED video (not uploaded)** you can describe it instead: its
+   file name, where it is kept (a path on the lab storage or a link), its size,
+   frame rate and duration. These fields are optional. Leave *Location* empty
+   if the video is not kept, e.g. for data exported to the central NOMAD, where
+   a lab path cannot be opened.
 8. **System logfiles.** Optional: add the logfiles exported from the TSST
    software: comma-separated (CSV) files, mostly without a file extension
    (any file name is accepted; the content is checked). On save, the

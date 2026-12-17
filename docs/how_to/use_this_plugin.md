@@ -308,7 +308,7 @@ one RHEED entry per capture):
 | MIC | EZ-Curve | native `.ezc` and exported `.csv` |
 | LA-EDS | RSX1000 (later RaySpec RSX2000) | `.sp0` file, energy offset E0 (eV), energy per channel (eV), number of channels |
 | SE | J.A. Woollam CompleteEASE | native `.SE` / `.iSE` and exported `.dat` |
-| OES, SHG | – | one data file each |
+| OES, SHG | not installed yet (placeholders for a later addition) | one data file each |
 
 Native files can only be reopened in the instrument software. Upload them
 anyway: they are the raw data. The exported files can be opened elsewhere.

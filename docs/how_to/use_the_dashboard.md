@@ -305,7 +305,7 @@ differences:
       y, z, spin), heater rotation, shutter, sputter time and the **film
       thickness**. A sputtering step covers the samples ticked under
       **Samples covered** (all by default): untick those shielded by a sample
-      mask. Sputtering currently does not support a heating step.
+      mask. The SPS has no heater installed yet; heating may be added later.
 6. **In-situ techniques.** As in the PLD logbook: the SPS shares its chamber
    with the PLDs, so the same techniques are offered (RHEED may not work at
    sputter pressures).

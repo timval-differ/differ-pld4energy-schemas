@@ -16,7 +16,8 @@ The plugin adds these entry types to NOMAD:
 | **Sputter Target** | One physical sputter target, with its diameter (the sputter target database). |
 | **Substrate type** | One kind of substrate, e.g. SrTiO3 10x10 mm (the substrate database, shared by all systems). |
 | **Sample** | One sample: a substrate with the films grown on it, with its sample ID. Usually created for you by a logbook; not specific to one system. |
-| **PLD In-situ Techniques** | In-situ measurements (RHEED, MIC, SE, LA-EDS, OES, SHG) that are not part of a new deposition run, e.g. post-processing of an older sample. |
+| **PLD In-situ Techniques** | In-situ measurements (RHEED, MIC, SE, LA-EDS; OES and SHG are placeholders until they are installed) that are not part of a new deposition run, e.g. post-processing of an older sample. |
+| **TSST log** | One logfile of the TSST software of the PLD and SPS systems, made by NOMAD when the logfile is uploaded. Logbooks read the part of their run from it. |
 
 It also adds two **logbook dashboards**, the *PLD logbook* (SA-PLD and LA-PLD)
 and the *Sputter logbook* (SPS): guided forms that start from the samples, show

@@ -503,7 +503,9 @@ RHEED images) and optional.
 | MIC | `native_files` | EZ-Curve `.ezc` |
 | | `export_files` | Exported `.csv` |
 | LA-EDS | `sp0_files` | Spectra `.sp0` |
-| SE, OES, SHG | `files` | Data files (format to be specified) |
+| SE | `native_files` | CompleteEASE `.SE` / `.iSE` |
+| | `export_files` | Exported `.dat` |
+| OES, SHG | `files` | Data files (not installed yet; format specified when added) |
 
 Entries saved before a field took several files have the single file in the
 field without the final `s` (e.g. `pattern_export_file`); it is moved into the

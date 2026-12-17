@@ -213,7 +213,7 @@ def client_settings() -> dict:
         draft_key='sps-logbook-draft-v1',
         rules=RULES,
         system_notes={
-            SPS: 'Sputtering currently does not support a heating step.',
+            SPS: 'The SPS has no heater installed yet; heating may be added later.',
         },
         requirement_note=(
             'Not needed for these process steps: targets are only logged when a '

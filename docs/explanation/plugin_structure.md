@@ -222,21 +222,23 @@ transpiler; Node is only used to type-check and test them.
 | `form.js` | The form being filled in: new and upgraded forms, list items, sample masks, `changed()` on every edit. | `util.js`, the page's modules |
 | `drafts.js` | Drafts kept in this browser and as plain files in NOMAD. | `nomad-api.js`, `files.js`, `util.js`, the page's modules |
 | `lookups.js` | Lookups in NOMAD: the user, entries, the target and substrate database, references, uploads. | `nomad-api.js`, `dom.js`, `util.js`, the page's modules |
-| `fields.js` | The controls of the fields: inputs, choices, repeating rows, files with thumbnails, step choices, sample masks. | `dom.js`, `nomad-api.js`, `files.js`, `util.js`, the page's modules |
-| `view.js` | Problems shown on the page (`refresh`), rendering the current section (`render`) and the start page. | `dom.js`, `banner.js`, `charts.js`, `files.js`, `util.js`, the page's modules |
+| `fields.js` | The controls of the fields: inputs, choices, repeating rows, files with thumbnails, step choices, sample masks. | `dom.js`, `nomad-api.js`, `file-charts.js`, `files.js`, `util.js`, the page's modules |
+| `view.js` | Problems shown on the page (`refresh`), rendering the current section (`render`) and the start page. | `dom.js`, `banner.js`, `files.js`, `util.js`, the page's modules |
 | `nav.js` | The side navigation and the problem chips (`navSections`, `go`). | `dom.js`, the page's modules |
 | `sections.js` | The sections of the form: object sections, lists of items and the process steps (`itemTitle`). | `config.js`, `dom.js`, the page's modules |
 | `dialogs.js` | The page's own dialogs, and starting, opening and adding logbooks, recipes, targets and substrates. | `dom.js`, `nomad-api.js`, `util.js`, the page's modules |
 | `save.js` | The save page and saving: uploading files, building the archive files, the save log. | `config.js`, `dom.js`, `nomad-api.js`, `files.js`, the page's modules |
-| `report.js` | The PDF report of the logbook, with the events of the TSST logs listed below their charts. | `pdf.js`, `charts.js`, `chart-events.js`, `dom.js`, `files.js`, `util.js`, the page's modules |
+| `report.js` | The PDF report of the logbook, with the events of the TSST logs listed below their charts. | `pdf.js`, `file-charts.js`, `chart-events.js`, `dom.js`, `files.js`, `util.js`, the page's modules |
 | `rules.js` | Computed values and validation, the counterpart of `rules.py` (`createRules(ctx)` reads `ctx.spec`, `ctx.refs` and `ctx.pendingFiles` when a rule runs). | `constants.js`, `files.js`, `util.js`, `values.js` |
 | `values.js` | Reading form values without state: conditions, numbers, dates, times and timestamps, the counterpart of `values.py`. | – |
-| `charts.js` | Plotting exported data files and TSST logs: the plots of a chart definition, the SVG charts, reading each file once. | `chart-events.js`, `dom.js`, `files.js`, `readers.js`, `util.js` |
+| `charts.js` | Plotting exported data files and TSST logs: the plots of a chart definition and their SVG charts. | `chart-events.js`, `dom.js`, `util.js` |
+| `file-charts.js` | The charts of a field's data files: reading each file once (per run window), from the browser or NOMAD, and drawing them on the page. | `charts.js`, `dom.js`, `files.js`, `readers.js` |
 | `chart-events.js` | The events of a TSST log on a chart, for the page and the PDF: those within a plot, their lab-clock time, their text in parts. | `util.js` |
 | `readers.js` | Reading data files to columns: text exports, LA-EDS `.sp0` spectra and SE CompleteEASE exports as `in_situ/` reads them, TSST logs as `tsst/` does. | – |
 | `files.js` | Data files chosen but not uploaded yet: the `pending:<id>/<name>` tokens in the form, and the folders and unique names a save uploads them to. | – |
 | `nomad-api.js` | Requests to NOMAD (with the session cookie) and to the dashboard's API. | `config.js`, `util.js` |
-| `pdf.js` | A small PDF writer for the report, with the plots of its data files (the sandboxed frame ignores `window.print()`). | `charts.js`, `util.js` |
+| `pdf.js` | A small PDF writer for the report, with the plots of its data files (the sandboxed frame ignores `window.print()`). | `charts.js`, `chart-events.js`, `pdf-text.js`, `util.js` |
+| `pdf-text.js` | Text in the PDF: the Helvetica character widths, encoding to Windows Latin-1, wrapping. | – |
 | `config.js` | URLs from the page's location: `API`, `GUI`, `DASHBOARD`. | – |
 | `dom.js` | `el()`: elements built in code, never from HTML strings. | – |
 | `banner.js` | The message banner at the top of the page (`showBanner`, `hideBanner`); the publication page uses it too. | `dom.js` |

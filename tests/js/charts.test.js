@@ -6,8 +6,9 @@ import {readFileSync} from 'node:fs';
 import {describe, test} from 'node:test';
 
 import {
-  CHART_POINTS, blockMean, chartPlots, filePlots, niceTicks,
+  CHART_POINTS, blockMean, chartPlots, niceTicks,
 } from '../../src/differ_pld4e_schemas/dashboards/common/static/charts.js';
+import {filePlots} from '../../src/differ_pld4e_schemas/dashboards/common/static/file-charts.js';
 import {
   decodeExport, readChartData, readColumns, readSp0, readWoollam,
 } from '../../src/differ_pld4e_schemas/dashboards/common/static/readers.js';

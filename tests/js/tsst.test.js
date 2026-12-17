@@ -6,8 +6,9 @@ import {readFileSync} from 'node:fs';
 import {describe, test} from 'node:test';
 
 import {
-  blockMax, blockMean, chartPlots, filePlots, yScale,
+  blockMax, blockMean, chartPlots, yScale,
 } from '../../src/differ_pld4e_schemas/dashboards/common/static/charts.js';
+import {filePlots} from '../../src/differ_pld4e_schemas/dashboards/common/static/file-charts.js';
 import {
   eventClock, eventParts, eventsNear, xRange,
 } from '../../src/differ_pld4e_schemas/dashboards/common/static/chart-events.js';

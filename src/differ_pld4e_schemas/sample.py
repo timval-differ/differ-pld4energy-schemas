@@ -2,7 +2,7 @@
 Samples, independent of the system they are made or processed in.
 
 A substrate is the template a film is grown on; a sample is the substrate with
-the films grown on it. Every run (a PLD logbook now, a sputter run later) starts
+the films grown on it. Every run (a PLD or SPS logbook) starts
 by listing the samples it makes or processes, with `SampleRun`.
 
 The kinds of substrate in use (e.g. SrTiO3 10x10 mm) are kept in a database of

@@ -34185,7 +34185,7 @@
     ],
     "requirement_note": "Not needed for these process steps: targets are only logged when a step sputters (pre-sputtering or sputtering). What you enter here is not saved.",
     "system_notes": {
-     "SPS": "Sputtering currently does not support a heating step."
+     "SPS": "The SPS has no heater installed yet; heating may be added later."
     },
     "target_entry": {
      "fields": [

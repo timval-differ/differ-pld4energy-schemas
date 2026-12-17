@@ -7,7 +7,7 @@ import {el} from './dom.js';
 import {rawFileBytes} from './nomad-api.js';
 import {displayName, isImage, parsePending, pendingToken, uniqueName} from './files.js';
 import {clockIn, formatNumber, uid} from './util.js';
-import {renderFileCharts} from './charts.js';
+import {renderFileCharts} from './file-charts.js';
 import {openDialog} from './dialogs.js';
 import {changed, defaults, section} from './form.js';
 import {copyFromRef, refName} from './lookups.js';

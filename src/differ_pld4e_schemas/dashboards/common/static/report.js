@@ -5,7 +5,7 @@
 
 import {makePdf} from './pdf.js';
 import {el} from './dom.js';
-import {filePlots} from './charts.js';
+import {filePlots} from './file-charts.js';
 import {eventClock, eventParts} from './chart-events.js';
 import {displayName} from './files.js';
 import {formatNumber} from './util.js';

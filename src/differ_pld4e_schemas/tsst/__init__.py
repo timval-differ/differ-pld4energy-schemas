@@ -1,6 +1,7 @@
 """
-TSST logs: the logfiles of the PLD systems' software. Read from the system
-logfiles of a PLD logbook, cropped to the run (`sections.TSSTLogs`), and as
+TSST logs: the logfiles of the PLD and SPS systems' software. Read from the
+system logfiles of a PLD or SPS logbook, cropped to the run
+(`sections.TSSTLogs`), and as
 entries of their own when uploaded alone (`parser`).
 
 One module each for the file format (`format`), reading it (`reader`), the

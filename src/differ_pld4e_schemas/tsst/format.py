@@ -2,8 +2,8 @@
 The format of a TSST log, without heavy imports: the parser's entry point reads
 it when NOMAD loads its configuration.
 
-TSST, the software of the PLD systems, logs every channel about once a second
-to a comma-separated file without an extension::
+TSST, the software of the PLD and SPS systems, logs every channel about once a
+second to a comma-separated file without an extension::
 
     Date,Time,Temp: Main (setpoint),Pressure: Main,...
     29/11/2026,00:00:00.231,0.00000000000000,0.00000001930000,...

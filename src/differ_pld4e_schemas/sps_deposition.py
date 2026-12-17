@@ -40,6 +40,7 @@ from differ_pld4e_schemas.sample import (
 )
 from differ_pld4e_schemas.stages import HeaterStagePosition
 from differ_pld4e_schemas.target import SputterTarget
+from differ_pld4e_schemas.tsst.sections import TSSTLogs
 
 if TYPE_CHECKING:
     from nomad.datamodel.datamodel import EntryArchive
@@ -320,13 +321,22 @@ class SputterSummary(ArchiveSection):
 
 
 class SPSLogbook(
-    Logbook, SampleRun, RunDetails, SputterDeposition, PlotSection, EntryData
+    TSSTLogs,
+    Logbook,
+    SampleRun,
+    RunDetails,
+    SputterDeposition,
+    PlotSection,
+    EntryData,
 ):
     """
     Electronic lab notebook of one run in the SPS sputter system. A run starts
     with the samples it makes or processes (`samples`). Use `description` for
     comments.
     """
+
+    # `TSSTLogs` comes first, as in `PLDLogbook`: its reading of the system
+    # logs replaces the logbook's (none).
 
     m_def = Section(
         label='SPS Logbook',
@@ -338,7 +348,13 @@ class SPSLogbook(
                 'base_pressure',
                 'system_logfiles',
             ],
-            ['targets', 'load_recipe', 'in_situ_measurements', 'deposition_summary'],
+            [
+                'targets',
+                'load_recipe',
+                'in_situ_measurements',
+                'system_logs',
+                'deposition_summary',
+            ],
         ),
     )
     target_positions = TARGET_POSITIONS

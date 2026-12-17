@@ -309,8 +309,10 @@ differences:
 6. **In-situ techniques.** As in the PLD logbook: the SPS shares its chamber
    with the PLDs, so the same techniques are offered (RHEED may not work at
    sputter pressures).
-7. **System logfiles.** Optional: the `.txt` logfiles of the run. They are
-   stored as they are; reading process data from them is planned.
+7. **System logfiles.** As in the PLD logbook: the TSST logs of the run,
+   read and plotted within the run (start to the end of its last step, so
+   give the steps their times), with the files kept whole. The channels read are those of the PLD logs; channels
+   only the SPS logs have, such as sputter gun power, are not read yet.
 
 There is no laser section.
 

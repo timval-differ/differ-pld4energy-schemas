@@ -1,6 +1,7 @@
 """
-The data of a TSST log (`TSSTLog`) and the part of a PLD logbook that reads its
-logs (`TSSTLogs`), cropped to the run.
+The data of a TSST log (`TSSTLog`) and the part of a PLD or SPS logbook that
+reads its logs (`TSSTLogs`), cropped to the run. The channels follow the PLD
+logs; channels only the SPS logs have (e.g. sputter gun power) are not read yet.
 """
 
 from __future__ import annotations
@@ -223,8 +224,8 @@ def channel_homes() -> dict:
 
 class TSSTLogs(ArchiveSection):
     """
-    The part of a PLD logbook that reads its system logfiles, as TSST logs,
-    cropped to the run.
+    The part of a PLD or SPS logbook that reads its system logfiles, as TSST
+    logs, cropped to the run.
     """
 
     m_def = Section()

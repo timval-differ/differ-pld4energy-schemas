@@ -10,7 +10,7 @@ import pandas as pd
 
 from differ_pld4e_schemas.time_zone import lab_zone
 
-from .format import DATE_COLUMN, TIME_COLUMN, TSST, TSST_TIME_FORMAT
+from .format import DATE_COLUMN, EVENT_COLUMN, TIME_COLUMN, TSST, TSST_TIME_FORMAT
 
 # The column of the table that holds the instants of the rows (in UTC).
 INSTANT = 'instant'
@@ -28,7 +28,15 @@ def read_tsst(source: str | IO[bytes], warn=None) -> pd.DataFrame:
     out, with a call of `warn`, and values that are not numbers are gaps (NaN).
     """
     try:
-        frame = pd.read_csv(source, dtype={DATE_COLUMN: str, TIME_COLUMN: str})
+        # With `usecols`, rows longer than the header (an event with commas)
+        # are cut to its columns instead of refused; `index_col=False` keeps a
+        # long first row from being taken for one with an index.
+        frame = pd.read_csv(
+            source,
+            dtype={DATE_COLUMN: str, TIME_COLUMN: str, EVENT_COLUMN: str},
+            usecols=lambda _: True,
+            index_col=False,
+        )
     except (pd.errors.ParserError, UnicodeDecodeError) as error:
         raise ValueError(f'not a readable {TSST} log: {error}') from None
     if list(frame.columns[:2]) != [DATE_COLUMN, TIME_COLUMN]:
@@ -50,6 +58,8 @@ def read_tsst(source: str | IO[bytes], warn=None) -> pd.DataFrame:
     if unreadable and warn is not None:
         warn(f'{unreadable} rows without a readable date and time are left out')
     frame, clock = frame[clock.notna()], clock[clock.notna()]
+    # Events are text, not a channel.
+    frame = frame.drop(columns=EVENT_COLUMN, errors='ignore')
     # read_csv reads a column of numbers as numbers: only the others have text.
     for name in frame.select_dtypes(exclude='number'):
         frame[name] = pd.to_numeric(frame[name], errors='coerce')

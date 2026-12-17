@@ -72,7 +72,8 @@ differ-pld4energy-schemas/
 │   ├── snapshot.py              self-contained copy of an upload for publication
 │   ├── yaml_schema.py           the plugins' schemas as YAML schemas, for the copy
 │   ├── apps/                    NOMAD search apps: PLD and SPS runs, samples,
-│   │                            targets, substrate types; common.py: shared paths,
+│   │                            PLD and sputter targets, substrate types;
+│   │                            common.py: shared paths,
 │   │                            columns, menus and widgets
 │   └── dashboards/
 │       ├── __init__.py          the three dashboard entry points

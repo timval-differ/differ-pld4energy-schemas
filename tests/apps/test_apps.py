@@ -30,6 +30,7 @@ ENTRY_POINTS = [
     apps.pld_runs_app,
     apps.pld_samples_app,
     apps.pld_targets_app,
+    apps.sputter_targets_app,
     apps.pld_substrates_app,
     apps.sps_runs_app,
 ]
@@ -187,6 +188,14 @@ def test_display_units_need_no_offset(app, registered):
         stored = registered[_key(name)].definition.unit
         zero = ureg.Quantity(0, stored).to(unit).magnitude
         assert zero == 0, f'{name}: {stored} to {unit} has an offset'
+
+
+def test_sputter_target_diameter_is_shown_in_inch():
+    # As in the sputter target entry (`SputterTarget.diameter` displays inch).
+    app = apps.sputter_targets_app.app
+    units = {name: unit for name, unit in _axes(app) if 'diameter' in name}
+    assert units
+    assert set(units.values()) == {'inch'}
 
 
 @pytest.mark.parametrize('app', APPS)

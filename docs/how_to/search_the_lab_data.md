@@ -1,6 +1,6 @@
 # Search the lab's data
 
-The plugin adds five search pages to NOMAD. They are in the **Explore** menu,
+The plugin adds six search pages to NOMAD. They are in the **Explore** menu,
 in the **PLD lab** group:
 
 | App | Finds | Filter on |
@@ -9,6 +9,7 @@ in the **PLD lab** group:
 | **SPS runs** | SPS sputter logbooks | operator, date, carrier, mask; target, substrate and film materials, elements; plasma type and power, pressure, gases, sputter time and film thickness of the sputtering steps; in-situ techniques |
 | **PLD samples** | Sample entries | sample ID, system, origin, date; substrate, film materials and thicknesses, elements |
 | **PLD targets** | PLD target entries | in stock, material, formula, elements, manufacturer, purity, shape, purchase date, diameter |
+| **Sputter targets** | Sputter target entries | in stock, material, formula, elements, manufacturer, purity, purchase date, diameter (inch) |
 | **Substrate types** | Substrate type entries | in stock, material, formula, elements, supplier, size |
 
 Each page shows only entries of its own type. The filters are in the menu on

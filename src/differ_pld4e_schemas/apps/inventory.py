@@ -1,7 +1,10 @@
 """
-Search apps of the lab's stock: the PLD targets and the substrate types. They
-are two apps because the two entry types share no base section that NOMAD
-searches on, so a filter of one would leave out the other.
+Search apps of the lab's stock: the PLD targets, the sputter targets and the
+substrate types. Targets and substrate types share no base section that NOMAD
+searches on, so a filter of one would leave out the other. PLD and sputter
+targets share the `Target` base, but they are separate databases and differ in
+what is shown (the shape of a PLD target; the diameter in mm for PLD targets,
+in inch for sputter targets), so they get an app each.
 """
 
 from nomad.config.models.ui import (
@@ -30,6 +33,7 @@ from differ_pld4e_schemas.apps.common import (
 )
 
 TARGET, SUBSTRATE = 'PLDTarget', 'SubstrateType'
+SPUTTER_TARGET = 'SputterTarget'
 
 
 def _stock_app(  # noqa: PLR0913
@@ -101,6 +105,10 @@ def _substrate(field: str) -> str:
     return quantity(field, SUBSTRATE)
 
 
+def _sputter_target(field: str) -> str:
+    return quantity(field, SPUTTER_TARGET)
+
+
 targets = _stock_app(
     TARGET,
     label='PLD targets',
@@ -127,6 +135,36 @@ targets = _stock_app(
         MenuItemTerms(search_quantity=_target('shape'), show_input=False),
         MenuItemHistogram(x=Axis(search_quantity=_target('purchase_date'))),
         MenuItemHistogram(x=Axis(search_quantity=_target('diameter'), unit='mm')),
+    ],
+)
+
+sputter_targets = _stock_app(
+    SPUTTER_TARGET,
+    label='Sputter targets',
+    path='sputter-targets',
+    description='The sputter targets of the lab, by material and stock.',
+    columns=[
+        Column(search_quantity=_sputter_target('manufacturer'), title='Manufacturer'),
+        Column(search_quantity=_sputter_target('purity'), title='Purity'),
+        Column(
+            search_quantity=_sputter_target('purchase_date'),
+            title='Purchased',
+            format=Format(mode=ModeEnum.DATE),
+        ),
+        Column(
+            search_quantity=_sputter_target('diameter'),
+            title='Diameter',
+            unit='inch',
+            format=STANDARD,
+        ),
+    ],
+    menu_items=[
+        MenuItemTerms(search_quantity=_sputter_target('manufacturer')),
+        MenuItemTerms(search_quantity=_sputter_target('purity')),
+        MenuItemHistogram(x=Axis(search_quantity=_sputter_target('purchase_date'))),
+        MenuItemHistogram(
+            x=Axis(search_quantity=_sputter_target('diameter'), unit='inch')
+        ),
     ],
 )
 
